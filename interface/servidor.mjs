@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { exec, spawn, spawnSync } from 'node:child_process';
 import { ffmpeg } from '../motor/dependencias.mjs';
+import { exportarNarracao } from './narracoes.mjs';
 import { listarFontes, lerNomes, registrar, baixarGoogle, PASTA_FONTES, FONTE_PADRAO } from '../motor/fontes.mjs';
 import { aprimorarVoz } from '../motor/voz.mjs';
 import { lerBiblioteca, importarSom, atualizarSom, tirarDoCatalogo, PASTA_SONS, EXT_AUDIO as EXT_SONS, LIMITES as LIMITES_SONS } from '../motor/sons.mjs';
@@ -586,6 +587,11 @@ const servidor = http.createServer(async (req, res) => {
     if (rota === '/icone') {
       const png = path.join(AQUI, 'icone.png');
       return enviarArquivo(req, res, fs.existsSync(png) ? png : path.join(AQUI, 'logo.jpg'));
+    }
+
+    if (rota === '/api/narracoes/exportar' && req.method === 'POST') {
+      if (req.headers['x-volktra-sessao'] !== SESSAO) return json(res, 403, { erro: 'Acesso negado.' });
+      return await exportarNarracao(req, res, json);
     }
 
     // pasta principal (a interface mostra os caminhos a partir dela)

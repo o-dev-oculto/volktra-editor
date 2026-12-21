@@ -501,6 +501,19 @@
     .opcoes, .opcoes.tres, .linha-2, .add-fonte, .leg-config, .ajustes-voz { grid-template-columns: 1fr; }
     .opcoes.quatro, .opcoes.cinco { grid-template-columns: 1fr 1fr; }
   }
+  /* Comparar narrações */
+  @media (min-width: 1100px) {
+    #tela-narracoes .form-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .ab-arquivo { display: block; position: relative; margin-top: 12px; }
+  .ab-arquivo input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .ab-arquivo .campo { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+  .ab-arquivo .campo strong { color: #22f23c; white-space: nowrap; }
+  .ab-arquivo .campo span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ab-arquivo input:focus-visible + .campo, .ab-arquivo:hover .campo { border-color: #22f23c; }
+  #tela-narracoes .bloco p { font-size: 14px; margin: 10px 0 16px; }
+  #tela-narracoes [data-ouvir] { flex: 1; }
+  #ab-exportar { width: 100%; }
 </style>
 <link rel="stylesheet" href="/tema.css">
 </head>
@@ -549,6 +562,10 @@
   <button class="menu-item" data-tela="gravar">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg>
     Gravar narração
+  </button>
+  <button class="menu-item" data-tela="narracoes">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10v4m4-9v14m4-11v8m4-13v18m4-14v10m3-7v4"/></svg>
+    Comparar narrações
   </button>
   <button class="menu-item" data-tela="sons">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
@@ -1915,6 +1932,47 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
 
   <!-- ================= PEDIDO SALVO ================= -->
 
+  <!-- Comparar narrações -->
+  <section class="tela" id="tela-narracoes">
+    <h1>Comparar <em>narrações</em></h1>
+    <p class="sub">Alterne entre duas vozes no mesmo trecho. A exportação copia a imagem sem renderizar de novo e substitui todo o áudio original, inclusive músicas e efeitos.</p>
+    <div class="form-grade">
+      <div class="bloco">
+        <h2><span class="num">1</span> Vídeo pronto</h2>
+        <label class="ab-arquivo">
+          <span class="rotulo">Vídeo MP4</span>
+          <input type="file" id="ab-video" accept=".mp4">
+          <span class="campo"><strong>Escolher vídeo</strong><span id="ab-nome-video">Nenhum arquivo</span></span>
+        </label>
+        <video id="ab-player" controls playsinline hidden style="width:100%;max-height:45vh;margin-top:14px;background:#000;border-radius:12px"></video>
+        <p id="ab-info-video"></p>
+      </div>
+      <div class="bloco">
+        <h2><span class="num">2</span> Narrações</h2>
+        <p>MP3, WAV, M4A, FLAC ou OGG</p>
+        <label class="ab-arquivo">
+          <span class="rotulo">Narração A</span>
+          <input type="file" id="ab-a" accept=".mp3,.wav,.m4a,.flac,.ogg">
+          <span class="campo"><strong>Escolher áudio</strong><span id="ab-nome-a">Nenhum arquivo</span></span>
+        </label>
+        <p id="ab-info-a"></p>
+        <label class="ab-arquivo">
+          <span class="rotulo">Narração B</span>
+          <input type="file" id="ab-b" accept=".mp3,.wav,.m4a,.flac,.ogg">
+          <span class="campo"><strong>Escolher áudio</strong><span id="ab-nome-b">Nenhum arquivo</span></span>
+        </label>
+        <p id="ab-info-b"></p>
+        <div role="group" aria-label="Ouvir" style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="botao" data-ouvir="a">Ouvir A</button>
+          <button class="botao" data-ouvir="b">Ouvir B</button>
+        </div>
+        <p>Use os controles do vídeo para tocar, pausar ou voltar ao trecho que quiser comparar.</p>
+        <button class="botao" id="ab-exportar">Exportar MP4</button>
+        <p id="ab-estado" role="status"></p>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= GRAVAR NARRAÇÃO (teleprompter: interface\publico\ferramentas.js) ================= -->
   <section class="tela" id="tela-gravar">
     <h1>Gravar <em>narração</em></h1>
@@ -2977,6 +3035,7 @@ const ehImagem = f => /\.(png|jpe?g|webp|svg|gif)$/i.test(f.name);
 /* ---------- navegação ---------- */
 $$('.menu-item[data-tela]').forEach(b => b.onclick = () => irPara(b.dataset.tela));
 function irPara(tela) {
+  if (tela !== 'narracoes') $('#ab-player').pause();
   $$('.menu-item[data-tela]').forEach(b => b.classList.toggle('ativo', b.dataset.tela === tela));
   $$('.tela').forEach(t => t.classList.toggle('ativa', t.id === 'tela-' + tela));
   if (tela === 'lista') { reiniciarEntrada($('#grade')); carregarLista(); }
@@ -5405,6 +5464,7 @@ fetch('/api/info').then(r => r.json()).then(d => {
 }).catch(() => {});
 </script>
 <script src="/ferramentas.js"></script>
+<script src="/narracoes.js"></script>
 <script src="/editor.js"></script>
 <script src="/cenas.js"></script>
 <script src="/midia.js"></script>
