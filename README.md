@@ -8,7 +8,7 @@
 Você manda o vídeo (ou só o roteiro), o VolktraEditor devolve pronto para postar:
 legenda palavra a palavra, textos que pulam, zoom, efeitos sonoros, música, cortes e thumbnail.
 
-![Versão](https://img.shields.io/badge/versão-2.3.0-22F23C?style=for-the-badge&labelColor=000000)
+![Versão](https://img.shields.io/badge/versão-3.0.0-22F23C?style=for-the-badge&labelColor=000000)
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-22F23C?style=for-the-badge&labelColor=000000&logo=windows&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-22.13%2B-22F23C?style=for-the-badge&labelColor=000000&logo=nodedotjs&logoColor=white)
 ![Formato](https://img.shields.io/badge/formato-9%3A16%20·%201080×1920-22F23C?style=for-the-badge&labelColor=000000)
@@ -68,7 +68,8 @@ confere o vídeo pronto antes de entregar. Você escolhe qual: **[Claude Code](h
 O trabalho pesado (reconhecer a fala, desenhar as animações, gravar quadro a quadro, mixar o áudio, codificar o MP4) é feito
 por um **motor em Node.js** que roda localmente, usando a **placa de vídeo** quando ela existe.
 
-> **Sem IA paga para gerar voz, imagem ou vídeo.** A voz é sua, os efeitos sonoros e as músicas são gerados por código,
+> **Sem IA paga para gerar voz ou vídeo.** Só a thumbnail pode ter imagem criada por IA, se você quiser, pela sua própria conta
+> (Claude, Antigravity ou Codex). A voz é sua ou gerada no seu próprio computador, os efeitos sonoros e as músicas são gerados por código,
 > e a legenda sai de um Whisper que roda offline na sua máquina.
 
 ---
@@ -177,6 +178,7 @@ Os tipos de slide: capa, texto, lista, passos, número, citação, comparação,
 | 🤖 | **Assistente de IA** | Escolha quem monta os vídeos: Claude Code, Codex, Antigravity (tem plano grátis) ou Gemini CLI — com mostrador de uso da conta |
 | 📝 | **Roteiro** | Gerador de roteiros que segue os perfis de canal |
 | 🎤 | **Gravar narração** | Teleprompter na tela para gravar a sua voz lendo o roteiro |
+| 🗣️ | **Gerar voz** | Escreva o texto e o programa narra: 12 vozes, uma para cada personagem se quiser, tudo no seu computador (baixa ~400 MB na 1ª vez) |
 | 🔊 | **Aprimorar voz** | Tira ruído, equaliza e deixa a narração no volume certo |
 | 🖼️ | **Banco de mídia** | Fotos e vídeos **livres de direitos** (Pexels, Pixabay, Openverse, Wikimedia) com o crédito anotado sozinho |
 | ▶️ | **Área YouTube** | Ideias (vídeos em alta), Lives, Painel, Upload, SEO e Engajamento — só pelas APIs oficiais do Google |
@@ -310,7 +312,8 @@ E o resultado, em Meus vídeos → **🖼 Ver slides**, com "Copiar legenda do p
 
 <img src=".github/readme/telas/thumb.jpg" alt="Gerador de thumbnail">
 
-Escolha um quadro do seu vídeo (ou uma foto), escreva o texto (`*palavra*` = cor de destaque) e use um estilo pronto
+Escolha um quadro do seu vídeo (ou uma foto), ou descreva a imagem em **✨ Criar com IA** (dá para anexar imagens de apoio; usa a sua
+conta do Claude, do Antigravity ou do Codex), escreva o texto (`*palavra*` = cor de destaque) e use um estilo pronto
 (Explosivo, Mistério, Tech, Cinema, Choque…). A miniatura mostra como ela fica pequena na lista do YouTube.
 </details>
 
@@ -580,13 +583,13 @@ para você montar as suas.
 | | Versão grátis | Com o Kit Premium |
 |---|---|---|
 | Motor, menus, legenda, cortes, tutorial, carrossel, thumbnail, editores, YouTube | ✅ | ✅ |
-| Estilos de vídeo animado | Explicativo + os que você criar | 17 estilos prontos com exemplos |
-| Transições | corte | 25 |
-| Paletas de cor | volktra | 25 |
-| Músicas geradas por código | as suas (importadas) | 24 receitas (lofi, funk, phonk, piseiro, sertanejo, gospel, terror, natal…) |
-| Efeitos sonoros | os seus (importados) | 76 efeitos + 16 ambientes |
-| Temas de legenda | clássico | 18 temas + jeitos gigante, emoji, colorida e tremer |
-| Fontes | as do programa | 64 fontes |
+| Estilos de vídeo animado | Explicativo + os que você criar | 25 estilos prontos com exemplos |
+| Transições | corte | 26 |
+| Paletas de cor | volktra | 33 |
+| Músicas geradas por código | as suas (importadas) | 36 receitas (lofi, funk, phonk, piseiro, sertanejo, gospel, terror, natal…) |
+| Efeitos sonoros | os seus (importados) | 100 efeitos + 20 ambientes |
+| Temas de legenda | clássico | 28 temas + jeitos gigante, emoji, colorida e tremer |
+| Fontes | as do programa | 65 fontes |
 | Extras | — | filtros de cor, elementos por cima do vídeo, modelos por área, modelos de carrossel e thumbnail, banco de ganchos, cenas de motion design e 3D |
 
 O kit é a pasta **`premium\`** dentro da pasta do programa: instalou, o motor reconhece sozinho.
@@ -665,7 +668,7 @@ Prévias reais, geradas pelo motor (cada estilo também sai deitado, em 16:9):
 Quem compra recebe o arquivo **`VolktraEditor-Kit-Premium-<versão>.zip`**. Dentro dele vêm:
 
 ```
-VolktraEditor-Kit-Premium-1.1.1\
+VolktraEditor-Kit-Premium-1.2.0\
 ├─ Instalar Kit Premium.bat
 ├─ LEIA-ME do Kit Premium.txt
 └─ premium\                  ← é ESTA pasta que vai para dentro do VolktraEditor
@@ -693,11 +696,11 @@ Ficou certo se existir o arquivo `VolktraEditor\premium\kit.json`. Para conferir
 
 ```powershell
 node motor\premium.mjs
-# Kit Premium instalado: Kit Premium VolktraEditor 1.1.1
-#   estilos 17 · paletas 25 · transições 25 · músicas 24 · efeitos 76 · ...
+# Kit Premium instalado: Kit Premium VolktraEditor 1.2.0
+#   estilos 25 · paletas 33 · transições 26 · músicas 36 · efeitos 100 · ...
 ```
 
-> ⚠️ **Erro comum:** colar a pasta do .zip inteira (`VolktraEditor\VolktraEditor-Kit-Premium-1.1.1\premium`). Assim o programa
+> ⚠️ **Erro comum:** colar a pasta do .zip inteira (`VolktraEditor\VolktraEditor-Kit-Premium-1.2.0\premium`). Assim o programa
 > não acha o kit. A pasta `premium` precisa ficar **direto** dentro da pasta do VolktraEditor: `VolktraEditor\premium`.
 
 - **Kit novo:** é só instalar o .zip novo do mesmo jeito. A pasta `premium\` é trocada inteira, e os seus projetos, sons,
@@ -727,7 +730,7 @@ VolktraEditor\
 ├─ fontes\       biblioteca de fontes
 ├─ sons\         seus efeitos e músicas importados
 ├─ licencas\     licenças de terceiros
-├─ modelos-voz\  modelos do Whisper (baixados pelo instalador)
+├─ modelos-voz\  modelos do Whisper (baixados pelo instalador) e as vozes do Gerar voz
 ├─ premium\      Kit Premium (só se você tiver)
 └─ projetos\     TUDO o que você cria
    ├─ video-<nome>\   original · edicao.json · palavras.json · video_editado.mp4 · legenda.srt
@@ -791,6 +794,7 @@ O `--pasta video-x` procura primeiro em `projetos\`. Os modelos de `edicao.json`
 |---|---|
 | Linguagem | **Node.js** (ES modules, `.mjs`) — sem Python |
 | Reconhecimento de fala | **Whisper** local via `@huggingface/transformers` 3.8.1 (`Xenova/whisper-small`) |
+| Voz pelo texto | **Supertonic 3** local em ONNX (DirectML ou processador) |
 | Animação e 3D | HTML/Canvas + **three.js r170** (modelos 3D gerados por código, `.glb` com meshopt) |
 | Gravação | **Playwright 1.48.2** no Edge/Chrome com aceleração de GPU (Direct3D), quadro a quadro |
 | Codificação | **ffmpeg** (`ffmpeg-static` 5.2.0): NVENC → Quick Sync → AMF → x264 (`veryfast` sem placa de vídeo) |
@@ -899,6 +903,7 @@ O VolktraEditor usa bibliotecas e modelos de código aberto. A lista completa, c
 | RNNoise | BSD |
 | UltraFace | MIT |
 | MODNet | Apache 2.0 |
+| Supertonic 3 (vozes do Gerar voz) | OpenRAIL-M (uso comercial liberado, com regras de uso; ver `licencas\supertonic-3.txt`) |
 | Fontes do Google Fonts | SIL OFL 1.1 / Apache 2.0 |
 
 Arial Black e Impact são da Microsoft e **não** vêm no pacote: o instalador copia do próprio Windows de quem instala.
