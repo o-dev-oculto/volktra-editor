@@ -15,7 +15,7 @@ import { EFEITOS } from '../motor/efeitos.mjs';
 import { MUSICAS as MUSICAS_PROGRAMA } from '../motor/musica.mjs';
 import { TEMAS, TEMA_PADRAO, limparTema } from '../motor/temas.mjs';
 import { criarEditor } from './edicao-claude.mjs';
-import { escolha as escolhaClaude, salvarEscolha as salvarEscolhaClaude, infoIA, usoIA } from './ias.mjs';
+import { escolha as escolhaClaude, salvarEscolha as salvarEscolhaClaude, infoIA, usoIA, nomeIA } from './ias.mjs';
 import { gerarRoteiro } from './roteiro-claude.mjs';
 import { promptEstilo, modeloDoEstilo } from './biblioteca.mjs';
 import { pathToFileURL } from 'node:url';
@@ -31,6 +31,9 @@ import { criarPerfis, aplicarNoPedido, lerPerfil, acrescentarRegra, guardarModel
 import { criarEditorTela } from './editor-tela.mjs';
 import { criarEditorCenas } from './editor-cenas.mjs';
 import { criarMidia } from './midia.mjs';
+import { criarImagemIA } from './imagem-ia.mjs';
+import { criarRecorte } from './recorte.mjs';
+import { criarGerarVoz } from './gerar-voz.mjs';
 import { criarCenasUsuario } from './cenas-usuario.mjs';
 import { criarAtualizacoes } from './atualizacoes.mjs';
 import { criarSaude } from './saude.mjs';
@@ -41,6 +44,7 @@ import { duracaoDe } from './duracoes.mjs';
 import { miniatura, fonteDaMiniatura } from './miniaturas.mjs';
 import { marcarFoco, avisosLigados, ligarAvisos } from './avisos-windows.mjs';
 import { voltarPendentes } from './reserva.mjs';
+import { PASTA_ESTILOS, LIMITE_ZIP, instalarPacote, listarPacotes, pacoteDoEstilo, marcaPacotes } from '../motor/estilos.mjs';
 import { receberArquivo, nomesDoPedido, nomeLivre, chegou, faltam, anotar, subDoTipo } from './envio.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
@@ -100,6 +104,9 @@ function guardarNoPerfil(id, e, { etapa }) {
   etapa(`⭐ Guardado no perfil «${p.nome}»: ${regra}`);
 }
 const editorCenas = criarEditorCenas({ RAIZ, pastaDoProjeto: (id) => pastaDoProjeto(id), ffmpeg, enviarArquivo: (...a) => enviarArquivo(...a), editorClaude: editor, log: (...a) => console.log(...a) });
+const imagemIA = criarImagemIA({ PROJETOS, slug: (t) => slug(t), enviarArquivo: (...a) => enviarArquivo(...a), paraLixeira: (...a) => paraLixeira(...a), log: (...a) => console.log(...a) }); // Thumbnail: "Criar com IA"
+const recorte = criarRecorte({ RAIZ, log: (...a) => console.log(...a) }); // Thumbnail: recorte da pessoa e rostos (motor\recorte.mjs)
+const gerarVoz = criarGerarVoz({ RAIZ, pastaDaVoz: (id) => pastaDaVoz(id), log: (...a) => console.log(...a) }); // menu Gerar voz (motor\gerar-voz.mjs)
 const midia = criarMidia({ pastaDoProjeto: (id) => pastaDoProjeto(id), log: (...a) => console.log(...a) });
 const cenasUsuario = criarCenasUsuario({ RAIZ, enviarArquivo: (...a) => enviarArquivo(...a), log: (...a) => console.log(...a) }); // menu Cenas (cenas\)
 const editorTela = criarEditorTela({ RAIZ, pastaDoProjeto: (id) => pastaDoProjeto(id), ffmpeg, enviarArquivo: (...a) => enviarArquivo(...a), editorClaude: editor, log: (...a) => console.log(...a) });
@@ -124,7 +131,7 @@ const perfis = criarPerfis({ RAIZ, PROJETOS, criarEditor, baixarLink, enviarArqu
 const ARQ_VISUAIS = path.join(RAIZ, 'motor', 'visuais.mjs');
 let cacheVisuais = null;
 async function visuais() {
-  const mt = fs.statSync(ARQ_VISUAIS).mtimeMs;
+  const mt = fs.statSync(ARQ_VISUAIS).mtimeMs + '-' + encodeURIComponent(marcaPacotes()); // estilo importado (.zip) entrou, saiu ou foi trocado = relê também
   if (!cacheVisuais || cacheVisuais.mt !== mt) {
     try { cacheVisuais = { mt, ...(await import(pathToFileURL(ARQ_VISUAIS).href + '?v=' + mt)) }; }
     catch (e) { if (!cacheVisuais) throw e; console.error('visuais.mjs com erro, usando a versão anterior:', e.message); }
@@ -216,7 +223,7 @@ async function listarVozes() {
     lista.push({
       id: d.name.slice(4), pasta: d.name,
       titulo: info.titulo || d.name.slice(4),
-      original: info.original || null,
+      original: info.original || null, gerada: info.gerada === true,
       pronto: fs.existsSync(path.join(pasta, 'voz_aprimorada.mp3')),
       ultimo: info.ultimo || null,
       criadoEm: info.criadoEm || st.birthtime.toISOString(),
@@ -288,7 +295,8 @@ function exemploDoEstilo(estiloId, pastaId) {
 }
 // prévias curtas do estilo (motor\previas-estilos.mjs): { vertical: versão, horizontal: versão } — 0 = não tem
 function previasDoEstilo(id) {
-  const v = (o) => { for (const p of [path.join(AQUI, 'publico'), path.join(PASTA_PREMIUM, 'publico')]) { try { return Math.round(fs.statSync(path.join(p, 'estilos', 'previas', `${id}-${o}.mp4`)).mtimeMs); } catch {} } return 0; };
+  const doPacote = (o) => { try { return Math.round(fs.statSync(path.join(pacoteDoEstilo(id).pastaPrevias, `${o}.mp4`)).mtimeMs); } catch { return 0; } };
+  const v = (o) => { for (const p of [path.join(AQUI, 'publico'), path.join(PASTA_PREMIUM, 'publico')]) { try { return Math.round(fs.statSync(path.join(p, 'estilos', 'previas', `${id}-${o}.mp4`)).mtimeMs); } catch {} } return doPacote(o); };
   return { vertical: v('vertical'), horizontal: v('horizontal') };
 }
 function anotarAjuste(pastaId, texto) {
@@ -299,7 +307,7 @@ function anotarAjuste(pastaId, texto) {
 }
 async function listarBiblioteca() {
   const { ESTILOS } = await visuais();
-  const pastas = pastasPorEstilo();
+  const pastas = pastasPorEstilo(), pacotes = new Map(listarPacotes().map((p) => [p.id, p]));
   const estado = (pastaId) => {
     const ed = pastaId ? criadorEstilos.estado(pastaId) : null;
     return { status: ed?.status || null, ultimaEtapa: ed?.etapas?.at(-1)?.texto || null, posicaoFila: ed?.posicaoFila || 0, resumo: ed?.status === 'pronto' ? ed.resumo || null : null };
@@ -307,12 +315,12 @@ async function listarBiblioteca() {
   const lista = Object.entries(ESTILOS).map(([id, x]) => {
     const pastaId = pastas.get(id)?.pasta || null;
     const ped = pastaId ? lerJsonSeguro(path.join(PROJETOS, `estilo-${pastaId}`, 'pedido.json')) || {} : {};
-    const ex = exemploDoEstilo(id, pastaId);
+    const ex = exemploDoEstilo(id, pastaId), pac = x.pacote ? pacotes.get(id) : null;
     return {
-      id, nome: x.nome || id, desc: x.desc || '', pasta: pastaId,
-      origem: !pastaId || ped.embutido ? 'fabrica' : ped.baseDe ? 'variacao' : ped.doPrompt ? 'descricao' : ped.origem ? 'clonado' : 'importado', baseDe: ped.baseDe || null,
+      id, nome: x.nome || id, desc: x.desc || '', pasta: pastaId, ...(pac ? { pacote: { versao: pac.versao, autor: pac.autor } } : {}),
+      origem: pac ? 'pacote' : !pastaId || ped.embutido ? 'fabrica' : ped.baseDe ? 'variacao' : ped.doPrompt ? 'descricao' : ped.origem ? 'clonado' : 'importado', baseDe: ped.baseDe || null,
       ajustes: (ped.ajustes || []).slice(-5).reverse(), exemplo: ex ? Math.round(ex.m) : 0,
-      miniatura: fs.existsSync(path.join(AQUI, 'publico', 'estilos', `${id}.jpg`)) || fs.existsSync(path.join(PASTA_PREMIUM, 'publico', 'estilos', `${id}.jpg`)), ...estado(pastaId),
+      miniatura: fs.existsSync(path.join(AQUI, 'publico', 'estilos', `${id}.jpg`)) || fs.existsSync(path.join(PASTA_PREMIUM, 'publico', 'estilos', `${id}.jpg`)) || !!(pac?.pastaPrevias && fs.existsSync(path.join(pac.pastaPrevias, 'capa.jpg'))), ...estado(pastaId),
       previa: previasDoEstilo(id),
     };
   });
@@ -369,7 +377,7 @@ async function excluirEstilo({ estiloId, pastaId }) {
     }
   }
   for (const p of pastas) {
-    if (['editando', 'na-fila'].includes(criadorEstilos.estado(p)?.status)) throw new Error('O Claude está mexendo nesse estilo agora. Cancele (botão Acompanhar → Cancelar) e tente de novo.');
+    if (['editando', 'na-fila'].includes(criadorEstilos.estado(p)?.status)) throw new Error(`O ${nomeIA()} está mexendo nesse estilo agora. Cancele (botão Acompanhar → Cancelar) e tente de novo.`);
     if (baixandoEstilo.get(p)?.status === 'baixando') throw new Error('O vídeo de referência desse estilo ainda está baixando. Espere terminar e tente de novo.');
   }
   // arquivo aberto (player, Explorer) = o Windows não deixa mover: avisa antes de apagar pela metade
@@ -381,9 +389,12 @@ async function excluirEstilo({ estiloId, pastaId }) {
       throw new Error('Algum arquivo desse estilo está aberto (no player, no Explorer ou em outro programa). Feche e tente de novo.');
     }
   }
-  const lixeira = await paraLixeira([...pastas].map(pastaDoEstilo));
+  // estilo importado pronto (.zip): a pasta dele em estilos\ vai junto para a Lixeira (para voltar, é só importar o .zip de novo)
+  const pacote = estiloId && ESTILOS[estiloId].pacote ? pacoteDoEstilo(estiloId) : null;
+  if (pacote && trabalhoRodando()) throw new Error('Tem um vídeo sendo feito agora. Espere terminar para excluir este estilo.');
+  const lixeira = await paraLixeira([...[...pastas].map(pastaDoEstilo), ...(pacote ? [pacote.dir] : [])]);
   for (const p of pastas) { criadorEstilos.esquecer(p); baixandoEstilo.delete(p); }
-  if (estiloId) marcarExcluido(estiloId, true);
+  if (estiloId) marcarExcluido(estiloId, !pacote);
   console.log(`[excluir] estilo ${estiloId || '-'} · pastas ${[...pastas].join(', ') || '-'} → ${lixeira ? 'Lixeira' : 'apagado'}`);
   return { ok: true, lixeira, estilo: estiloId || null, pastas: [...pastas] };
 }
@@ -464,6 +475,7 @@ async function listarProjetos() {
       status,
       temPedido: !!pedido,
       ultimaEtapa: ed?.etapas?.at(-1)?.texto || null,
+      andamento: ed?.andamento ? { medido: ed.andamento.medido, geral: ed.andamento.geral } : null,
       posicaoFila: ed?.posicaoFila || 0,
       versao: temSaida ? Math.round(fs.statSync(path.join(pasta, saida)).mtimeMs) : 0,
     });
@@ -476,11 +488,12 @@ async function listarProjetos() {
 try { garantirIcone({ RAIZ, ffmpeg: ffmpeg() }); } catch {}
 // com --janela, o programa fecha quando a janela fecha — mas nunca no meio de uma edição, upload ou voz
 function trabalhoRodando() {
-  if (editor.ocupado() || criadorEstilos.ocupado() || perfis.ocupado()) return 'tem edição do Claude rodando';
+  if (editor.ocupado() || criadorEstilos.ocupado() || perfis.ocupado()) return `tem edição do ${nomeIA()} rodando`;
   if (atualizacoes?.ocupado()) return 'tem atualização sendo baixada ou mesclada';
   if (saude?.ocupado()) return 'o programa está baixando ou corrigindo uma parte dele';
   if (contasIA?.ocupado()) return 'tem uma IA sendo instalada ou atualizada';
   if (vozesOcupadas.size) return 'tem voz sendo aprimorada';
+  if (gerarVoz.ocupado()) return 'tem voz sendo gerada (ou as vozes estão sendo baixadas)';
   if ([...downloads.values(), ...baixandoEstilo.values()].some((d) => d.status === 'baixando')) return 'tem vídeo sendo baixado';
   if (aoVivo?.ocupado()) return 'tem live sendo gravada';
   if (revisao.ocupado()) return 'tem cortes sendo gerados';
@@ -493,7 +506,7 @@ function trabalhoRodando() {
 // o que impede excluir UM projeto (null = pode)
 function projetoOcupado(id, pasta) {
   if (enviosAtivos.has(pasta)) return 'os arquivos dele ainda estão sendo enviados';
-  if (['editando', 'na-fila'].includes(editor.estado(id)?.status)) return 'o Claude está editando esse vídeo (ou ele está na fila)';
+  if (['editando', 'na-fila'].includes(editor.estado(id)?.status)) return `o ${nomeIA()} está editando esse vídeo (ou ele está na fila)`;
   const live = aoVivo.estado(id);
   if (live && (['gravando', 'encerrando'].includes(live.status) || live.juntando)) return 'a live ainda está sendo gravada';
   if (downloads.get(id)?.status === 'baixando') return 'o vídeo ainda está sendo baixado';
@@ -514,8 +527,8 @@ function opcoesLimpeza() {
       const nome = path.basename(pasta);
       if (path.dirname(pasta) !== PROJETOS) return null;
       if (nome.startsWith('video-')) return projetoOcupado(nome.slice(6), pasta);
-      if (nome.startsWith('voz-')) return vozesOcupadas.has(pasta) ? 'a voz está sendo aprimorada' : null;
-      if (nome.startsWith('estilo-')) return criadorEstilos.ocupado() ? 'o Claude está criando ou ajustando um estilo' : null;
+      if (nome.startsWith('voz-')) return vozesOcupadas.has(pasta) ? 'a voz está sendo aprimorada' : gerarVoz.rodandoEm(nome.slice(4)) ? 'a voz está sendo gerada' : null;
+      if (nome.startsWith('estilo-')) return criadorEstilos.ocupado() ? `o ${nomeIA()} está criando ou ajustando um estilo` : null;
       return null;
     },
   };
@@ -816,7 +829,9 @@ const servidor = http.createServer(async (req, res) => {
     if (mv && req.method === 'GET') {
       const nome = nomeSeguro(decodeURIComponent(mv[2]));
       if (!nome || !EXT_AUDIO.includes(path.extname(nome).toLowerCase())) { res.writeHead(404); return res.end(); }
-      const baixar = url.searchParams.has('baixar') ? (nome.startsWith('voz_aprimorada') ? `${mv[1]}-aprimorada${path.extname(nome)}` : nome) : null;
+      // nome que começa com "voz-gerada" = o pedido do vídeo sabe que a voz é de IA (pedido.vozGerada), mesmo baixada e anexada à mão
+      const gerada = (await lerInfoVoz(pastaDaVoz(mv[1]))).gerada === true ? 'voz-gerada-' : '';
+      const baixar = url.searchParams.has('baixar') ? (nome.startsWith('voz_aprimorada') ? `${gerada}${mv[1]}-aprimorada${path.extname(nome)}` : gerada && nome.startsWith('voz_gerada') ? `${gerada}${mv[1]}${path.extname(nome)}` : nome) : null;
       return enviarArquivo(req, res, path.join(pastaDaVoz(mv[1]), nome), baixar);
     }
 
@@ -968,6 +983,7 @@ const servidor = http.createServer(async (req, res) => {
       // o que a tela vai mandar, já com o nome que cada arquivo terá no disco (sem repetir e sem nome de resultado do programa)
       const arquivos = nomesDoPedido(dados.arquivos, nomeSeguro);
       if (arquivos.length) pedido.arquivos = arquivos;
+      if (arquivos.some((a) => ['narracao', 'voz'].includes(a.tipo) && /^voz[-_]gerada/i.test(a.nome || a.salvo))) pedido.vozGerada = true; // menu Gerar voz: a legenda do post avisa que a voz é de IA
       if (retomada) { pedido.criadoEm = existente.criadoEm || pedido.criadoEm; for (const a of arquivos) if (chegou(pasta, a)) anotar(pedido, a.tipo, a.salvo); }
       // marca (Brand Kit): a escolhida no formulário ('' = nenhuma); sem o campo, vale a padrão
       noPedido(pedido, dados.marca !== undefined ? String(dados.marca) : (await import('../motor/marca.mjs')).marcaPadrao()?.id, { FONTE_PADRAO });
@@ -1093,6 +1109,24 @@ const servidor = http.createServer(async (req, res) => {
       try { criadorEstilos.iniciar(pastaId, ajusteClaude, String(d.modelo || '')); }
       catch (e) { return json(res, 400, { erro: e.message.replace('Esse vídeo já está', 'Esse estilo já está') }); }
       return json(res, 200, { pasta: pastaId });
+    }
+    // POST /api/estilos/importar-pacote?trocar=1 (corpo = o .zip) — estilo pronto, com cenas, sons e guia (motor\estilos.mjs).
+    // Já existe → 409 com existe: { nome, versao, antes } e a tela pergunta se é para trocar.
+    if (rota === '/api/estilos/importar-pacote' && req.method === 'POST') {
+      const trocar = url.searchParams.get('trocar') === '1';
+      await fsp.mkdir(PASTA_ESTILOS, { recursive: true });
+      const temp = path.join(PASTA_ESTILOS, `.recebendo-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.zip`);
+      let resp;
+      try {
+        await receberArquivo(req, temp, { limite: LIMITE_ZIP, msgLimite: 'Esse .zip é grande demais para um estilo (máximo 200 MB).' });
+        if (trocar && trabalhoRodando()) throw new Error('Tem um vídeo sendo feito agora. Espere terminar para trocar o estilo.');
+        const info = await instalarPacote(temp, { trocar, aoTrocar: (dir) => paraLixeira([dir]) });
+        marcarExcluido(info.id, false);
+        console.log(`[estilos] importado ${info.id} ${info.versao}`);
+        resp = [200, info];
+      } catch (e) { resp = [e.status || 400, { erro: e.message, ...(e.existe ? { existe: e.existe } : {}) }]; }
+      await fsp.rm(temp, { force: true, maxRetries: 5, retryDelay: 200 }).catch(() => {});
+      return json(res, ...resp);
     }
     // POST /api/estilos/biblioteca/novo { nome, descricao, modelo } — estilo NOVO do zero, só pela descrição (sem vídeo de exemplo)
     if (rota === '/api/estilos/biblioteca/novo' && req.method === 'POST') {
@@ -1235,6 +1269,9 @@ const servidor = http.createServer(async (req, res) => {
     if (await editorTela.rotas(req, res, rota, { json, lerCorpo, slug })) return;
     if (await editorCenas.rotas(req, res, rota, url, { json, lerCorpo, slug })) return;
     if (await midia.rotas(req, res, rota, { json, lerCorpo })) return;
+    if (await imagemIA.rotas(req, res, rota, { json, lerCorpo })) return;
+    if (await recorte.rotas(req, res, rota, { json, lerCorpo })) return;
+    if (await gerarVoz.rotas(req, res, rota, { json, lerCorpo })) return;
     if (await cenasUsuario.rotas(req, res, rota, { json, lerCorpo })) return;
 
     // POST /api/projetos/<id>/editar { ajuste?, modelo? }  (sem ajuste = edição completa a partir do pedido;
@@ -1435,6 +1472,9 @@ const servidor = http.createServer(async (req, res) => {
     if (!arq.startsWith(path.join(AQUI, 'publico'))) { res.writeHead(403); return res.end(); }
     // miniaturas, prévias e amostras do Kit Premium (premium\\publico): estilos, transições, músicas e efeitos
     if (!fs.existsSync(arq) && temPremium()) { const k = path.join(PASTA_PREMIUM, 'publico', relPub); if (k.startsWith(path.join(PASTA_PREMIUM, 'publico') + path.sep) && fs.existsSync(k)) arq = k; }
+    // capa e prévias de um estilo importado (.zip): estilos\<id>\previas
+    const mp = !fs.existsSync(arq) && rota.match(/^\/estilos\/(?:previas\/)?([a-z0-9-]+?)(?:-(vertical|horizontal)\.mp4|\.jpg)$/), pac = mp && pacoteDoEstilo(mp[1]);
+    if (pac?.pastaPrevias) arq = path.join(pac.pastaPrevias, mp[2] ? `${mp[2]}.mp4` : 'capa.jpg');
     return enviarArquivo(req, res, arq);
   } catch (e) {
     console.error(e);
@@ -1492,6 +1532,11 @@ function reconferirInstalacao() {
   } catch {}
 }
 
+// Um erro solto (ex.: o antivírus segurando um arquivo) fechava o programa inteiro, com tudo que estava rodando. Com ele já aberto, só anota.
+for (const ev of ['unhandledRejection', 'uncaughtException']) process.on(ev, (e) => {
+  console.error('Erro inesperado (o programa continua aberto):', e);
+  if (!servidor.listening) process.exit(1); // nem chegou a abrir: não tem o que manter
+});
 servidor.listen(PORTA, '127.0.0.1', () => {
   try { const n = sincronizarFontes(); if (n) console.log(`  Kit Premium: ${n} fontes copiadas para a biblioteca.`); } catch {}
   reconferirInstalacao();

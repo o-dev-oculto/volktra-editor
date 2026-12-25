@@ -157,7 +157,7 @@ const CT = (() => {
     if (d.status === 'pronto') {
       link.baixado = true;
       $('#c-baixar').textContent = '✔ Vídeo baixado';
-      $('#c-progresso-txt').textContent = '✔ Baixado. Agora marque a webcam (passo 3, se for live) e envie.';
+      $('#c-progresso-txt').textContent = '✔ Baixado. Se for live, marque a webcam em Mais opções. Depois é só enviar.';
       carregarQuadro(); validar();
     } else { ['#c-link', '#c-de', '#c-ate'].forEach((s) => ($(s).disabled = false)); $('#c-baixar').disabled = false; }
   }
@@ -190,6 +190,10 @@ const CT = (() => {
       const el = $('#c-ret-' + n), r = ret[n];
       Object.assign(el.style, { left: r.x * 100 + '%', top: r.y * 100 + '%', width: r.w * 100 + '%', height: r.h * 100 + '%' });
     }
+    // quadrado/redondo: só o quadrado do meio da área marcada é usado
+    const f = formatoCam(), lw = ret.cam.w * quadro.videoWidth, lh = ret.cam.h * quadro.videoHeight, lado = Math.min(lw, lh), meio = ['quadrado', 'circulo'].includes(f) && lado > 0;
+    Object.assign($('#c-forma').style, { display: meio ? 'block' : 'none', borderRadius: f === 'circulo' ? '50%' : '9%',
+      width: lado / lw * 100 + '%', height: lado / lh * 100 + '%', left: (1 - lado / lw) * 50 + '%', top: (1 - lado / lh) * 50 + '%' });
     desenharPrevia();
   }
   // arrastar (mover) e o canto (redimensionar)
@@ -209,6 +213,7 @@ const CT = (() => {
       el.addEventListener('pointermove', mover); el.addEventListener('pointerup', soltar);
     });
   }
+  const formatoCam = () => valorUnico($('#c-formato-cam')) || 'reto';
   // a mesma conta do motor\layout.mjs (em escala 1/4)
   function desenharPrevia() {
     const W = 270, H = 480, k = W / 1080;
@@ -226,24 +231,39 @@ const CT = (() => {
       pctx.drawImage(quadro, sx + (sw - cw) / 2, sy + (sh - ch) / 2, cw, ch, x, y, w, h);
     };
     const pc = +$('#c-altura').value / 100, legPos = valorUnico($('#c-leg-pos')) || 'meio';
-    let legY = 1440, emenda = null;
+    let legY = 1440;
+    const forma = formatoCam(), solta = forma !== 'reto', temBorda = $('#c-borda').checked, corBorda = $('#c-cor-borda').value;
+    const caber = (maxW, maxH) => { const p = forma === 'arredondado' ? (ret.cam.w * VW) / (ret.cam.h * VH) : 1, w = Math.min(maxW, maxH * p); return { w, h: w / p }; };
+    const contorno = (x, y, w, h, r) => { pctx.beginPath(); pctx.roundRect(x * k, y * k, w * k, h * k, r * k); };
+    const soltar = (x, y, w, h) => {
+      const b = temBorda ? 8 : 0, r = forma === 'circulo' ? Math.min(w, h) / 2 : Math.min(w, h) * 0.09;
+      if (b) { contorno(x, y, w, h, r); pctx.fillStyle = corBorda; pctx.fill(); }
+      pctx.save(); contorno(x + b, y + b, w - 2 * b, h - 2 * b, r - b); pctx.clip();
+      pinta(ret.cam, (x + b) * k, (y + b) * k, (w - 2 * b) * k, (h - 2 * b) * k); pctx.restore();
+    };
+    const borrado = (y, h) => { // o jogo borrado e escurecido atrás da webcam solta
+      pctx.save(); pctx.beginPath(); pctx.rect(0, y * k, W, h * k); pctx.clip(); pctx.filter = 'blur(8px)'; pinta(ret.jogo, 0, y * k, W, h * k); pctx.restore();
+      pctx.fillStyle = 'rgba(0,0,0,.35)'; pctx.fillRect(0, y * k, W, h * k);
+    };
     if (tipoLayout === 'cam-jogo' || tipoLayout === 'jogo-cam') {
       const Hc = Math.round(1920 * pc), Hg = 1920 - Hc, camCima = tipoLayout === 'cam-jogo';
-      pinta(ret.cam, 0, (camCima ? 0 : Hg) * k, W, Hc * k);
+      const yCam = camCima ? 0 : Hg;
+      if (solta) borrado(yCam, Hc); else pinta(ret.cam, 0, yCam * k, W, Hc * k);
       pinta(ret.jogo, 0, (camCima ? Hc : 0) * k, W, Hg * k);
-      emenda = camCima ? Hc : Hg;
-      legY = legPos === 'meio' ? emenda : legPos === 'cima' ? 330 : 1440;
+      if (temBorda) { pctx.fillStyle = corBorda; pctx.fillRect(0, (camCima ? Hc : Hg) * k - 0.75, W, 1.5); }
+      if (solta) { const q = caber(1000, Hc - 48); soltar((1080 - q.w) / 2, yCam + (Hc - q.h) / 2, q.w, q.h); }
+      legY = legPos === 'meio' ? (camCima ? Hc : Hg) : legPos === 'cima' ? 330 : 1440;
     } else if (tipoLayout === 'jogo-cam-canto') {
       pinta(ret.jogo, 0, 0, W, H);
-      const Wc = 1080 * 0.42, hc = Wc * (ret.cam.h * VH) / (ret.cam.w * VW), x = valorUnico($('#c-canto')) === 'esq' ? 40 : 1080 - Wc - 40;
-      pctx.fillStyle = '#22F23C'; pctx.fillRect(x * k, 270 * k, Wc * k, hc * k);
-      pinta(ret.cam, (x + 6) * k, (270 + 6) * k, (Wc - 12) * k, (hc - 12) * k);
+      const Wc = 1080 * 0.42, hc = solta ? caber(Wc, 1920).h : Wc * (ret.cam.h * VH) / (ret.cam.w * VW), b = temBorda ? 6 : 0, x = valorUnico($('#c-canto')) === 'esq' ? 40 : 1080 - Wc - 40;
+      if (solta) soltar(x, 270, Wc, hc);
+      else { pctx.fillStyle = corBorda; pctx.fillRect(x * k, 270 * k, Wc * k, hc * k); pinta(ret.cam, (x + b) * k, (270 + b) * k, (Wc - 2 * b) * k, (hc - 2 * b) * k); }
       legY = legPos === 'meio' ? 980 : legPos === 'cima' ? Math.min(1300, 270 + hc + 120) : 1440;
     } else {
-      pinta(tipoLayout === 'cam' ? ret.cam : ret.jogo, 0, 0, W, H);
+      if (tipoLayout === 'cam' && solta) { const q = caber(1000, 1320); borrado(0, 1920); soltar((1080 - q.w) / 2, 250 + (1320 - q.h) / 2, q.w, q.h); }
+      else pinta(tipoLayout === 'cam' ? ret.cam : ret.jogo, 0, 0, W, H);
       legY = legPos === 'meio' ? 960 : legPos === 'cima' ? 330 : 1440;
     }
-    if (emenda !== null) { pctx.fillStyle = '#22F23C'; pctx.fillRect(0, emenda * k - 1.5, W, 3); }
     // áreas cobertas pelo app + a legenda
     pctx.fillStyle = 'rgba(255,60,60,.18)'; pctx.fillRect(0, 0, W, 250 * k); pctx.fillRect(0, H - 350 * k, W, 350 * k);
     pctx.font = '900 19px "Arial Black", sans-serif'; pctx.textAlign = 'center'; pctx.textBaseline = 'middle'; pctx.lineJoin = 'round';
@@ -260,18 +280,22 @@ const CT = (() => {
     $('#c-ret-jogo').classList.toggle('escondido', tipoLayout === 'cam');
     $('#c-canto-bloco').classList.toggle('escondido', tipoLayout !== 'jogo-cam-canto');
     $('#c-altura-bloco').classList.toggle('escondido', !['cam-jogo', 'jogo-cam'].includes(tipoLayout));
+    $('#c-formato-bloco').classList.toggle('escondido', tipoLayout === 'jogo');
     escolherUnico($('#c-leg-pos'), ['cam-jogo', 'jogo-cam'].includes(tipoLayout) ? 'meio' : 'baixo');
     carregarQuadro(); posicionarRets();
   });
   $('#c-altura').addEventListener('input', () => { $('#c-altura-txt').textContent = $('#c-altura').value + '%'; desenharPrevia(); });
   $$('#c-leg-pos .chip, #c-canto .chip').forEach((c) => c.addEventListener('click', () => setTimeout(desenharPrevia)));
+  $('#c-formato-cam').addEventListener('click', () => setTimeout(posicionarRets));
+  ['#c-borda', '#c-cor-borda'].forEach((s) => $(s).addEventListener('input', desenharPrevia));
   const r3 = (r) => ({ x: +r.x.toFixed(4), y: +r.y.toFixed(4), w: +r.w.toFixed(4), h: +r.h.toFixed(4) });
   const layoutEscolhido = () => (tipoLayout === 'normal' ? null : {
     tipo: tipoLayout, cam: r3(ret.cam), jogo: r3(ret.jogo), legenda: valorUnico($('#c-leg-pos')) || 'meio',
     canto: valorUnico($('#c-canto')) || 'dir', proporcaoCam: +$('#c-altura').value / 100,
+    formatoCam: formatoCam(), borda: $('#c-borda').checked, corBorda: $('#c-cor-borda').value,
   });
 
-  // layout salvo no pedido (vídeo já baixado): webcam/jogo marcados, canto, legenda e altura da cam
+  // layout salvo no pedido (vídeo já baixado): webcam/jogo marcados, canto, legenda, altura, formato e borda da cam
   function aplicarLayout(l) {
     if (!l?.tipo) return;
     if (l.cam) Object.assign(ret.cam, l.cam);
@@ -279,6 +303,8 @@ const CT = (() => {
     $(`#c-layouts .c-layout[data-v="${l.tipo}"]`)?.click();
     if (l.legenda) escolherUnico($('#c-leg-pos'), l.legenda);
     if (l.canto) escolherUnico($('#c-canto'), l.canto);
+    escolherUnico($('#c-formato-cam'), l.formatoCam || 'reto');
+    $('#c-borda').checked = l.borda !== false; $('#c-cor-borda').value = l.corBorda || '#22F23C';
     if (l.proporcaoCam) { $('#c-altura').value = Math.round(l.proporcaoCam * 100); $('#c-altura').dispatchEvent(new Event('input')); }
     posicionarRets(); desenharPrevia();
   }
@@ -300,16 +326,17 @@ const CT = (() => {
       enxugar, chamadaFinal: $('#c-chamada').value.trim(), layout: layoutEscolhido(), chat: $('#c-chat').checked, revisar: $('#c-revisar').checked, seguirRosto: tipoLayout !== 'normal' || $('#c-rosto').checked,
     };
   }
-  function faltando() {
-    if (!slug($('#c-titulo').value)) return 'Dê um nome para os cortes.';
-    if (origem === 'arquivo' && !videos.itens.length) return 'Anexe o vídeo longo.';
-    if (origem === 'link' && link.aovivo && !link.baixado) return 'Espere o 1º minuto da gravação (para marcar a webcam).';
-    if (origem === 'link' && !link.baixado) return link.info?.aoVivo ? 'Clique em "Começar a gravar" (passo 2).' : 'Baixe o vídeo pelo link (passo 2).';
-    if (origem === 'baixados' && !link.baixado) return 'Escolha um dos vídeos já baixados (passo 2).';
-    return null;
+  function faltaVideo() {
+    if (origem === 'arquivo') return videos.itens.length ? null : ['Anexe o vídeo longo.', '#c-origem', 'vídeo longo'];
+    if (link.baixado) return null;
+    if (origem === 'baixados') return ['Escolha um dos vídeos já baixados (passo 2).', '#c-origem', 'escolher um vídeo já baixado'];
+    if (link.aovivo) return ['Espere o 1º minuto da gravação (para marcar a webcam).', '#c-aovivo', 'esperar o 1º minuto da gravação'];
+    return link.info?.aoVivo ? ['Clique em "Começar a gravar" (passo 2).', '#c-aovivo', 'começar a gravar'] : ['Baixe o vídeo pelo link (passo 2).', '#c-link', 'baixar o vídeo pelo link'];
   }
+  const pendencias = () => [!slug($('#c-titulo').value) && ['Dê um nome para os cortes.', '#c-titulo', 'nome'], faltaVideo()].filter(Boolean);
+  const faltando = () => pendencias()[0]?.[0] || null;
   const botao = () => {
-    prepararBotao(form, faltando)();
+    prepararBotao(form, pendencias)();
     const temLink = link.info || /^https?:\/\//i.test($('#c-link').value.trim());
     travarBotao($('#c-baixar'), link.baixado || temLink ? null : 'Cole o link do vídeo (começa com http).');
     $('#c-baixar').disabled = !!link.baixado;
@@ -385,16 +412,16 @@ const KR = (() => {
     if (!tem.includes(fonte)) fonte = tem[0] || '';
     $('#k-fonte').innerHTML = tem.map((f) => {
       const x = FONTES.find((y) => y.arquivo === f);
-      return `<button class="chip ${f === fonte ? 'sel' : ''}" data-v="${esc(f)}" style="font-family:'${familiaCss(f)}';font-size:17px;text-transform:uppercase">${esc(nomeBonito(x))}</button>`;
+      return `<button class="chip ${f === fonte ? 'sel' : ''}" data-v="${esc(f)}" style="font-family:'${familiaCss(f)}';font-size:var(--letra-m);text-transform:uppercase">${esc(nomeBonito(x))}</button>`;
     }).join('');
     $$('#k-fonte .chip').forEach((c) => { c.onclick = () => { fonte = c.dataset.v; escolherUnico($('#k-fonte'), fonte); }; });
   }
   aoMudarFontes.push(desenharFontes);
-  function faltando() {
-    if (!slug($('#k-titulo').value)) return 'Dê um nome para o carrossel.';
-    if (!$('#k-roteiro').value.trim()) return 'Escreva o assunto ou o conteúdo dos slides.';
-    return null;
-  }
+  const pendencias = () => [
+    !slug($('#k-titulo').value) && ['Dê um nome para o carrossel.', '#k-titulo', 'nome'],
+    !$('#k-roteiro').value.trim() && ['Escreva o assunto ou o conteúdo dos slides.', '#k-roteiro', 'conteúdo'],
+  ].filter(Boolean);
+  const faltando = () => pendencias()[0]?.[0] || null;
   // modelos prontos do Kit Premium (premium\carrossel\carrossel-*.json): cores e fonte do título já escolhidas
   const kitModelos = async () => {
     let modelos = [];
@@ -415,7 +442,7 @@ const KR = (() => {
     }
   };
   if (window.KIT_PRONTO) kitModelos(); else window.addEventListener('kit-premium', kitModelos);
-  const botao = prepararBotao(form, faltando);
+  const botao = prepararBotao(form, pendencias);
   $('.enviar', form).onclick = () => {
     const f = faltando(); if (f) return void ($('.erro-msg', form).textContent = f);
     const perfil = $('#k-perfil').value.trim();
@@ -446,7 +473,7 @@ async function abrirPecas(id) {
   const url = (a, baixar) => `/projetos/${id}/arq/${a.split('/').map(encodeURIComponent).join('/')}${baixar ? '?baixar' : `?v=${p.versao}`}`;
   const cortes = p.tipo === 'cortes';
   $('#pc-titulo').textContent = p.titulo;
-  $('#pc-meta').textContent = cortes ? `${p.pecas.length} corte(s) · vertical 9:16 · cada um com legenda .srt e texto para o post` : `${p.pecas.length} slide(s) · ${p.pecas[0]?.largura || 1080}×${p.pecas[0]?.altura || 1350}`;
+  $('#pc-meta').textContent = cortes ? `${qtd(p.pecas.length, 'corte')} · vertical 9:16 · cada um com legenda .srt e texto para o post` : `${qtd(p.pecas.length, 'slide')} · ${p.pecas[0]?.largura || 1080}×${p.pecas[0]?.altura || 1350}`;
   $('#pc-grade').className = 'pc-grade ' + (cortes ? 'cortes' : 'slides');
   $('#pc-grade').innerHTML = p.pecas.map((x, i) => cortes ? `
     <div class="pc-item">
@@ -469,8 +496,8 @@ async function abrirPecas(id) {
       <div class="pc-botoes"><b>${i + 1}</b><a class="botao fantasma" href="${url(x.arquivo, true)}">Baixar</a></div>
     </div>`).join('') || '<div class="vazio">Nada gerado ainda.</div>';
   const acoes = [`<button class="botao fantasma" onclick="fetch('/api/projetos/${id}/abrir',{method:'POST'})">Abrir pasta</button>`];
-  if (cortes) acoes.unshift(`<button class="botao fantasma" onclick="fecharPecas(); RV.abrir('${id}')" title="Ajustar começo e fim e gerar de novo sem o Claude">✂ Revisar tempos</button>`);
-  if (cortes) acoes.unshift(`<span class="pc-mais"><select class="campo" id="pc-mais-n"><option value="5">5</option><option value="10" selected>10</option><option value="15">15</option></select><button class="botao" id="pc-mais" title="O Claude procura mais momentos na live, sem repetir os cortes que já existem">+ Gerar mais cortes</button></span>`);
+  if (cortes) acoes.unshift(`<button class="botao fantasma" onclick="fecharPecas(); RV.abrir('${id}')" title="Ajustar começo e fim e gerar de novo sem o ${nomeIA()}">✂ Revisar tempos</button>`);
+  if (cortes) acoes.unshift(`<span class="pc-mais"><select class="campo" id="pc-mais-n"><option value="5">5</option><option value="10" selected>10</option><option value="15">15</option></select><button class="botao" id="pc-mais" title="O ${nomeIA()} procura mais momentos na live, sem repetir os cortes que já existem">+ Gerar mais cortes</button></span>`);
   if (!cortes) acoes.unshift('<button class="botao fantasma" data-copiar="carrossel/legenda-post.txt">Copiar legenda do post</button>', '<button class="botao" id="pc-todos">Baixar todos</button>');
   $('#pc-acoes').innerHTML = acoes.join('');
   $$('#m-pecas [data-copiar]').forEach((b) => {
@@ -527,7 +554,9 @@ const TH = (() => {
   const W = () => (st.fmt === '16x9' ? 1280 : 1080), H = () => (st.fmt === '16x9' ? 720 : 1920);
   const extras = () => valoresMulti($('#th-extras'));
   let caixas = {}, arrasto = null;
-  let origem = 'projeto', urlVideoAnexado = null; // de onde vem a imagem: projeto | video | imagem | fundo
+  let origem = 'projeto'; // de onde vem a imagem: projeto | video | imagem | fundo | ia
+  const exato = (t) => t + 2e-7; // o navegador conta em milionésimos e corta o resto: sem a sobra, voltar ao mesmo tempo podia cair no quadro anterior
+  let volta = null; // desfazer: o que volta junto com o quadro do vídeo ({ t, foto, fx, fy, posta }); foto = null quando a imagem é o próprio quadro
 
   // mini (como aparece na lista do YouTube)
   const mini = document.createElement('div');
@@ -660,8 +689,6 @@ const TH = (() => {
       const g = ctx.createLinearGradient(0, 0, W(), H());
       g.addColorStop(0, '#1b2a1d'); g.addColorStop(1, '#050605');
       ctx.fillStyle = g; ctx.fillRect(ax, ay, aw, ah);
-      ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.font = `600 ${Math.round(H() * 0.035)}px Segoe UI`; ctx.textAlign = 'center';
-      ctx.fillText('escolha um vídeo, uma foto ou um fundo pronto', ax + aw / 2, ay + ah * 0.3);
       caixas.foto = null; return;
     }
     const img = fotoProcessada();
@@ -684,7 +711,7 @@ const TH = (() => {
       ctx.drawImage(tmp, 0, 0);
     } else ctx.drawImage(img, dx, dy, dw, dh);
     ctx.restore();
-    caixas.foto = { dw, dh };
+    caixas.foto = { dw, dh, dx, dy };
   }
   // raios de luz / brilho atrás (saem de trás da imagem por cima ou da mira ⊕), luz colorida de lado, vinheta
   function desenharLuzes() {
@@ -1078,6 +1105,9 @@ const TH = (() => {
     if (comGuias) guias(); else caixas.foco = null;
     mini.style.display = st.fmt === '16x9' ? '' : 'none';
     if (st.fmt === '16x9') { miniCtx.clearRect(0, 0, 246, 138); miniCtx.drawImage(cv, 0, 0, 246, 138); }
+    $('#th-comeco').classList.toggle('em-pe', st.fmt === '9x16');
+    $('#th-comeco').classList.toggle('escondido', !!st.foto || !!video.getAttribute('src') || !!(st.camadas.length || st.textos.length || st.borroes.length || v('#th-linha1').trim() || v('#th-linha2').trim()));
+    mostrarValores(); anotarLogo();
   }
   let agendado = false;
   const redesenhar = () => { if (agendado) return; agendado = true; requestAnimationFrame(() => { agendado = false; desenhar(); }); };
@@ -1292,17 +1322,30 @@ const TH = (() => {
   listarTextos();
 
   // ---------- imagem: quadro de um vídeo ou foto ----------
-  function pegarQuadro() {
-    if (!video.videoWidth || origem === 'fundo') return;
-    const c = document.createElement('canvas'); c.width = video.videoWidth; c.height = video.videoHeight;
-    c.getContext('2d').drawImage(video, 0, 0); st.foto = c;
+  // O "seeked" pode chegar antes de o quadro existir (cópia transparente, logo depois de abrir) ou ainda com o quadro do pulo anterior:
+  // quem manda é o aviso de quadro mostrado (requestVideoFrameCallback); o tempo de espera é só a reserva.
+  let esperaQuadro = 0, chegou = false;
+  const prova = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
+  const quadroPronto = () => { prova.clearRect(0, 0, 1, 1); prova.drawImage(video, 0, 0, 1, 1); return prova.getImageData(0, 0, 1, 1).data[3] > 0; };
+  function pegarQuadro(vez = 0) {
+    clearTimeout(esperaQuadro); esperaQuadro = 0;
+    if (!video.videoWidth || origem === 'fundo' || !video.getAttribute('src')) return;
+    if (!volta?.foto && vez < 100 && !quadroPronto()) { esperaQuadro = setTimeout(() => pegarQuadro(vez + 1), 30); return; }
+    if (volta && !video.seeking && Math.abs(video.currentTime - volta.t) > 0.01) volta = null; // saiu do quadro que tinha voltado
+    if (volta?.foto) st.foto = volta.foto;
+    else {
+      const c = document.createElement('canvas'); c.width = video.videoWidth; c.height = video.videoHeight;
+      c.getContext('2d').drawImage(video, 0, 0); c.quadro = true; st.foto = c;
+    }
+    if (volta && !volta.posta && !video.seeking) { st.fx = volta.fx; st.fy = volta.fy; volta.posta = true; }
     $('#th-tempo-txt').textContent = `${video.currentTime.toFixed(2)} s`;
     desenhar();
   }
   video.addEventListener('loadedmetadata', () => {
     $('#th-tempo').max = video.duration;
     $('#th-quadro').classList.remove('escondido');
-    video.currentTime = Math.min(video.duration * 0.3, Math.max(0, video.duration - 0.1));
+    video.currentTime = volta && !volta.posta ? exato(volta.t) : Math.min(video.duration * 0.3, Math.max(0, video.duration - 0.1));
+    $('#th-tempo').value = video.currentTime;
     montarTira();
   });
   // tira com 10 quadros do vídeo inteiro (num vídeo escondido separado, para não atrapalhar o quadro escolhido)
@@ -1330,12 +1373,21 @@ const TH = (() => {
   const pular = (s) => { video.currentTime = Math.max(0, Math.min((video.duration || 0) - 0.04, video.currentTime + s)); $('#th-tempo').value = video.currentTime; };
   $('#th-volta1s').onclick = () => pular(-1);
   $('#th-avanca1s').onclick = () => pular(1);
-  // origem da imagem: projeto | vídeo anexado | imagem anexada
-  function escolherOrigem(o) {
+  // foto que não vem de vídeo (anexada ou criada com IA): o vídeo sai, senão um quadro novo apagaria a foto
+  function usarFoto(img) {
+    window.TO?.outraImagem();
+    st.foto = img; st.fx = 0.5; st.fy = 0.5; video.removeAttribute('src'); $('#th-arquivo').value = ''; $('#th-quadro').classList.add('escondido'); tiraVez++; desenhar();
+  }
+  // origem da imagem: projeto | vídeo anexado | imagem anexada | fundo pronto | criada com IA (thumb-ia.js)
+  function mostrarOrigem(o) {
     origem = o;
     $$('#th-origem .th-origem').forEach((b) => b.classList.toggle('sel', b.dataset.v === o));
-    ['projeto', 'video', 'imagem', 'fundo'].forEach((x) => $('#th-src-' + x).classList.toggle('escondido', x !== o));
-    if (o === 'imagem' || o === 'fundo') $('#th-quadro').classList.add('escondido');
+    ['projeto', 'video', 'imagem', 'fundo', 'ia'].forEach((x) => $('#th-src-' + x).classList.toggle('escondido', x !== o));
+    if (['imagem', 'fundo', 'ia'].includes(o)) $('#th-quadro').classList.add('escondido');
+  }
+  function escolherOrigem(o) {
+    mostrarOrigem(o);
+    if (o === 'ia') window.TI?.abrir();
     if (o === 'fundo') { // fundo gerado: o vídeo sai (senão um quadro novo apagaria o fundo)
       video.removeAttribute('src'); video.load(); tiraVez++; st.fx = 0.5; st.fy = 0.5; $('#th-zoom').value = 1;
       desenharFundosProntos(); desenhar();
@@ -1349,13 +1401,16 @@ const TH = (() => {
   ['#th-fundo-c1', '#th-fundo-c2'].forEach((s) => $(s).addEventListener('input', () => { clearTimeout(prevFundo); prevFundo = setTimeout(desenharFundosProntos, 120); }));
   ligarSoltar($('#th-soltar-video'), ehVideo, false, ([f]) => {
     if (!f) return;
-    if (urlVideoAnexado) URL.revokeObjectURL(urlVideoAnexado);
-    urlVideoAnexado = URL.createObjectURL(f);
-    st.projeto = ''; $('#th-projeto').value = '';
+    volta = null; st.projeto = ''; $('#th-projeto').value = '';
     $('#th-video-nome').textContent = '· ' + f.name;
-    video.src = urlVideoAnexado;
+    video.src = URL.createObjectURL(f); // só aponta para o arquivo (não ocupa memória); fica valendo para o desfazer
   });
-  video.addEventListener('seeked', pegarQuadro);
+  const avisaQuadro = !!video.requestVideoFrameCallback;
+  const ouvirQuadro = () => video.requestVideoFrameCallback(() => { chegou = true; if (!video.seeking) pegarQuadro(); ouvirQuadro(); });
+  if (avisaQuadro) ouvirQuadro();
+  video.addEventListener('seeking', () => { chegou = false; });
+  video.addEventListener('seeked', () => { if (chegou || !avisaQuadro) return pegarQuadro(); clearTimeout(esperaQuadro); esperaQuadro = setTimeout(pegarQuadro, 150); });
+  for (const ev of ['pointerdown', 'input']) $('#th-quadro').addEventListener(ev, () => { volta = null; }, true); // o usuário escolhendo outro quadro
   video.addEventListener('error', () => video.getAttribute('src') && msg('Não consegui abrir esse vídeo no navegador (o formato pode não ser suportado). Arraste uma foto.', true));
   $('#th-tempo').addEventListener('input', () => { video.currentTime = +v('#th-tempo'); });
   $('#th-volta').onclick = () => { video.currentTime = Math.max(0, video.currentTime - 1 / 30); $('#th-tempo').value = video.currentTime; };
@@ -1363,7 +1418,7 @@ const TH = (() => {
   ligarSoltar($('#th-soltar'), ehImagem, false, ([f]) => {
     if (!f) return;
     const img = new Image();
-    img.onload = () => { st.foto = img; st.fx = 0.5; st.fy = 0.5; video.removeAttribute('src'); $('#th-arquivo').value = ''; $('#th-quadro').classList.add('escondido'); tiraVez++; desenhar(); };
+    img.onload = () => usarFoto(img);
     img.src = URL.createObjectURL(f);
   });
   function arquivosDo(p) {
@@ -1374,13 +1429,13 @@ const TH = (() => {
     (p.videos || []).forEach((n) => l.push([n, 'Original: ' + n]));
     return l;
   }
-  function escolherProjeto(id) {
+  function porProjeto(id) { // o projeto e a lista de arquivos dele (sem abrir nenhum) → os arquivos
     st.projeto = id;
-    const p = PROJETOS.find((x) => x.id === id);
-    const arqs = arquivosDo(p);
+    const arqs = arquivosDo(PROJETOS.find((x) => x.id === id));
     $('#th-arquivo').innerHTML = arqs.length ? arqs.map(([a, r]) => `<option value="${esc(a)}">${esc(r)}</option>`).join('') : '<option value="">(sem vídeo)</option>';
-    if (arqs.length) escolherArquivo(arqs[0][0]);
+    return arqs;
   }
+  function escolherProjeto(id) { const arqs = porProjeto(id); if (arqs.length) escolherArquivo(arqs[0][0]); }
   // 📸 foto do motor (vídeo animado pronto): o quadro desenhado de novo, sem legenda/textos (interface\animado-rotas.mjs)
   const ehAnimado = (id) => { const p = PROJETOS.find((x) => x.id === id); return !!p && (p.formato === 'animado' || p.tipo === 'animado') && !!p.temVideoEditado; };
   function mostrarMotor() { $('#th-motor').classList.toggle('escondido', !(st.projeto && ehAnimado(st.projeto) && v('#th-arquivo') === 'video_editado.mp4')); }
@@ -1398,7 +1453,7 @@ const TH = (() => {
   };
   function escolherArquivo(a) {
     if (!a || !st.projeto) return;
-    $('#th-arquivo').value = a;
+    volta = null; $('#th-arquivo').value = a;
     $('#th-video-nome').textContent = '';
     video.src = `/projetos/${st.projeto}/arq/${a.split('/').map(encodeURIComponent).join('/')}`;
     mostrarMotor();
@@ -1478,6 +1533,132 @@ const TH = (() => {
   }
   aoMudarFontes.push(desenharFontes);
 
+  // ---------- valor de cada controle (dois cliques = volta ao padrão) ----------
+  const PCT = (x) => `${Math.round(x)}%`, GRAU = (x) => `${Math.round(x)}°`;
+  const COMO = { zoom: (x) => `${(+x).toFixed(2).replace(/0$/, '').replace('.', ',')}×`, giro: GRAU, 'seta-giro': GRAU, 'camada-giro': GRAU };
+  const faixas = $$('#tela-thumb .th-faixas input[type=range]').map((el) => {
+    const nome = [...el.parentElement.childNodes].find((n) => n.nodeType === 3 && n.data.trim()), topo = document.createElement('span'), val = document.createElement('output');
+    topo.className = 'th-faixa-topo'; topo.append(nome.data.trim(), val); nome.replaceWith(topo);
+    const como = COMO[el.id.replace('th-', '')] || PCT, volta = () => { el.value = el.defaultValue; el.dispatchEvent(new Event('input', { bubbles: true })); };
+    const ajuda = el.parentElement.title;
+    topo.title = el.title = `${ajuda ? ajuda + '. ' : ''}Dois cliques: volta ao padrão (${como(el.defaultValue)})`;
+    el.addEventListener('dblclick', volta); topo.addEventListener('dblclick', volta);
+    return { el, val, como };
+  });
+  function mostrarValores() {
+    for (const f of faixas) { const t = f.como(f.el.value); if (f.val.textContent !== t) f.val.textContent = t; f.val.classList.toggle('mudou', f.el.value !== f.el.defaultValue); }
+  }
+
+  // ---------- desfazer / refazer (Ctrl+Z / Ctrl+Y) ----------
+  // Não há nada para lembrar em cada botão: toda mudança passa pelo desenhar(), e quando ela assenta (ninguém arrastando, vídeo carregado)
+  // o retrato novo é comparado com o último. Controle novo que muda a imagem: só entra em CONTROLES (ou no st).
+  const CONTROLES = ['zoom', 'brilho', 'contraste', 'saturacao', 'cor-painel', 'nitidez', 'vinheta', 'foco', 'grao', 'cor-fx', 'linha1', 'linha2', 'emoji', 'selo', 'seta-giro', 'extra-tam', 'cor-extra', 'fundo-c1', 'fundo-c2'];
+  const feitos = [], desfeitos = [], MAX_VOLTAS = 60;
+  let retrato = null, esperaAnotar = 0;
+  const numeros = new WeakMap(); let proximo = 1; // cada foto/imagem ganha um número, para comparar os retratos
+  const numero = (o) => { if (!o) return 0; if (!numeros.has(o)) numeros.set(o, proximo++); return numeros.get(o); };
+  function retratar() {
+    const src = video.getAttribute('src') || '', abrindo = !!src && !video.error && video.readyState < 1, quadro = abrindo || !!st.foto?.quadro, fundo = origem === 'fundo';
+    const r = {
+      fmt: st.fmt, modelo: st.modelo, fx: st.fx, fy: st.fy, pos: structuredClone(st.pos), fundo: { ...st.fundo },
+      camadas: st.camadas.map((c) => ({ ...c })), borroes: st.borroes.map((b) => ({ ...b })),
+      textos: st.textos.map((t, i) => ({ ...t, props: propsDoTexto(i) })), principal: propsDoTexto(-1),
+      controles: Object.fromEntries(CONTROLES.map((k) => [k, v('#th-' + k)])), look: valorUnico($('#th-look')) || '', luzes: valoresMulti($('#th-fx')), extras: extras(),
+      origem, projeto: st.projeto, arquivo: v('#th-arquivo'), src, tempo: abrindo ? null : src ? video.currentTime : 0, nomeVideo: $('#th-video-nome').textContent,
+      quadro, foto: quadro || fundo ? null : st.foto,
+    };
+    const n4 = (x) => Math.round(x * 1e4) / 1e4;
+    // origem sozinha não conta: trocar de aba sem escolher nada não muda a imagem
+    r.chave = JSON.stringify({ ...r, origem: fundo, arquivo: 0, nomeVideo: 0, fx: st.foto ? n4(r.fx) : 0, fy: st.foto ? n4(r.fy) : 0, tempo: Math.round(r.tempo * 100), foto: numero(r.foto),
+      fundo: fundo ? r.fundo : 0, camadas: r.camadas.map((c) => ({ ...c, img: numero(c.img) })) });
+    return r;
+  }
+  const carregando = () => !!video.getAttribute('src') && !video.error && (video.readyState < 2 || video.seeking || !!esperaQuadro);
+  function anotar() { // guarda o retrato se a imagem mudou desde o último
+    clearTimeout(esperaAnotar); esperaAnotar = 0;
+    const r = retratar();
+    if (retrato && r.chave !== retrato.chave && !retrato.provisorio) { feitos.push(retrato); if (feitos.length > MAX_VOLTAS) feitos.shift(); desfeitos.length = 0; }
+    retrato = r; botoesVoltar();
+  }
+  function anotarLogo() {
+    clearTimeout(esperaAnotar);
+    esperaAnotar = setTimeout(() => (arrasto || carregando() ? anotarLogo() : anotar()), 350);
+  }
+  function botoesVoltar() { $('#th-desfazer').disabled = !feitos.length; $('#th-refazer').disabled = !desfeitos.length; }
+  function restaurar(r) {
+    Object.assign(st, { fmt: r.fmt, modelo: r.modelo, fx: r.fx, fy: r.fy, pos: structuredClone(r.pos), fundo: { ...r.fundo }, propsPrincipal: r.principal,
+      camadas: r.camadas.map((c) => ({ ...c })), borroes: r.borroes.map((b) => ({ ...b })), textos: r.textos.map((t) => ({ ...t })) });
+    for (const k of CONTROLES) $('#th-' + k).value = r.controles[k];
+    escolherUnico($('#th-formato'), r.fmt); escolherUnico($('#th-modelos'), r.modelo); escolherUnico($('#th-look'), r.look);
+    for (const [g, l] of [['#th-fx', r.luzes], ['#th-extras', r.extras]]) $$('.chip', $(g)).forEach((c) => c.classList.toggle('sel', l.includes(c.dataset.v)));
+    $$('#th-presets .chip').forEach((c) => c.classList.remove('sel'));
+    // o que estava escolhido continua, se ainda existir
+    st.alvoTexto = Math.min(st.alvoTexto, st.textos.length - 1); porTexto(st.alvoTexto < 0 ? r.principal : st.textos[st.alvoTexto].props); listarTextos();
+    escolherCamada(Math.min(st.camSel, st.camadas.length - 1)); escolherBorrao(Math.min(st.borSel, st.borroes.length - 1));
+    // de onde vem a imagem
+    mostrarOrigem(r.origem); $('#th-projeto').value = r.projeto; porProjeto($('#th-projeto').value); $('#th-arquivo').value = r.arquivo;
+    $('#th-video-nome').textContent = r.nomeVideo; mostrarMotor();
+    if (r.origem === 'fundo') desenharFundosProntos();
+    if (!r.quadro) st.foto = r.foto;
+    volta = r.src && r.tempo !== null ? { t: r.tempo, foto: r.quadro ? null : r.foto, fx: r.fx, fy: r.fy, posta: false } : null;
+    const src = video.getAttribute('src') || '';
+    if (!r.src) { if (src) { video.removeAttribute('src'); video.load(); tiraVez++; } $('#th-quadro').classList.add('escondido'); }
+    else {
+      $('#th-quadro').classList.toggle('escondido', !['projeto', 'video'].includes(r.origem));
+      if (src !== r.src) video.src = r.src;
+      else if (video.readyState < 1) { /* ainda abrindo (voltas seguidas): o loadedmetadata já vai para volta.t */ }
+      else if (Math.abs(video.currentTime - r.tempo) > 5e-6) { video.currentTime = exato(r.tempo); $('#th-tempo').value = r.tempo; }
+      else if (!carregando()) { if (volta) volta.posta = true; if (r.quadro && !st.foto?.quadro) pegarQuadro(); }
+    }
+    window.TI?.aoVoltar(st.foto);
+    retrato = r; desenhar(); botoesVoltar();
+  }
+  function voltarUm(de, para) {
+    if (!volta || volta.posta || !carregando()) anotar(); // o que acabou de mudar e ainda não foi guardado (menos no meio de outra volta)
+    const r = de.pop(); if (!r) return;
+    para.push(retrato); restaurar(r);
+  }
+  const desfazer = () => voltarUm(feitos, desfeitos), refazer = () => voltarUm(desfeitos, feitos);
+  $('#th-desfazer').onclick = desfazer; $('#th-refazer').onclick = refazer;
+  document.addEventListener('keydown', (e) => {
+    if (!(e.ctrlKey || e.metaKey) || e.altKey || !telaAberta() || $('.modal:not(.escondido)')) return;
+    if (e.target.matches('textarea, input:not([type=range], [type=color], [type=checkbox])')) return; // escrevendo: vale o desfazer do próprio campo
+    const k = e.key.toLowerCase(); if (k !== 'z' && k !== 'y') return;
+    e.preventDefault(); if (k === 'y' || e.shiftKey) refazer(); else desfazer();
+  });
+
+  // ---------- opções prontas (thumb-opcoes.js): um retrato montado pelo programa, em vez de guardado ----------
+  const FORA = ['#th-look', '#th-fx', '#th-extras', '#th-estilo-texto'], TEXTO = ['fonte', 'tamanho', 'giro', 'cor-texto', 'cor-destaque', 'cor-contorno'];
+  /** desenha o retrato r (com a foto dada) numa imagem pequena e devolve a tela como estava, na mesma tarefa: nada pisca */
+  function pintar(r, foto, largura) {
+    const era = { ...st }, eraOrigem = origem, eraProc = proc, valores = [...CONTROLES, ...TEXTO].map((k) => [k, v('#th-' + k)]), chips = FORA.map((g) => [g, valoresMulti($(g))]);
+    const marcar = (g, l) => $$('.chip', $(g)).forEach((c) => c.classList.toggle('sel', l.includes(c.dataset.v)));
+    const p = r.principal, c = document.createElement('canvas');
+    try {
+      Object.assign(st, { fmt: r.fmt, modelo: r.modelo, fx: r.fx, fy: r.fy, pos: { ...r.pos }, fundo: r.fundo, foto, camadas: r.camadas, camSel: -1, textos: r.textos, alvoTexto: -1, borroes: r.borroes, borSel: -1 });
+      origem = r.origem; for (const k of CONTROLES) $('#th-' + k).value = r.controles[k];
+      [p.fonte, p.tam, p.giro, p.cor, p.dest, p.contorno].forEach((x, i) => { $('#th-' + TEXTO[i]).value = x; });
+      [[r.look], r.luzes, r.extras, [p.est]].forEach((l, i) => marcar(FORA[i], l));
+      desenhar(false); c.width = largura; c.height = Math.round(largura * H() / W()); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(cv, 0, 0, c.width, c.height);
+    } finally {
+      Object.assign(st, era); origem = eraOrigem; proc = eraProc;
+      for (const [k, x] of valores) $('#th-' + k).value = x; for (const [g, l] of chips) marcar(g, l);
+      desenhar();
+    }
+    return c;
+  }
+  /** põe o retrato r na tela como uma mudança só (Ctrl+Z volta tudo). O primeiro retrato de verdade toma o lugar dele (provisorio) */
+  function aplicarRetrato(r) { anotar(); feitos.push(retrato); if (feitos.length > MAX_VOLTAS) feitos.shift(); desfeitos.length = 0; restaurar({ ...r, provisorio: true }); }
+
+  // ---------- quadro vazio: por onde começar ----------
+  $('#th-comeco').addEventListener('click', (e) => {
+    const c = e.target.closest('[data-c]')?.dataset.c; if (!c) return;
+    escolherOrigem(c);
+    const alvo = { projeto: '#th-projeto', imagem: '#th-soltar', fundo: '#th-fundos', ia: '#th-ia-pedido' }[c];
+    $(alvo).scrollIntoView({ block: 'center', behavior: 'smooth' });
+    if (c === 'imagem') $(alvo).click(); else if (c !== 'fundo') $(alvo).focus({ preventScroll: true });
+  });
+
   // ---------- salvar / baixar ----------
   const png = () => new Promise((ok) => { desenhar(false); cv.toBlob((b) => { desenhar(); ok(b); }, 'image/png'); });
   $('#th-baixar').onclick = async () => {
@@ -1512,14 +1693,21 @@ const TH = (() => {
   }
   $('#th-marca-aplicar').onclick = async () => { const m = (await MK.lista()).find((x) => x.id === $('#th-marca').value); if (m) aplicarMarca(m); };
   return {
+    usarFoto, novaCamada, carregarImagem, formato: () => st.fmt, // usados pelo thumb-ia.js
+    // usados pelo thumb-opcoes.js
+    retratar, pintar, aplicarRetrato, msg, exato, fundos: () => Object.keys(FUNDOS), alturaCheia: () => H() * (st.fmt === '16x9' ? 0.95 : 0.55), tamanho: () => [W(), H()],
+    padroes: () => Object.fromEntries(CONTROLES.map((k) => [k, $('#th-' + k).defaultValue])),
+    fotoNaTela: () => (st.foto && origem !== 'fundo' && caixas.foto ? { img: fotoProcessada(), ...caixas.foto } : null), // a imagem do jeito que está aparecendo, e onde
+    camadaEscolhida: () => st.camadas[st.camSel] || null, camadaMudou() { listarCamadas(); escolherCamada(st.camSel); },
+    guardando: () => !!esperaAnotar, // a última mudança ainda não entrou no desfazer (teste)
     async abrir(id) {
       try { PROJETOS = await (await fetch('/api/projetos')).json(); } catch {}
       MK.lista().then((ms) => { $('#th-marca-linha').classList.toggle('escondido', !ms.length); $('#th-marca').innerHTML = ms.map((m) => `<option value="${esc(m.id)}">${esc(m.nome)}${m.padrao ? ' (padrão)' : ''}</option>`).join(''); });
       const comVideo = PROJETOS.filter((p) => arquivosDo(p).length);
-      $('#th-projeto').innerHTML = '<option value="">— Sem vídeo (só foto) —</option>' + comVideo.map((p) => `<option value="${esc(p.id)}">${esc(p.titulo)}</option>`).join('');
+      $('#th-projeto').innerHTML = '<option value="">— Sem vídeo —</option>' + comVideo.map((p) => `<option value="${esc(p.id)}">${esc(p.titulo)}</option>`).join('');
       if (!$('#th-fonte').options.length) desenharFontes();
       const alvoId = id && comVideo.some((p) => p.id === id) ? id : st.projeto && comVideo.some((p) => p.id === st.projeto) ? st.projeto : '';
-      $('#th-projeto').value = alvoId;
+      $('#th-projeto').value = alvoId; $('#th-comeco [data-c=projeto]').classList.toggle('escondido', !comVideo.length);
       if (id) escolherOrigem('projeto');
       if (alvoId && (id || !st.foto)) escolherProjeto(alvoId);
       msg(''); desenhar();
@@ -1662,7 +1850,7 @@ const AV = (() => {
   const FREQ = { 30: 'cortes a cada 30 min', 60: 'cortes a cada 1 hora', 0: 'cortes quando você pedir', fim: 'cortes quando a live acabar' };
   function resumo(e) {
     if (!e?.status) return 'Começando…';
-    return `${st(e)} · ${min(e.gravadoSeg)} gravados · fala até ${min(e.transcritoSeg)}${e.cortes ? ` · ${e.cortes} corte(s)` : ''}${e.cortesACada !== undefined ? ' · ' + FREQ[e.cortesACada] : ''}`;
+    return `${st(e)} · ${min(e.gravadoSeg)} gravados · fala até ${min(e.transcritoSeg)}${e.cortes ? ` · ${qtd(e.cortes, 'corte')}` : ''}${e.cortesACada !== undefined ? ' · ' + FREQ[e.cortesACada] : ''}`;
   }
   async function atualizar() {
     clearTimeout(timer);
@@ -1678,11 +1866,11 @@ const AV = (() => {
     $('#av-dica').textContent = e.status === 'parado' ? 'O programa foi fechado durante a live. Se ela ainda estiver no ar, clique em "Continuar gravando" (o que já foi gravado fica).'
       : `Trecho novo, ainda sem corte: ${min(novo)}. ${e.juntando ? 'Preparando a gravação para os cortes…' : ''}`;
     const ac = [];
-    ac.push(`<button class="botao" id="av-cortar" ${novo < 60 || e.juntando ? 'disabled' : ''} title="O Claude faz cortes só do trecho novo">✨ Gerar cortes agora</button>`);
+    ac.push(`<button class="botao" id="av-cortar" ${novo < 60 || e.juntando ? 'disabled' : ''} title="O ${nomeIA()} faz cortes só do trecho novo">✨ Gerar cortes agora</button>`);
     if (e.cortes) ac.push(`<button class="botao fantasma" onclick="AV.fechar(); abrirPecas('${id}')">▶ Ver cortes (${e.cortes})</button>`);
     if (['gravando'].includes(e.status)) ac.push('<button class="botao fantasma" id="av-parar">Parar de gravar</button>');
     if (e.status === 'parado' || e.status === 'erro') ac.push('<button class="botao fantasma" id="av-continuar">Continuar gravando</button>');
-    ac.push(`<button class="botao fantasma" onclick="abrirEdicao('${id}')">Ver andamento do Claude</button>`);
+    ac.push(`<button class="botao fantasma" onclick="abrirEdicao('${id}')">Ver andamento do ${nomeIA()}</button>`);
     $('#av-acoes').innerHTML = ac.join('');
     $('#av-cortar') && ($('#av-cortar').onclick = async () => {
       const r = await fetch(`/api/projetos/${id}/aovivo/cortes`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ modelo: typeof MODELO !== 'undefined' ? MODELO : '' }) });
@@ -1827,13 +2015,13 @@ const RV = (() => {
   const paraGerar = () => lista().filter((c) => typeof c.n === 'number' && !c.descartado && (!c.gerado || status(c)[0] === 'mudou'));
   function botoes() {
     const n = paraGerar().length + novos.length, sujo = mudancas.size || novos.length;
-    $('#rv-gerar').textContent = n ? `Gerar ${n} corte(s)` : 'Nada para gerar';
+    $('#rv-gerar').textContent = n ? `Gerar ${qtd(n, 'corte')}` : 'Nada para gerar';
     $('#rv-gerar').disabled = !n || !!d.job?.rodando;
     $('#rv-salvar').disabled = !sujo || !!d.job?.rodando;
     $('#rv-gerar').title = d.job?.rodando ? 'Espere terminar o que está rodando.' : n ? '' : 'Nenhum corte novo ou mudado para gerar.';
     $('#rv-salvar').title = d.job?.rodando ? 'Espere terminar o que está rodando.' : sujo ? '' : 'Nada mudou desde que você salvou.';
     const vivos = lista().filter((c) => !c.descartado);
-    $('#rv-meta').textContent = `${vivos.length} corte(s) aprovado(s) · ${lista().filter((c) => c.descartado).length} descartado(s) · vídeo de ${mm(d.duracao)}${d.temChat ? ' · com chat da live' : ''}${sujo ? ' · alterações não salvas' : ''}`;
+    $('#rv-meta').textContent = `${qtd(vivos.length, 'corte aprovado', 'cortes aprovados')} · ${qtd(lista().filter((c) => c.descartado).length, 'descartado')} · vídeo de ${mm(d.duracao)}${d.temChat ? ' · com chat da live' : ''}${sujo ? ' · alterações não salvas' : ''}`;
   }
   async function salvar() {
     const corpo = { cortes: [...mudancas].map(([n, m]) => ({ n, ...m })), novos };
@@ -1843,7 +2031,7 @@ const RV = (() => {
   }
   async function gerar() {
     const quantos = paraGerar().length + novos.length;
-    if (!await confirmar(`Gerar ${quantos} corte(s) agora?\n\nRoda no seu computador, sem o Claude (legenda, textos que pulam, zoom, sons). Os descartados somem da pasta cortes.`)) return;
+    if (!await confirmar(`Gerar ${qtd(quantos, 'corte')} agora?\n\nRoda no seu computador, sem o ${nomeIA()} (legenda, textos que pulam, zoom, sons). Os descartados somem da pasta cortes.`)) return;
     if ((mudancas.size || novos.length) && !(await salvar())) return;
     const so = lista().filter((c) => typeof c.n === 'number' && (c.descartado ? c.gerado : !c.gerado || status(c)[0] === 'mudou')).map((c) => c.n);
     const r = await fetch(`/api/projetos/${id}/revisao/gerar`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ so }) });
@@ -1856,7 +2044,7 @@ const RV = (() => {
     d.job = j; botoes();
     if (j.rodando) { $('#rv-status').innerHTML = `<span class="girando"></span> Gerando ${j.feitos + 1} de ${j.total}${j.atual ? ' · ' + esc(j.atual) : ''}…`; timerJob = setTimeout(acompanhar, 2000); return; }
     { const r = await fetch(`/api/projetos/${id}/revisao`); if (r.ok) { d = await r.json(); desenhar(); } } // lista atualizada antes do aviso
-    $('#rv-status').innerHTML = j.erro ? `<span style="color:var(--vermelho)">${esc(j.erro)}</span>` : j.total ? `✔ ${j.feitos} corte(s) gerado(s). <a href="#" id="rv-ver">Ver cortes</a>` : '';
+    $('#rv-status').innerHTML = j.erro ? `<span style="color:var(--vermelho)">${esc(j.erro)}</span>` : j.total ? `✔ ${qtd(j.feitos, 'corte gerado', 'cortes gerados')}. <a href="#" id="rv-ver">Ver cortes</a>` : '';
     $('#rv-ver') && ($('#rv-ver').onclick = async (e) => { e.preventDefault(); const qual = id; await fechar(); if (id !== qual) abrirPecas(qual); });
   }
   async function fechar() {
@@ -2063,7 +2251,7 @@ const SN = (() => {
         <div class="sn-nome"><b>${esc(x.nome)}</b>${x.programa ? '' : '<span class="status pronto">Seu</span>'}</div>
         ${x.desc ? `<div class="sn-desc">${esc(x.desc)}</div>` : ''}
         <div class="sn-meta">${esc(meta)}</div>
-        <code class="sn-uso" title="Clique para copiar (é assim que o Claude e o edicao.json chamam este som)">${esc(uso)}</code>
+        <code class="sn-uso" title="Clique para copiar (é assim que o ${nomeIA()} e o edicao.json chamam este som)">${esc(uso)}</code>
         <div class="sn-progresso"><i></i></div><div class="sn-tempo"></div>
         ${x.programa ? '' : `<div class="sn-acoes">
           <label title="Volume no vídeo (100% = igual aos outros)">Volume <input type="range" class="sn-vol" min="10" max="300" step="5" value="${x.volume ?? 100}"><span>${x.volume ?? 100}%</span></label>
@@ -2207,7 +2395,7 @@ const AT = (() => {
         ? `Pronta para instalar: ${prep.resumo.adicionar} arquivos novos, ${prep.resumo.trocar} atualizados, ${prep.resumo.apagar} removidos.${prep.dependencias ? ' As bibliotecas mudaram: precisa de internet na hora de atualizar.' : ''}`
         : baixandoAgora ? `Baixando… ${mb(bx.baixado)}${bx.total ? ' de ' + mb(bx.total) : ''}` : bx?.erro ? '⚠ ' + bx.erro : on?.tamanho ? `Tamanho: ${mb(on.tamanho)}` : '';
       mostra('#at-conflitos', !!prep?.conflitos?.length);
-      if (prep?.conflitos?.length) $('#at-conflitos').innerHTML = `⚠ ${prep.conflitos.length} arquivo(s) do programa foram mudados neste computador (em geral, estilos que você criou). A versão nova entra e a sua fica guardada; depois é só pedir ao Claude para trazer suas mudanças de volta.`;
+      if (prep?.conflitos?.length) $('#at-conflitos').innerHTML = `⚠ ${qtd(prep.conflitos.length, 'arquivo do programa foi mudado', 'arquivos do programa foram mudados')} neste computador (em geral, estilos que você criou). A versão nova entra e a sua fica guardada; depois é só pedir ao ${nomeIA()} para trazer suas mudanças de volta.`;
       mostra('#at-aplicar', !baixandoAgora);
       $('#at-aplicar').textContent = bx?.erro ? 'Tentar de novo' : 'Atualizar agora';
       mostra('#at-descartar', !!prep);
@@ -2225,8 +2413,8 @@ const AT = (() => {
       if (m) {
         const e = m.estado, rodando = ['editando', 'na-fila'].includes(e?.status);
         $('#at-mescla-aviso').textContent = e?.status === 'pronto'
-          ? '✔ O Claude trouxe suas mudanças de volta. Confira seus estilos em "Estilos de vídeo".'
-          : `${u.conflitos.length} arquivo(s) tinham mudanças suas (${u.conflitos.slice(0, 4).join(', ')}${u.conflitos.length > 4 ? '…' : ''}). A versão nova está instalada; a sua ficou guardada em ${u.pastaMescla}.`;
+          ? `✔ O ${nomeIA()} trouxe suas mudanças de volta. Confira seus estilos em "Estilos de vídeo".`
+          : `${qtd(u.conflitos.length, 'arquivo tinha', 'arquivos tinham')} mudanças suas (${u.conflitos.slice(0, 4).join(', ')}${u.conflitos.length > 4 ? '…' : ''}). A versão nova está instalada; a sua ficou guardada em ${u.pastaMescla}.`;
         mostra('#at-mesclar', !rodando && e?.status !== 'pronto');
         $('#at-mesclar').textContent = e?.status === 'erro' ? '🔀 Tentar de novo' : '🔀 Trazer minhas mudanças de volta';
         mostra('#at-mesclar-parar', rodando);
@@ -2300,8 +2488,9 @@ const CA = (() => {
   const form = $('#ca-form');
   let lista = [], escolhido = null, previaUrl = null;
   const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-  const faltando = () => (escolhido ? null : 'Escolha o vídeo animado (passo 1).');
-  const botao = () => prepararBotao(form, faltando)();
+  const pendencias = () => (escolhido ? [] : [['Escolha o vídeo animado (passo 1).', '#ca-grade', 'escolher o vídeo animado']]);
+  const faltando = () => pendencias()[0]?.[0] || null;
+  const botao = () => prepararBotao(form, pendencias)();
   queueMicrotask(() => { try { botao(); } catch {} });
   function desenhar() {
     const g = $('#ca-grade');
@@ -2321,7 +2510,7 @@ const CA = (() => {
   function mostrarModo() {
     const mm = modo() === 'melhores';
     $('#ca-melhores').classList.toggle('escondido', !mm); $('#ca-separados').classList.toggle('escondido', mm);
-    $('#ca-modo-dica').textContent = mm ? 'O Claude pega os trechos mais fortes do vídeo inteiro e junta num Short só, com um whoosh em cada emenda.' : 'Cada momento bom do vídeo vira um Short.';
+    $('#ca-modo-dica').textContent = mm ? `O ${nomeIA()} pega os trechos mais fortes do vídeo inteiro e junta num Short só, com um whoosh em cada emenda.` : 'Cada momento bom do vídeo vira um Short.';
   }
   $('#ca-modo').addEventListener('click', () => setTimeout(mostrarModo));
   $('#ca-zoom').oninput = () => { $('#ca-zoom-txt').textContent = String(+$('#ca-zoom').value).replace('.', ',') + '×'; };

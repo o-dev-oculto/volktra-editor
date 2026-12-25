@@ -1,6 +1,6 @@
 ---
 name: video-animado
-description: Cria um vídeo animado do ZERO no VolktraEditor (tipo "animado") — e cria CENAS NOVAS na biblioteca do usuário (cenas\, 2D ou 3D) quando o roteiro pede algo que nenhuma cena faz (ex.: um sistema solar em 3D), reaproveitadas nos próximos vídeos — explicativo/motion graphics a partir só do roteiro, sem vídeo gravado, em 18 estilos de edição (Explicativo, Cinético, Pixel Pop, Notícia, Caderno, Neon, Tipografia 3D, Showreel, Promo de app, Historinha, Anúncio 3D, Marketing 3D, Conversa 3D, História com avatares, Quiz, Qual você prefere, Jornada, Explicador) e 26 transições (inclui chicote/whip pan, cubo, voo, rebobinar, tinta, papel rasgado, luz, fatias, virar, diagonal, tremor); cenas de motion design: texto 3D, túnel de anéis, letras recortadas, chuva de formas 3D, partículas formando texto/logo, bolhas iridescentes, campo de pontos, painel de números, roleta de palavras, barra de busca com cursor, mural de imagens; e as clássicas: cenas de título, frase, lista, número que conta, cards, comparação, passo a passo, gráfico, tabela, imagem do usuário, alerta, pergunta, texto cinético, terminal/chat, ELEMENTOS 3D (three.js: moeda, celular, gráfico 3D, diamante, globo, formas, modelo .glb, fundo 3D) e final. Narração e materiais (cards, ícones, imagens) são opcionais. Use quando o pedido.json tiver tipo/formato "animado" ou pedirem um vídeo "do zero", "explicativo", "animado", "sem material".
+description: Cria um vídeo animado do ZERO no VolktraEditor (tipo "animado") — e cria CENAS NOVAS na biblioteca do usuário (cenas\, 2D ou 3D) quando o roteiro pede algo que nenhuma cena faz (ex.: um sistema solar em 3D), reaproveitadas nos próximos vídeos — explicativo/motion graphics a partir só do roteiro, sem vídeo gravado, em 26 estilos de edição (Explicativo, Cinético, Pixel Pop, Notícia, Caderno, Neon, Tipografia 3D, Showreel, Promo de app, Historinha, Anúncio 3D, Marketing 3D, Conversa 3D, História com avatares, Quiz, Qual você prefere, Jornada, Explicador, Saga 3D, Cubinhos, Mundo Aberto, Bichos, Brasa, Colagem, Vidro, Dossiê; a versão grátis tem só o Explicativo, os outros vêm no Kit Premium) e 26 transições (inclui chicote/whip pan, cubo, voo, rebobinar, tinta, papel rasgado, luz, fatias, virar, diagonal, tremor); cenas de motion design: texto 3D, túnel de anéis, letras recortadas, chuva de formas 3D, partículas formando texto/logo, bolhas iridescentes, campo de pontos, painel de números, roleta de palavras, barra de busca com cursor, mural de imagens; e as clássicas: cenas de título, frase, lista, número que conta, cards, comparação, passo a passo, gráfico, tabela, imagem do usuário, alerta, pergunta, texto cinético, terminal/chat, ELEMENTOS 3D (three.js: moeda, celular, gráfico 3D, diamante, globo, formas, modelo .glb, fundo 3D) e final. Narração e materiais (cards, ícones, imagens) são opcionais. Use quando o pedido.json tiver tipo/formato "animado" ou pedirem um vídeo "do zero", "explicativo", "animado", "sem material".
 ---
 
 # Vídeo animado (feito do zero)
@@ -89,6 +89,10 @@ explicitamente é obrigatório**: o vídeo tem que ter cada cena, elemento e efe
 O vídeo é de um canal com padrão salvo (formato, visual, som, regras, modelo aprovado, arquivos fixos em `materiais\perfil\`): leia
 `.claude\docs\perfis.md` e siga o bloco "PERFIL DO CANAL" do pedido. Ordem: CLAUDE.md > roteiro deste vídeo > regras do canal > modelo
 aprovado > seu critério. Ajuste com "⭐ Guardar no perfil" = escrever a regra geral em `trabalho\regra-perfil.txt`.
+
+## Estilo importado pronto (`estilos\<id>\`)
+Pedido com um estilo que veio de um .zip (`node motor\estilos.mjs` lista): leia `estilos\<id>\GUIA.md` antes de escrever as cenas, parta do modelo dele
+e use as cenas dele no vídeo todo. As regras dos outros estilos desta skill não valem para ele.
 
 ## CENAS DO USUÁRIO — quando o pedido pede algo que ainda não existe (REGRA)
 O programa cresce com o usuário: o que ele pede e não existe vira uma cena nova na **biblioteca dele** (`cenas\<id>\`, menu **Cenas**),
@@ -363,7 +367,7 @@ completar com o que você sabe, **liste esses dados na última mensagem como "co
 se referem). Nunca invente fonte ou dado preciso.
 
 ## Proibido
-Voz por IA (a voz é sempre gravada pelo usuário), imagens/vídeos gerados por IA, baixar imagens da internet por fora do
+Gerar voz por conta própria (a voz é gravada pelo usuário ou feita por ele no menu Gerar voz; só gerar se ele pedir), imagens/vídeos gerados por IA, baixar imagens da internet por fora do
 banco de mídia livre (só `node motor\midia.mjs`: Pexels, Pixabay, Openverse, Wikimedia — com o crédito no `materiais\creditos.txt`
 e avisando o usuário na última mensagem do que entrou e de que licença CC BY pede o crédito na descrição).
 Imagem enviada pelo usuário com marca/logo de terceiros → avisar sobre direitos.

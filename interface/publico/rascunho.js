@@ -23,7 +23,7 @@ const RASC = (() => {
     d.paletas = grupos(f, '.paletas').map((g) => [g.id, $('.paleta.sel', g)?.dataset.p]);
     d.perfil = $('.sel-perfil', f)?.value || '';
     const m = $('.sel-marca', f); if (m?.dataset.mexeu) d.marca = m.value;
-    const lg = $('.leg-config', f)?.parentElement?._leg; if (lg) d.legenda = lg.valor();
+    const lg = $('.leg-resumo', f)?.parentElement?._leg; if (lg) d.legenda = lg.valor();
     d.extra = TELAS[t].mod?.().lerRascunho?.();
     d.arquivos = $$('.arq-nome', f).map((x) => x.textContent.trim()).filter(Boolean).slice(0, 30);
     return d;
@@ -55,7 +55,7 @@ const RASC = (() => {
     }
     for (const [id, vs] of Object.entries(d.multi || {})) { const g = document.getElementById(id); if (g) $$('.chip', g).forEach((c) => c.classList.toggle('sel', vs.includes(c.dataset.v))); }
     for (const [id, v] of d.paletas || []) { const g = document.getElementById(id); if (g && v) clicar(g, '.paleta', v); }
-    if (d.legenda) $('.leg-config', f)?.parentElement?._leg?.aplicar(d.legenda);
+    if (d.legenda) $('.leg-resumo', f)?.parentElement?._leg?.aplicar(d.legenda);
     if (d.marca !== undefined) { const m = $('.sel-marca', f); if (m && [...m.options].some((o) => o.value === d.marca)) { m.value = d.marca; m.dataset.mexeu = '1'; } }
     for (const [id, v] of Object.entries(d.campos || {})) {
       const c = document.getElementById(id); if (!c || !f.contains(c)) continue;

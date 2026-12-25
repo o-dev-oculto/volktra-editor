@@ -4,7 +4,7 @@
 
 ## VÍDEO ANIMADO — feito do zero
 Vídeo explicativo/motion graphics **sem vídeo gravado**: o usuário manda o roteiro (ou só o assunto) e o Claude monta as
-cenas. Narração e materiais de apoio (cards, quadros, ícones, prints, logo) são **opcionais**. Voz por IA continua proibida.
+cenas. Narração e materiais de apoio (cards, quadros, ícones, prints, logo) são **opcionais**. Sem narração no pedido, o vídeo sai sem voz (voz gerada só se o usuário pedir: menu Gerar voz).
 Pedido vem da interface (menu **Vídeo animado**) com `pedido.json` (`formato`/`tipo: "animado"`, `fala`: nenhuma|narracao,
 `visual`, `duracao`: auto|30|60|90|180, `chamadaFinal`, `materiais` = imagens em `projetos\video-X\materiais\`).
 - Código: `motor\animado.mjs` (campos explicados no topo) + `motor\animado.html` (desenha em canvas no Playwright, igual ao
@@ -207,6 +207,10 @@ O `animado.mjs` serve `node_modules\three` em `/three/` (importmap) e o `tres.js
 - `--orientacao vertical` (com `--trecho`, `--t`, `--previa`): as mesmas cenas desenhadas em pé (1080x1920). As cenas 2D se ajeitam
   sozinhas. Usado pelos cortes em pé
   (skill cortes, "Cortes de vídeo animado").
+
+## ESTILOS IMPORTADOS PRONTOS (`estilos\<id>\`, `motor\estilos.mjs`)
+Vêm de um .zip (Estilos de vídeo → Importar estilo pronto). Cada um traz o próprio guia (`GUIA.md`), modelo e cenas; o formato está em
+`.claude\docs\bibliotecas.md`.
 
 ## CENAS DO USUÁRIO (biblioteca `cenas\`, `motor\cenas.mjs`, menu Cenas)
 Tipos de cena novos que o Claude cria quando o roteiro pede algo que nenhuma cena faz (regra na SKILL.md). Ficam na pasta `cenas\` da

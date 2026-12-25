@@ -190,9 +190,9 @@ const YT = (() => {
           <div class="yi-acoes">
             ${emSalvos ? '<button data-acao="nota">Nota</button><button data-acao="tirar">Remover</button>'
               : `<button data-acao="salvar" class="${v.salvo ? 'salvo' : ''}">${v.salvo ? '★ Salvo' : '☆ Salvar'}</button>`}
-            <button data-acao="parecidas" title="O Claude sugere vídeos parecidos">✨ Parecidas</button>
+            <button data-acao="parecidas" title="O ${nomeIA()} sugere vídeos parecidos">✨ Parecidas</button>
             <button data-acao="clonar-ideia" title="Levar o tema deste vídeo para o Roteiro ou o Vídeo animado (a SUA versão)">💡 Clonar ideia</button>
-            <button data-acao="clonar-estilo" title="Baixar este vídeo para o Importar biblioteca: o Claude aprende o jeito de editar e cria um estilo novo">🧬 Clonar estilo</button>
+            <button data-acao="clonar-estilo" title="Baixar este vídeo para o Importar biblioteca: o ${nomeIA()} aprende o jeito de editar e cria um estilo novo">🧬 Clonar estilo</button>
           </div>
         </div>
       </div>`;
@@ -317,7 +317,7 @@ const YT = (() => {
     const reais = (n) => (n === null || n === undefined ? '—' : Number(n).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }));
     const dataBR = (d) => (d ? d.split('-').reverse().join('/') : '—');
     const dataCurta = (d) => d.slice(8, 10) + '/' + d.slice(5, 7);
-    const desde = (iso) => { const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000); return m < 1 ? 'agora' : m < 60 ? `há ${m} min` : m < 1440 ? `há ${Math.floor(m / 60)} h` : `há ${Math.floor(m / 1440)} dia(s)`; };
+    const desde = (iso) => { const m = Math.round((Date.now() - new Date(iso).getTime()) / 60000); return m < 1 ? 'agora' : m < 60 ? `há ${m} min` : m < 1440 ? `há ${Math.floor(m / 60)} h` : `há ${qtd(Math.floor(m / 1440), 'dia')}`; };
 
     function variacaoHtml(v) {
       if (v === null || v === undefined) return '<span class="var">sem comparação</span>';
@@ -537,7 +537,7 @@ const YT = (() => {
       if (pedido) { janela().classList.remove('escondido'); return; }
       rota = o.rota; corpoBase = o.corpo || {}; aoUsar = o.aoUsar; opcoes = [];
       estado('aguardando', 'Pronto');
-      m('#ysg-etapa').textContent = o.dica || 'O Claude lê o contexto do vídeo e sugere 3 opções. Você escolhe e ainda pode editar antes de salvar.';
+      m('#ysg-etapa').textContent = o.dica || `O ${nomeIA()} lê o contexto do vídeo e sugere 3 opções. Você escolhe e ainda pode editar antes de salvar.`;
       m('#ysg-pedido').classList.remove('escondido');
       ['#ysg-texto', '#ysg-erro'].forEach((s) => m(s).classList.add('escondido'));
       m('#ysg-opcoes').innerHTML = '';
@@ -561,7 +561,7 @@ const YT = (() => {
         m('#ysg-etapa').textContent = 'Escolha uma opção (dá para editar depois). São sugestões: confira antes de publicar.';
         m('#ysg-opcoes').innerHTML = opcoes.map((o, i) => `<div class="ysg-opcao"><b>${esc(o.titulo)}</b><small>${[...o.titulo].length}/100</small>
           <p>${esc(o.descricao)}</p><div class="ysg-tags">${o.tags.map((x) => `<span>${esc(x)}</span>`).join('')}</div>
-          <button class="botao" data-i="${i}">Usar esta</button></div>`).join('') || '<div class="yt-msg erro">O Claude não devolveu opções. Tente de novo.</div>';
+          <button class="botao" data-i="${i}">Usar esta</button></div>`).join('') || `<div class="yt-msg erro">O ${nomeIA()} não devolveu opções. Tente de novo.</div>`;
       } catch (e) {
         t.classList.add('escondido');
         if (e.name === 'AbortError') { estado('aguardando', 'Cancelado'); } else { estado('erro', 'Erro'); m('#ysg-erro').textContent = e.message; m('#ysg-erro').classList.remove('escondido'); }
@@ -584,7 +584,7 @@ const YT = (() => {
     const canal = estado?.conexoes?.find((c) => c.id === e.conexaoId);
     if (!canal) return false;
     const nomes = { upload: 'upload', edicao: 'edição', analytics: 'métricas', receita: 'receita' };
-    msg(alvo, 'erro', `${esc(e.message)} <button class="botao" style="padding:6px 12px;font-size:13px;margin-left:8px" data-perm>Dar permissão de ${nomes[e.permissao] || e.permissao}</button>`);
+    msg(alvo, 'erro', `${esc(e.message)} <button class="botao" style="padding:6px 12px;font-size:var(--letra-p);margin-left:8px" data-perm>Dar permissão de ${nomes[e.permissao] || e.permissao}</button>`);
     // o botão é procurado dentro do próprio aviso: um id fixo ("perm-edicao") repetido em outra aba ou cartão fazia o clique cair no botão errado
     q(alvo).querySelector('[data-perm]').onclick = () => conectar(canal.id, [...new Set([...canal.permissoes, e.permissao])], { alvo, aoConcluir });
     return true;
@@ -651,7 +651,7 @@ const YT = (() => {
           <div class="yu-thumb" data-acao="thumb" title="Trocar a thumbnail (JPG/PNG, até 2 MB, 1280×720; maior é convertida)"><span>+ Thumb</span></div>
           <div class="yu-nome"><b title="${esc(it.arquivo)}">${esc(it.nome)}</b><small>${tamanhoArq(it.tamanho || 0)}${it.existe ? '' : ' · <span style="color:var(--vermelho)">arquivo não encontrado</span>'}</small>
             <span class="status ${COR[it.status]}">${ROT[it.status] || it.status}</span>${it.status === 'pronto' && it.meta.publicacao === 'agendar' ? ` <span class="status pronto">Programado ${esc(fmtData(it.meta.publicarEm))}</span>` : ''}</div>
-          ${ed ? '<button class="botao fantasma yu-sugerir" data-acao="sugerir">✨ Sugerir com Claude</button>' : ''}
+          ${ed ? `<button class="botao fantasma yu-sugerir" data-acao="sugerir">✨ Sugerir com o ${nomeIA()}</button>` : ''}
         </div>
         ${progresso}
         ${it.erro ? `<div class="yt-msg erro" data-erro>${esc(it.erro)}</div>` : ''}
@@ -714,7 +714,7 @@ const YT = (() => {
       msg('#yu-msg', '', rotulo);
       try {
         const r = await api(caminho, { metodo: 'POST', corpo: { ...corpo, conexaoId: canalPadrao } });
-        msg('#yu-msg', r.ids.length ? 'ok' : '', r.ids.length ? `✔ ${r.ids.length} vídeo(s) na fila como rascunho. Confira título e publicação e clique em Enviar.` : 'Nenhum vídeo escolhido.');
+        msg('#yu-msg', r.ids.length ? 'ok' : '', r.ids.length ? `✔ ${qtd(r.ids.length, 'vídeo')} na fila como rascunho. Confira título e publicação e clique em Enviar.` : 'Nenhum vídeo escolhido.');
         await carregar(true);
       } catch (e) { msg('#yu-msg', 'erro', esc(e.message)); }
     }
@@ -724,7 +724,7 @@ const YT = (() => {
         const r = await fetch(`/api/youtube/uploads/arquivo?nome=${encodeURIComponent(f.name)}&conexaoId=${encodeURIComponent(canalPadrao)}`, { method: 'PUT', headers: { 'X-Volktra-Sessao': SESSAO }, body: f });
         if (!r.ok) { msg('#yu-msg', 'erro', esc((await r.json().catch(() => ({}))).erro || 'Falhou ao copiar ' + f.name)); return; }
       }
-      msg('#yu-msg', 'ok', `✔ ${arqs.length} vídeo(s) na fila como rascunho.`);
+      msg('#yu-msg', 'ok', `✔ ${qtd(arqs.length, 'vídeo')} na fila como rascunho.`);
       carregar(true);
     }
     /* janela "Dos meus vídeos" */
@@ -759,7 +759,7 @@ const YT = (() => {
         if (b.dataset.acao === 'seo') { abaEscolhida = true; irAba('seo'); S.editarPorId(it.conexaoId, it.videoId); }
         if (b.dataset.acao === 'sugerir') {
           await salvarTudo(id);
-          SG.abrir({ rota: `uploads/${id}/sugerir`, corpo: {}, dica: it.meta.projeto ? 'O Claude lê o roteiro e a fala do vídeo (do projeto) e sugere 3 opções.' : 'O Claude usa o nome do arquivo e o que você já escreveu. Dica: escreva no campo abaixo do que o vídeo fala.',
+          SG.abrir({ rota: `uploads/${id}/sugerir`, corpo: {}, dica: it.meta.projeto ? `O ${nomeIA()} lê o roteiro e a fala do vídeo (do projeto) e sugere 3 opções.` : `O ${nomeIA()} usa o nome do arquivo e o que você já escreveu. Dica: escreva no campo abaixo do que o vídeo fala.`,
             aoUsar: (o) => {
               const c = q(`.yu-item[data-id="${id}"]`);
               c.querySelector('[data-campo="titulo"]').value = o.titulo;
@@ -923,7 +923,7 @@ const YT = (() => {
           <label><span class="rotulo">Sua resposta <span class="yt-contador" data-de="ye-txt-${esc(t.id)}" data-max="${LIMITE}"></span></span>
             <textarea class="campo" id="ye-txt-${esc(t.id)}" rows="3" placeholder="Escreva sua resposta…"></textarea></label>
           <div class="linha">
-            <input class="campo" data-campo="pedido" maxlength="400" placeholder="Opcional p/ o Claude: direcionamento (ex.: agradecer e dizer que a parte 2 sai sexta)">
+            <input class="campo" data-campo="pedido" maxlength="400" placeholder="Opcional p/ o ${nomeIA()}: direcionamento (ex.: agradecer e dizer que a parte 2 sai sexta)">
             <button class="botao fantasma" data-acao="sugerir">✨ Sugerir resposta</button>
           </div>
           <div class="linha" style="justify-content:flex-end">
@@ -983,7 +983,7 @@ const YT = (() => {
           if (ev.tipo === 'texto') { bruto += ev.delta; txt.value = bruto; }
           if (ev.tipo === 'fim') txt.value = ev.texto;
         }, sugerindo.signal);
-        etapa.textContent = 'Rascunho do Claude: revise e edite antes de enviar.';
+        etapa.textContent = `Rascunho do ${nomeIA()}: revise e edite antes de enviar.`;
       } catch (e) {
         txt.value = antes;
         etapa.textContent = '';
@@ -992,7 +992,7 @@ const YT = (() => {
     }
     async function enviar(el, t) {
       const ed = el.closest('.ye-editor'), txt = ed.querySelector('textarea'), alvo = '#ye-msg-' + t.id;
-      if (sugerindo) return msg(alvo, 'erro', 'Espere o Claude terminar o rascunho (ou clique em Parar).');
+      if (sugerindo) return msg(alvo, 'erro', `Espere o ${nomeIA()} terminar o rascunho (ou clique em Parar).`);
       const texto = txt.value.trim();
       if (!texto) return msg(alvo, 'erro', 'Escreva a resposta antes de enviar.');
       if ([...texto].length > LIMITE) return msg(alvo, 'erro', `A resposta passou de ${num(LIMITE)} caracteres.`);
@@ -1047,7 +1047,7 @@ const YT = (() => {
   const LV = (() => {
     let tipo = 'agora', ultimo = null;
     const mil = (n) => (n === null || n === undefined ? '—' : n >= 1e6 ? (n / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mi' : n >= 1e3 ? (n / 1e3).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mil' : num(n));
-    const ha = (iso) => { if (!iso) return ''; const m = Math.round((Date.now() - new Date(iso)) / 60000); return m < 60 ? `há ${m} min` : m < 1440 ? `há ${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}` : `há ${Math.floor(m / 1440)} dia(s)`; };
+    const ha = (iso) => { if (!iso) return ''; const m = Math.round((Date.now() - new Date(iso)) / 60000); return m < 60 ? `há ${m} min` : m < 1440 ? `há ${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}` : `há ${qtd(Math.floor(m / 1440), 'dia')}`; };
     const quando = (iso) => (iso ? new Date(iso).toLocaleString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '');
     const dur = (s) => (s ? (s >= 3600 ? `${Math.floor(s / 3600)}h${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}` : `${Math.floor(s / 60)} min`) : '');
     function card(v, i) {
@@ -1081,7 +1081,7 @@ const YT = (() => {
         q('#yl-grade').innerHTML = r.itens.length ? r.itens.map(card).join('')
           : `<div class="bloco yt-vazio"><b>${tipo === 'agora' ? 'Ninguém ao vivo com esse assunto agora' : 'Nenhuma live encontrada'}</b>${tipo === 'agora' ? 'Tente "Encerradas" para ver as que mais bombaram, ou outro termo.' : 'Tente outro termo ou tire o filtro de idioma/região.'}</div>`;
         const quandoTxt = new Date(r.buscadoEm).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-        status(`<b>${r.itens.length}</b> live(s)${r.totalAoVivo ? ` · <b>${mil(r.totalAoVivo)}</b> pessoas assistindo somando todas` : ''} · ${r.doCache ? `do cache das ${quandoTxt} (grátis) · <a href="#" id="yl-forcar">atualizar agora (~102 créditos)</a>` : `buscado às ${quandoTxt} · ${num(r.creditos)} créditos`}`);
+        status(`<b>${r.itens.length}</b> ${r.itens.length === 1 ? 'live' : 'lives'}${r.totalAoVivo ? ` · <b>${mil(r.totalAoVivo)}</b> pessoas assistindo somando todas` : ''} · ${r.doCache ? `do cache das ${quandoTxt} (grátis) · <a href="#" id="yl-forcar">atualizar agora (~102 créditos)</a>` : `buscado às ${quandoTxt} · ${num(r.creditos)} créditos`}`);
         q('#yl-forcar')?.addEventListener('click', (e) => { e.preventDefault(); buscar(true); });
         atualizarCota();
       } catch (e) { status(esc(e.message), true); }
@@ -1141,7 +1141,7 @@ const YT = (() => {
       m('#ya-canal').innerHTML = canais.map((c) => `<option value="${esc(c.id)}">${esc(c.titulo)}${c.permissoes.includes('analytics') ? '' : ' (falta permissão de métricas)'}</option>`).join('');
       m('#ya-canal').classList.toggle('escondido', canais.length < 2);
       estadoTag('aguardando', 'Pronto');
-      m('#ya-etapa').textContent = `O Claude lê as métricas de ${periodo().rot} (vídeos que mais renderam, últimos uploads, fontes de tráfego) e mostra padrões, o que melhorar e ideias de próximos vídeos. Nada muda no canal.`;
+      m('#ya-etapa').textContent = `O ${nomeIA()} lê as métricas de ${periodo().rot} (vídeos que mais renderam, últimos uploads, fontes de tráfego) e mostra padrões, o que melhorar e ideias de próximos vídeos. Nada muda no canal.`;
       m('#ya-pedido').classList.remove('escondido');
       ['#ya-texto', '#ya-erro', '#ya-copiar', '#ya-de-novo'].forEach((s) => m(s).classList.add('escondido'));
       if (!texto) m('#ya-resultado').classList.add('escondido');
@@ -1247,7 +1247,7 @@ const YT = (() => {
       if (!v) return;
       const longo = !v.shorts && v.duracaoS > 180;
       if (!await confirmar(`Clonar o ESTILO DE EDIÇÃO de "${v.titulo}"?\n\n`
-        + `O app baixa ${longo ? 'os 2 primeiros minutos do vídeo' : 'o vídeo'} para o Importar biblioteca e o Claude estuda o jeito de editar `
+        + `O app baixa ${longo ? 'os 2 primeiros minutos do vídeo' : 'o vídeo'} para o Importar biblioteca e o ${nomeIA()} estuda o jeito de editar `
         + '(ritmo, legenda, textos, zoom, transições) e cria um estilo novo para o Vídeo animado.\n\n'
         + 'É conteúdo de outra pessoa: só a forma de editar é aprendida (nada de logo, rosto, voz, música ou texto). Use o estilo nos SEUS vídeos.')) return;
       if (botao) { botao.disabled = true; botao.textContent = 'Começando…'; }
@@ -1276,7 +1276,7 @@ const YT = (() => {
       estado('aguardando', 'Pronto');
       m('#yp-pedido').classList.remove('escondido');
       ['#yp-texto', '#yp-erro', '#yp-copiar'].forEach((s) => m(s).classList.add('escondido'));
-      m('#yp-etapa').textContent = 'O título, a descrição e os números deste vídeo vão para o seu Claude, que sugere 8 vídeos originais com o mesmo motivo de sucesso.';
+      m('#yp-etapa').textContent = `O título, a descrição e os números deste vídeo vão para o seu ${nomeIA()}, que sugere 8 vídeos originais com o mesmo motivo de sucesso.`;
       janela().classList.remove('escondido');
       m('#yp-extra').focus();
     }

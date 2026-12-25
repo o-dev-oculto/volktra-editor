@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import * as AT from '../motor/atualizar.mjs';
 import { criarEditor } from './edicao-claude.mjs';
+import { nomeIA } from './ias.mjs';
 import { chamarOficina } from './saude.mjs';
 
 const UM_DIA = 24 * 3600_000;
@@ -116,7 +117,7 @@ export function criarAtualizacoes({ RAIZ, lerCorpo, json, sessaoOk, trabalhoRoda
       if (rota === '/api/atualizacao/aplicar' && req.method === 'POST') {
         const d = JSON.parse((await lerCorpo(req, 10_000)) || '{}');
         if (d.confirmado !== true) { json(res, 400, { erro: 'Confirme a atualização.' }); return true; }
-        const ocupado = trabalhoRodando() || (mescla.ocupado() ? 'o Claude está trazendo suas mudanças de volta' : null);
+        const ocupado = trabalhoRodando() || (mescla.ocupado() ? `o ${nomeIA()} está trazendo suas mudanças de volta` : null);
         if (ocupado) { json(res, 409, { erro: `Agora não dá: ${ocupado}. Espere terminar e tente de novo.` }); return true; }
         AT.marcarParaAplicar();
         log('Atualização confirmada: fechando para aplicar.');
@@ -130,7 +131,7 @@ export function criarAtualizacoes({ RAIZ, lerCorpo, json, sessaoOk, trabalhoRoda
         const d = JSON.parse((await lerCorpo(req, 10_000)) || '{}');
         if (d.confirmado !== true) { json(res, 400, { erro: 'Confirme a volta.' }); return true; }
         if (!AT.podeVoltar(RAIZ)) { json(res, 400, { erro: 'Não dá para voltar: a cópia da versão anterior não está mais neste computador.' }); return true; }
-        const ocupado = trabalhoRodando() || (mescla.ocupado() ? 'o Claude está trazendo suas mudanças de volta' : null);
+        const ocupado = trabalhoRodando() || (mescla.ocupado() ? `o ${nomeIA()} está trazendo suas mudanças de volta` : null);
         if (ocupado) { json(res, 409, { erro: `Agora não dá: ${ocupado}. Espere terminar e tente de novo.` }); return true; }
         log('Volta de versão confirmada: fechando.');
         json(res, 200, { ok: true });

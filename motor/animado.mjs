@@ -3,7 +3,7 @@
 // Monta um vídeo explicativo 100% desenhado por código a partir de uma lista de CENAS:
 // título, frases, listas, números que contam, cards, comparações, passo a passo, gráficos,
 // tabelas, alertas, perguntas, imagens enviadas pelo usuário e final com chamada.
-// Narração do usuário é OPCIONAL (sem ela: só textos, música e efeitos). Nada de voz por IA.
+// Narração do usuário é OPCIONAL (sem ela: só textos, música e efeitos). Gravada ou feita no menu Gerar voz (motor\gerar-voz.mjs).
 //
 // Uso (na pasta principal do VolktraEditor):
 //   node motor\animado.mjs --pasta video-NOME              gera video_editado.mp4
@@ -201,6 +201,7 @@ import { aplicarMarca } from './marca.mjs';
 import { resolverPaleta, CORES, ICONES, PALETA_PADRAO, PALETAS, ESTILOS, ESTILO_PADRAO, TRANSICOES, TRANSICOES_MISTURA, TRANSICAO_PADRAO, FONTES_EXTRAS, ehArquivoIcone, ehNomeIcone } from './visuais.mjs';
 import { temPremium, PASTA_PREMIUM } from './premium.mjs';
 import { lerCena, marcaDaCena, listarCenas } from './cenas.mjs';
+import { andar, passarAdiante, ffmpegAndando, restanteDe } from './andamento.mjs';
 
 const MOTOR = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.resolve(MOTOR, '..');
@@ -228,8 +229,8 @@ function duracaoDe(arq) {
   return md ? +md[1] * 3600 + +md[2] * 60 + +md[3] : 0;
 }
 const CODECS = [['h264_nvenc', '-preset', 'p5', '-rc', 'vbr', '-cq', '16', '-b:v', '0'], ['h264_qsv', '-global_quality', '17'], ['h264_amf', '-quality', 'quality', '-rc', 'cqp', '-qp_i', '16', '-qp_p', '17'], ['libx264', '-preset', 'veryfast', '-crf', '16']];
-function codificar(antes, depois, saida) {
-  for (const [cod, ...op] of CODECS) if (ffmpeg([...antes, '-c:v', cod, ...op, '-pix_fmt', 'yuv420p', ...depois, saida])) return cod;
+async function codificar(antes, depois, saida, dur, aoAndar) { // dur/aoAndar = porcentagem para a tela (motor/andamento.mjs)
+  for (const [cod, ...op] of CODECS) if (await ffmpegAndando(FFMPEG, ['-y', ...antes, '-c:v', cod, ...op, '-pix_fmt', 'yuv420p', ...depois, saida], { dur, aoAndar }) === 0) return cod;
   throw new Error('não consegui codificar ' + saida);
 }
 
@@ -332,6 +333,7 @@ for (const { i, n } of prenderNasFalas(cenas, COM_VOZES ? FALAS.falas : null, NA
 const CENAS_USUARIO = {};
 for (const c of cenas) if (!TIPOS.includes(c.tipo) && !CENAS_USUARIO[c.tipo]) { const u = lerCena(c.tipo); if (u) CENAS_USUARIO[c.tipo] = u; }
 const USUARIO_3D = Object.values(CENAS_USUARIO).some((u) => u.usa3d);
+const DE_PACOTE = Object.values(CENAS_USUARIO).some((u) => u.pacote); // cena de um estilo importado: a página fica sem internet
 // padrões da cena "ilha" no estilo (marketing: câmera mais perto, nuvens fofas desfocadas, nuvens na frente); a cena pode trocar
 if (ES.ilha) for (const c of cenas) if (c.tipo === 'ilha') for (const [k, v] of Object.entries(ES.ilha)) if (c[k] === undefined) c[k] = v;
 if (!cenas.length) falhar('O edicao.json não tem "cenas". Veja os tipos no topo do motor\\animado.mjs.');
@@ -425,9 +427,10 @@ function verIcone(nome, onde) {
 cenas.forEach((c, i) => {
   const onde = `cena ${i + 1} (${c.tipo})`;
   if (!TIPOS.includes(c.tipo) && !CENAS_USUARIO[c.tipo]) { const us = listarCenas().map((u) => u.id); problemas.push(`${onde}: tipo desconhecido. Tipos: ${TIPOS.join(', ')}${us.length ? '; cenas do usuário (cenas\\): ' + us.join(', ') : ''}. Para algo que nenhuma cena faz, crie uma cena do usuário: node motor\\cenas.mjs --nova <id> --nome "Nome" [--3d].`); }
-  if (CENAS_USUARIO[c.tipo]) for (const v of Object.values(c)) { // imagens/modelos da pasta do vídeo citados nos campos da cena do usuário
-    for (const x of [].concat(v)) if (typeof x === 'string' && /\.(png|jpe?g|webp|gif)$/i.test(x) && fs.existsSync(path.resolve(PASTA, x))) imagens.add(x);
-  }
+  if (CENAS_USUARIO[c.tipo]) (function achar(v) { // imagens da pasta do vídeo citados nos campos da cena do usuário (em qualquer nível)
+    if (typeof v === 'string') { if (/\.(png|jpe?g|webp|gif)$/i.test(v) && fs.existsSync(path.resolve(PASTA, v))) imagens.add(v); }
+    else if (v && typeof v === 'object') Object.values(v).forEach(achar);
+  })(c);
   if (c.tipo === 'imagem') { if (!c.arquivo) problemas.push(`${onde}: falta "arquivo".`); else imagens.add(c.arquivo); }
   if (c.tipo === 'video') {
     const f = c.arquivo ? path.resolve(PASTA, c.arquivo) : null;
@@ -655,6 +658,11 @@ if (FALA_CAIXA) {
   });
 }
 const COM_TOKENS = ['cinetico', 'texto3d', 'explica']; // palavra por palavra no tempo da fala
+// "narra": "<personagem>" numa cena do usuário ou de um estilo importado: c.vozes = quando a voz fala (para mexer a boca)
+if (NARR && cenas.some((c) => CENAS_USUARIO[c.tipo] && typeof c.narra === 'string')) {
+  const voz = []; for (const p of palavrasNarradas()) { const u = voz.at(-1); if (u && p.t0 - u[1] < 0.22) u[1] = Math.max(u[1], p.t1); else voz.push([p.t0, p.t1]); }
+  for (const c of cenas) if (CENAS_USUARIO[c.tipo] && typeof c.narra === 'string') c.vozes = voz.filter(([a, b]) => b > c.ini && a < c.fim).map(([a, b]) => ({ quem: c.narra, t0: +Math.max(a, c.ini).toFixed(3), t1: +Math.min(b, c.fim).toFixed(3) }));
+}
 const NARRADAS = cenas.some((c) => COM_TOKENS.includes(c.tipo)) ? palavrasNarradas() : [];
 cenas.filter((c) => COM_TOKENS.includes(c.tipo)).forEach((c) => {
   const toks = [];
@@ -697,7 +705,8 @@ const sons = [...(CFG.sons || [])];
 if (CFG.efeitosSonoros !== false) {
   cenas.forEach((c, i) => {
     // som da troca de cena combina com a transição (e com o estilo: caderno vira página)
-    const somTr = (ESTILO_ID === 'conversa3d' || ESTILO_ID === 'avatar') && c.transicao === 'corte' ? null // Conversa 3D: corte de plano sem som (é um "filme")
+    const somTr = CENAS_USUARIO[c.tipo]?.pacote ? null // estilo importado: a própria cena diz os sons dela (sonsDasCenas)
+      : (ESTILO_ID === 'conversa3d' || ESTILO_ID === 'avatar') && c.transicao === 'corte' ? null // Conversa 3D: corte de plano sem som (é um "filme")
       : ESTILO_ID === 'caderno' && c.transicao !== 'corte' ? 'pagina'
       : { corte: 'pop', chicote: 'whoosh-curto', flash: 'whoosh-curto', glitch: 'glitch', pixels: 'glitch', cubo: 'whoosh-curto', escurecer: 'whoosh-longo', desfoque: 'whoosh-longo', nuvem: 'whoosh-longo', voo: 'whoosh', rebobinar: 'arranhao', tinta: 'splash', papel: 'pagina', luz: 'whoosh-longo', fatias: 'whoosh-curto', virar: 'whoosh-curto', diagonal: 'whoosh', tremor: 'impacto' }[c.transicao] || 'whoosh';
     const som = c.som === false ? null : c.som || (i === 0 ? (c.tipo === 'titulo' ? (ESTILO_ID === 'noticia' ? 'suspense' : 'impacto') : null) : c.tipo === 'final' ? 'boom' : somTr);
@@ -872,6 +881,7 @@ const cfgRender = {
   area, selo: SELO, progresso: !!(CFG.progresso ?? ES.progresso), transicao: CFG.transicao || ES.transicao || TRANSICAO_PADRAO, fonteTitulo,
   kit: { premium: !!ARQ_KIT_JS, motion: !!ARQ_MOTION },
   cenasUsuario: Object.keys(CENAS_USUARIO), cenasUsuario3d: USUARIO_3D,
+  ...(Object.keys(CENAS_USUARIO).length ? { narrado: !!NARR, balbucio: CFG.balbucio, amostras: CFG.amostras } : {}),
   imagens: [...imagens], cenas,
   tem3d: TEM_3D, modelos3d: [...modelos3d], fundo3d: CFG.fundo3d || null,
   fontes3d: [...FONTES_3D], fontesExtras: FONTES_EXTRAS_OK,
@@ -907,9 +917,12 @@ const hGlobal = hash({
   fontes: [fonteTitulo, fonteTexto, ...Object.values(FONTES_EXTRAS_OK)].filter(Boolean).map((f) => fs.statSync(path.join(RAIZ, 'fontes', f)).size),
 });
 const jsonCena = cenas.map((c) => JSON.stringify(c));
+// cena que CONTINUA a anterior (cena.json "continua": true): o que está na tela depende das outras cenas do mesmo tipo
+const jsonContinuas = cenas.flatMap((c, i) => (CENAS_USUARIO[c.tipo]?.continua ? [[i, jsonCena[i]]] : []));
 function hashPedaco(ini, fim) { // ini/fim em quadros
   const a = ini / FPS - MARGEM_INC, b = fim / FPS + MARGEM_INC;
   const cs = []; cenas.forEach((c, i) => { if (c.fim > a && c.ini < b) cs.push([i, jsonCena[i]]); });
+  if (cs.some(([i]) => CENAS_USUARIO[cenas[i].tipo]?.continua)) cs.push(...jsonContinuas);
   const arqs = marcaImagens.filter(([arq]) => cs.some(([, j]) => j.includes(JSON.stringify(arq).slice(1, -1))));
   return hash({ hGlobal, ini, fim, cs, arqs,
     falas: FALA_GRUPOS.filter((g) => g.t1 > a && g.t0 < b), mb: (MOTION_BLUR?.janelas || []).filter(([x, y]) => y > a && x < b) });
@@ -933,9 +946,10 @@ async function abrirPaginas(qtd, aoAbrir) {
       const page = await ctx.newPage();
       page.on('pageerror', (e) => { console.log('[erro na página]', e.message); process.exit(2); });
       if (process.env.CONSOLE) page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) console.log('[página ' + m.type() + ']', m.text().slice(0, 1500)); }); // CONSOLE=1: erros do WebGL (shader que não compila)
+      if (DE_PACOTE) await page.route('**/*', (route) => route.abort()); // estilo importado: nada sai para a internet (a rota de baixo vale primeiro)
       await page.route('http://local/**', (route) => {
         const u = decodeURIComponent(new URL(route.request().url()).pathname);
-        if (u === '/animado.html') return route.fulfill({ status: 200, body: HTML, headers: { 'content-type': 'text/html; charset=utf-8' } });
+        if (u === '/animado.html') return route.fulfill({ status: 200, body: HTML, headers: { 'content-type': 'text/html; charset=utf-8', ...(DE_PACOTE ? { 'content-security-policy': "default-src http://local data: blob: 'unsafe-inline' 'unsafe-eval'" } : {}) } });
         if (u === '/cfg.json') return route.fulfill({ status: 200, body: JSON.stringify(cfgRender), headers: { 'content-type': 'application/json' } });
         if (u === '/tres.js') return route.fulfill({ status: 200, body: TRES_JS, headers: { 'content-type': 'text/javascript; charset=utf-8' } });
         if (u === '/blocos.js') return route.fulfill({ status: 200, body: BLOCOS_JS, headers: { 'content-type': 'text/javascript; charset=utf-8' } });
@@ -1024,11 +1038,18 @@ if (arg('trecho') !== undefined) {
   }
   const fila = []; for (let i = n0; i < n1; i += PEDACO) { const j = Math.min(n1, i + PEDACO); for (let n = i; n < j; n++) if (!fs.existsSync(arqQ(n))) { fila.push([i, j]); break; } } // pedaços seguidos por página, como no vídeo inteiro
   log(`Trecho ${a}–${b} s: ${n1 - n0} quadros${copiados ? ` (${copiados} aproveitados do vídeo já desenhado)` : ''}...`);
+  let desenhados = 0; const aDesenhar = fila.reduce((s, [i, j]) => s + j - i, 0), tq = Date.now();
   if (fila.length) await abrirPaginas(Math.min(PARALELO, fila.length), async (page) => {
-    while (fila.length) { const [i0, i1] = fila.shift(); for (let n = i0; n < i1; n++) if (!fs.existsSync(arqQ(n))) salvar(await page.evaluate((n) => window.desenhar(n), n), arqQ(n)); }
+    while (fila.length) {
+      const [i0, i1] = fila.shift();
+      for (let n = i0; n < i1; n++) {
+        if (!fs.existsSync(arqQ(n))) salvar(await page.evaluate((n) => window.desenhar(n), n), arqQ(n));
+        const pct = ++desenhados / aDesenhar * 100; andar('Desenhando em pé', pct, { pasta: PASTA, restante: restanteDe(tq, pct) });
+      }
+    }
   });
   const saida = path.resolve(PASTA, arg('saida', `trabalho/trecho-${a}-${b}.mp4`)); fs.mkdirSync(path.dirname(saida), { recursive: true });
-  const cod = codificar(['-framerate', String(FPS), '-i', path.join(DIR_T, '%06d.jpg'), '-frames:v', String(n1 - n0)], ['-r', String(FPS), '-an'], saida);
+  const cod = await codificar(['-framerate', String(FPS), '-i', path.join(DIR_T, '%06d.jpg'), '-frames:v', String(n1 - n0)], ['-r', String(FPS), '-an'], saida);
   fs.rmSync(DIR_T, { recursive: true, force: true });
   log('Pronto:', saida, `(${cod})`); process.exit(0);
 }
@@ -1079,11 +1100,19 @@ async function conferirAmostra(page) {
   return true;
 }
 
+// para a tela: quantos segundos os passos 2 e 3 devem levar (medidos neste computador)
+const sBase = (medidas().sBasePorMin ?? 12) * DUR / 60, sAcab = (medidas().sAcabPorMin ?? 25) * DUR / 60;
 log(`Vídeo animado: ${cenas.length} cenas, ${DUR.toFixed(1)} s, ${W}x${H}${NARR ? ', com narração' : ', sem narração'}.`);
 if (faltam.length) {
   const parcial = faltam.length < pedacos.length;
   log(`1/3 Desenhando ${faltam.length} de ${pedacos.length} pedaços de 5 s (${PARALELO} em paralelo)${parcial ? ` — os outros ${pedacos.length - faltam.length} não mudaram e são aproveitados` : ''}...`);
   const fila = [...faltam]; let feitos = 0; const t0 = Date.now(), tempos = [];
+  let desenhados = 0, tQuadros = 0;
+  const contarQuadro = () => { // porcentagem quadro a quadro (o "faltam" pode crescer se a conferência mandar desenhar tudo)
+    tQuadros ||= Date.now(); const pct = ++desenhados / faltam.reduce((s, p) => s + p.fim - p.ini, 0) * 100;
+    andar('Desenhando o vídeo', pct, { pasta: PASTA, restante: restanteDe(tQuadros, pct), depois: sBase + sAcab });
+  };
+  andar('Preparando o desenho', null, { pasta: PASTA });
   let liberar; const conferido = new Promise((ok) => (liberar = ok));
   await abrirPaginas(Math.min(PARALELO, fila.length), async (page, k) => {
     if (k === 0) { // a 1ª página confere a amostra antes; as outras esperam a resposta
@@ -1092,7 +1121,7 @@ if (faltam.length) {
     } else await conferido;
     while (fila.length) {
       const p = fila.shift(), tp = Date.now();
-      for (let n = p.ini; n < p.fim; n++) salvar(await page.evaluate((n) => window.desenhar(n), n), arqQuadro(n));
+      for (let n = p.ini; n < p.fim; n++) { salvar(await page.evaluate((n) => window.desenhar(n), n), arqQuadro(n)); contarQuadro(); }
       fs.writeFileSync(marca(p), p.h);
       feitos++; tempos.push((Date.now() - tp) / 1000 * PEDACO / (p.fim - p.ini));
       const seg = (Date.now() - t0) / 1000;
@@ -1105,14 +1134,24 @@ if (faltam.length) {
 // ------------------------------------------------------------------ 2. base.mp4 (só imagem)
 if (!baseOk || faltam.length) {
   log('2/3 Montando o vídeo base...');
+  andar('Juntando os quadros', null, { pasta: PASTA });
   const tb = Date.now();
-  const cod = codificar(['-framerate', String(FPS), '-i', path.join(DIR_R, '%06d.jpg'), '-frames:v', String(N_FINAL)], ['-r', String(FPS), '-an'], ARQ_BASE);
+  const cod = await codificar(['-framerate', String(FPS), '-i', path.join(DIR_R, '%06d.jpg'), '-frames:v', String(N_FINAL)], ['-r', String(FPS), '-an'], ARQ_BASE,
+    DUR, (pct, restante) => andar('Juntando os quadros', pct, { pasta: PASTA, restante, depois: sAcab }));
   log('   codificado com', cod);
   fs.writeFileSync(path.join(TRAB, 'base.json'), JSON.stringify({ hash: hBase }));
   anotarMedida({ sBasePorMin: +((Date.now() - tb) / 1000 / Math.max(0.1, DUR / 60)).toFixed(2) });
 }
 
+// sons que as próprias cenas pedem (cena.js com sons(api)): passos, sustos, balões... no tempo em que acontecem
+async function sonsDasCenas() {
+  if (CFG.efeitosSonoros === false || !Object.values(CENAS_USUARIO).some((u) => /export\s+(async\s+)?(function|const)\s+sons\b/.test(fs.readFileSync(u.arquivoJs, 'utf8')))) return;
+  let l = [];
+  await abrirPaginas(1, async (page) => { l = await page.evaluate(() => (window.sonsDasCenas ? window.sonsDasCenas() : [])); });
+  for (const s of Array.isArray(l) ? l.slice(0, 5000) : []) if (typeof s?.som === 'string' && Number.isFinite(s.t) && s.t >= 0 && s.t < DUR) sons.push({ t: +s.t.toFixed(3), som: s.som, vol: Number.isFinite(s.vol) ? Math.max(0, Math.min(2, s.vol)) : 1 });
+}
 // ------------------------------------------------------------------ 3. acabamento (editar.mjs): narração, legenda, música, sons
+await sonsDasCenas();
 const final = {
   video: 'trabalho/base.mp4',
   marca: CFG.marca || undefined, // logo e vinhetas da marca (motormarca.mjs)
@@ -1142,6 +1181,7 @@ const final = {
 fs.writeFileSync(path.join(TRAB, 'edicao-final.json'), JSON.stringify(final, null, 1));
 log('3/3 Música, efeitos sonoros' + (NARR ? ', narração e legenda' : '') + '...');
 const tAcab = Date.now();
+passarAdiante({ pasta: PASTA }); // o editar.mjs continua a porcentagem no mesmo arquivo
 const r = spawnSync(process.execPath, [path.join(MOTOR, 'editar.mjs'), '--pasta', PASTA, '--config', 'trabalho/edicao-final.json'], { stdio: 'inherit' });
 if (r.status === 0) anotarMedida({ sAcabPorMin: +((Date.now() - tAcab) / 1000 / Math.max(0.1, DUR / 60)).toFixed(2) });
 process.exit(r.status ?? 1);

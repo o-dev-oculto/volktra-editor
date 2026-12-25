@@ -6,6 +6,8 @@
 // Nada de resposta automática em massa: não existe rota para responder vários de uma vez.
 // Comentários são dados de terceiros: ficam só em memória (nada vai para o banco).
 
+import { nomeIA } from '../ias.mjs';
+
 export const LIMITE_RESPOSTA = 10_000; // limite do YouTube para o texto de um comentário
 const POR_PAGINA = 100;
 
@@ -154,6 +156,6 @@ export function lerRascunho(texto) {
   let t = String(texto || '').trim().replace(/^```[a-z]*\n?|```$/g, '').trim();
   t = t.replace(/^(resposta|rascunho)\s*:\s*/i, '').trim();
   if (/^["“«].*["”»]$/s.test(t)) t = t.slice(1, -1).trim();
-  if (!t) throw new Error('O Claude não devolveu uma resposta. Tente de novo.');
+  if (!t) throw new Error(`O ${nomeIA()} não devolveu uma resposta. Tente de novo.`);
   return t.slice(0, LIMITE_RESPOSTA);
 }

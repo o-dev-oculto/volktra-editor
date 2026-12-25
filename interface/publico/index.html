@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="/editor.css">
 <link rel="stylesheet" href="/midia.css">
 <link rel="stylesheet" href="/programa.css">
+<link rel="stylesheet" href="/inicio.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -29,13 +30,13 @@
     --texto-3: #8f998f;
     --vermelho: #ff4d4d;
     --amarelo: #FFE500;
-    --raio: 14px;
+    --raio: var(--canto-m);
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
   body {
     background: var(--fundo); color: var(--texto);
-    font-family: "Exo 2", "Segoe UI", system-ui, sans-serif; font-size: 15px;
+    font-family: "Exo 2", "Segoe UI", system-ui, sans-serif; font-size: var(--letra-n);
     display: flex; overflow: hidden;
   }
   button, input, textarea, select { font: inherit; color: inherit; }
@@ -52,10 +53,10 @@
     background: url(/logo) center 48.5% / 100% auto no-repeat;
     margin: 4px 0 26px;
   }
-  .menu-titulo { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--texto-3); margin: 14px 10px 8px; }
+  .menu-titulo { font-size: var(--letra-pp); letter-spacing: .14em; text-transform: uppercase; color: var(--texto-3); margin: 14px 10px 8px; }
   .menu-item {
     display: flex; align-items: center; gap: 12px; width: 100%;
-    padding: 11px 12px; border-radius: 10px; border: 1px solid transparent;
+    padding: 11px 12px; border-radius: var(--canto-m); border: 1px solid transparent;
     background: none; cursor: pointer; text-align: left; color: var(--texto-2); font-weight: 600;
     transition: background .15s, color .15s;
   }
@@ -63,10 +64,10 @@
   .menu-item:hover:not(:disabled) { background: var(--painel-2); color: var(--texto); }
   .menu-item.ativo { background: var(--verde-fundo); border-color: var(--verde-borda); color: var(--verde); }
   .menu-item:disabled { cursor: default; opacity: .45; }
-  .menu-item .selo { margin-left: auto; white-space: nowrap; flex: none; font-size: 9px; font-weight: 700; letter-spacing: .06em; padding: 2px 7px; border-radius: 99px; background: var(--painel-2); color: var(--texto-3); }
-  .menu-item .novo { margin-left: auto; white-space: nowrap; flex: none; font-size: 9px; font-weight: 800; letter-spacing: .06em; padding: 2px 7px; border-radius: 99px; background: var(--verde); color: #000; }
-  .menu-item .contador { margin-left: auto; font-size: 13px; min-width: 22px; text-align: center; padding: 1px 7px; border-radius: 99px; background: var(--painel-2); color: var(--texto-2); }
-  .lateral-rodape { margin-top: auto; padding: 12px 10px 0; border-top: 1px solid var(--linha); font-size: 13px; color: var(--texto-3); display: flex; align-items: center; gap: 8px; }
+  .menu-item .selo { margin-left: auto; white-space: nowrap; flex: none; font-size: var(--letra-pp); font-weight: 700; letter-spacing: .06em; padding: 2px 7px; border-radius: 99px; background: var(--painel-2); color: var(--texto-3); }
+  .menu-item .novo { margin-left: auto; white-space: nowrap; flex: none; font-size: var(--letra-pp); font-weight: 800; letter-spacing: .06em; padding: 2px 7px; border-radius: 99px; background: var(--verde); color: #000; }
+  .menu-item .contador { margin-left: auto; font-size: var(--letra-p); min-width: 22px; text-align: center; padding: 1px 7px; border-radius: 99px; background: var(--painel-2); color: var(--texto-2); }
+  .lateral-rodape { margin-top: auto; padding: 12px 10px 0; border-top: 1px solid var(--linha); font-size: var(--letra-p); color: var(--texto-3); display: flex; align-items: center; gap: 8px; }
   .ponto { width: 8px; height: 8px; border-radius: 50%; background: var(--verde); box-shadow: 0 0 10px var(--verde); }
 
   /* ---------- área principal ---------- */
@@ -77,23 +78,23 @@
   .form-grade > .bloco { margin: 0; min-width: 0; }
   @media (min-width: 1440px) { .form-grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .form-grade > .largo { grid-column: 1 / -1; } }
   .tela.ativa { display: block; }
-  h1 { font-size: 30px; font-weight: 800; margin: 0 0 6px; letter-spacing: -.01em; }
+  h1 { font-size: var(--letra-gg); font-weight: 800; margin: 0 0 6px; letter-spacing: -.01em; }
   h1 em { font-style: normal; color: var(--verde); }
   .sub { color: var(--texto-2); margin: 0 0 30px; }
 
   .bloco { background: var(--painel); border: 1px solid var(--linha); border-radius: var(--raio); padding: 22px; margin-bottom: 18px; }
-  .bloco h2 { font-size: 16px; font-weight: 700; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
-  .num { width: 24px; height: 24px; border-radius: 50%; background: var(--verde); color: #000; font-size: 13px; font-weight: 800; display: grid; place-items: center; flex: none; }
-  .bloco .dica { color: var(--texto-3); font-size: 13px; margin: 0 0 16px 34px; }
+  .bloco h2 { font-size: var(--letra-m); font-weight: 700; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
+  .num { width: 24px; height: 24px; border-radius: 50%; background: var(--verde); color: #000; font-size: var(--letra-p); font-weight: 800; display: grid; place-items: center; flex: none; }
+  .bloco .dica { color: var(--texto-3); font-size: var(--letra-p); margin: 0 0 16px 34px; }
   .escondido { display: none !important; }
 
   .campo {
-    width: 100%; background: var(--fundo); border: 1px solid var(--linha); border-radius: 10px;
+    width: 100%; background: var(--fundo); border: 1px solid var(--linha); border-radius: var(--canto-m);
     padding: 12px 14px; outline: none; transition: border-color .15s, box-shadow .15s;
   }
   .campo:focus { border-color: var(--verde); box-shadow: 0 0 0 3px var(--verde-fundo); }
   .campo::placeholder { color: var(--texto-3); }
-  .previa-pasta { font-size: 13px; color: var(--texto-3); margin-top: 8px; font-family: Consolas, monospace; overflow-wrap: anywhere; }
+  .previa-pasta { font-size: var(--letra-p); color: var(--texto-3); margin-top: 8px; font-family: Consolas, monospace; overflow-wrap: anywhere; }
   .previa-pasta b { color: var(--verde); font-weight: 400; }
 
   /* opções grandes (formato / fala) */
@@ -101,27 +102,27 @@
   .opcoes.tres { grid-template-columns: 1fr 1fr 1fr; }
   .opcao {
     position: relative; text-align: left; cursor: pointer; padding: 16px 16px 16px 50px;
-    border-radius: 12px; border: 1px solid var(--linha); background: var(--fundo);
+    border-radius: var(--canto-m); border: 1px solid var(--linha); background: var(--fundo);
     transition: border-color .15s, background .15s;
   }
   .opcao:hover { border-color: #2f3a31; }
   .opcao::before { content: ""; position: absolute; left: 16px; top: 18px; width: 18px; height: 18px; border-radius: 50%; border: 2px solid #3a443b; }
   .opcao.sel { border-color: var(--verde); background: var(--verde-fundo); }
   .opcao.sel::before { border-color: var(--verde); background: radial-gradient(var(--verde) 45%, transparent 50%); }
-  .opcao b { display: block; font-size: 15px; margin-bottom: 4px; }
-  .opcao span { color: var(--texto-2); font-size: 13px; line-height: 1.45; }
+  .opcao b { display: block; font-size: var(--letra-n); margin-bottom: 4px; }
+  .opcao span { color: var(--texto-2); font-size: var(--letra-p); line-height: 1.45; }
   /* proporção: desenho da tela (em pé / deitada) */
   .opcao.com-forma { padding-right: 76px; }
   .opcao .forma { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); border: 2px solid #3a443b; border-radius: 5px; transition: border-color .15s, box-shadow .15s; }
   .opcao .forma.em-pe { width: 24px; height: 42px; }
   .opcao .forma.deitada { width: 46px; height: 26px; }
   .opcao.sel .forma { border-color: var(--verde); box-shadow: 0 0 12px rgba(34,242,60,.35); }
-  .opcao .res { display: inline-block; margin-top: 8px; font-family: Consolas, monospace; font-size: 13px; color: var(--texto-3); }
+  .opcao .res { display: inline-block; margin-top: 8px; font-family: Consolas, monospace; font-size: var(--letra-p); color: var(--texto-3); }
   .opcao.sel .res { color: var(--verde); }
 
   /* área de soltar arquivos */
   .soltar {
-    border: 2px dashed #2a332b; border-radius: 12px; padding: 30px 20px; text-align: center;
+    border: 2px dashed #2a332b; border-radius: var(--canto-m); padding: 30px 20px; text-align: center;
     cursor: pointer; transition: border-color .15s, background .15s; color: var(--texto-2);
   }
   .soltar:hover, .soltar.por-cima { border-color: var(--verde); background: var(--verde-fundo); color: var(--texto); }
@@ -131,52 +132,52 @@
 
   .arquivos { display: grid; gap: 10px; margin-top: 14px; }
   .arquivo {
-    display: flex; align-items: center; gap: 14px; padding: 10px; border-radius: 10px;
+    display: flex; align-items: center; gap: 14px; padding: 10px; border-radius: var(--canto-m);
     background: var(--fundo); border: 1px solid var(--linha);
   }
-  .miniatura { width: 46px; height: 82px; border-radius: 6px; background: #111; overflow: hidden; flex: none; display: grid; place-items: center; }
+  .miniatura { width: 46px; height: 82px; border-radius: var(--canto-p); background: #111; overflow: hidden; flex: none; display: grid; place-items: center; }
   .miniatura.deitada { width: 120px; height: 68px; }
   .miniatura video { width: 100%; height: 100%; object-fit: cover; }
   .miniatura svg { width: 22px; color: var(--verde); }
   .miniatura img { width: 100%; height: 100%; object-fit: contain; background: repeating-conic-gradient(#1a1d1a 0 25%, #111 0 50%) 0 0 / 12px 12px; }
   .arquivo.imagem .miniatura { width: 82px; height: 82px; }
-  h2 .opcional { font-size: 12px; font-weight: 600; color: var(--texto-3); border: 1px solid var(--linha); border-radius: 99px; padding: 2px 8px; margin-left: 6px; vertical-align: middle; }
+  h2 .opcional { font-size: var(--letra-pp); font-weight: 600; color: var(--texto-3); border: 1px solid var(--linha); border-radius: 99px; padding: 2px 8px; margin-left: 6px; vertical-align: middle; }
   /* paletas do vídeo animado */
   .paletas { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
-  .paleta { border: 1px solid var(--linha); border-radius: 12px; padding: 8px; background: var(--fundo); cursor: pointer; text-align: left; color: var(--texto); font: inherit; transition: border-color .15s; }
+  .paleta { border: 1px solid var(--linha); border-radius: var(--canto-m); padding: 8px; background: var(--fundo); cursor: pointer; text-align: left; color: var(--texto); font: inherit; transition: border-color .15s; }
   .paleta:hover { border-color: #2f3a31; }
   .paleta.sel { border-color: var(--verde); box-shadow: 0 0 0 1px var(--verde) inset; }
-  .paleta .amostra { height: 78px; border-radius: 8px; position: relative; overflow: hidden; display: grid; place-items: center; }
+  .paleta .amostra { height: 78px; border-radius: var(--canto-p); position: relative; overflow: hidden; display: grid; place-items: center; }
   .paleta .amostra b { font-family: 'Arial Black', sans-serif; font-size: 15px; letter-spacing: .02em; }
   .paleta .amostra i { position: absolute; left: 12px; right: 12px; bottom: 12px; height: 7px; border-radius: 9px; }
   .paleta .amostra i::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 62%; border-radius: 9px; background: var(--a2); }
-  .paleta small { display: block; margin-top: 6px; font-size: 13px; color: var(--texto-2); }
+  .paleta small { display: block; margin-top: 6px; font-size: var(--letra-p); color: var(--texto-2); }
   .paleta.sel small { color: var(--verde); }
 
   /* estilos de edição do vídeo animado (prévias desenhadas em CSS) */
   .estilos { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
-  .estilo-op { border: 1px solid var(--linha); border-radius: 12px; padding: 10px; background: var(--fundo); cursor: pointer; text-align: left; color: var(--texto); font: inherit; transition: border-color .15s; }
+  .estilo-op { border: 1px solid var(--linha); border-radius: var(--canto-m); padding: 10px; background: var(--fundo); cursor: pointer; text-align: left; color: var(--texto); font: inherit; transition: border-color .15s; }
   .estilo-op:hover { border-color: #2f3a31; }
   .estilo-op.sel { border-color: var(--verde); box-shadow: 0 0 0 1px var(--verde) inset; }
-  .estilo-op > b { display: block; margin-top: 8px; font-size: 14px; }
-  .estilo-op > span { display: block; margin-top: 3px; font-size: 13px; line-height: 1.4; color: var(--texto-2); }
-  .ouvir-musica { margin-top: 8px; background: none; border: 0; padding: 2px 0; color: var(--verde); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+  .estilo-op > b { display: block; margin-top: 8px; font-size: var(--letra-n); }
+  .estilo-op > span { display: block; margin-top: 3px; font-size: var(--letra-p); line-height: 1.4; color: var(--texto-2); }
+  .ouvir-musica { margin-top: 8px; background: none; border: 0; padding: 2px 0; color: var(--verde); font: inherit; font-size: var(--letra-p); font-weight: 600; cursor: pointer; }
   .ouvir-musica:hover { text-decoration: underline; }
   .eb-topo { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin: 6px 0 16px; }
   .eb-grade { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
-  .eb-excluidos { margin-top: 16px; align-items: center; color: var(--texto-3); font-size: 12.5px; }
+  .eb-excluidos { margin-top: 16px; align-items: center; color: var(--texto-3); font-size: var(--letra-p); }
   .eb-excluidos:empty { display: none; }
   .eb-cartao .estilo-op.eb-mini { padding: 0; border: 0; background: none; cursor: default; display: block; width: 100%; }
   .eb-cartao .eb-mini.tem-exemplo { cursor: pointer; position: relative; }
-  .eb-cartao .eb-mini.tem-exemplo::after { content: '▶'; position: absolute; right: 10px; bottom: 10px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(0,0,0,.65); color: #fff; font-size: 13px; }
+  .eb-cartao .eb-mini.tem-exemplo::after { content: '▶'; position: absolute; right: 10px; bottom: 10px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(0,0,0,.65); color: #fff; font-size: var(--letra-p); }
   .eb-cartao .eb-mini .mini { height: 170px; }
   .eb-cartao .botoes { flex-wrap: wrap; }
-  .eb-cartao .eb-desc { font-size: 12.5px; line-height: 1.45; color: var(--texto-2); }
-  .eb-cartao .eb-ajustes { font-size: 13px; color: var(--texto-3); margin: 0; padding-left: 16px; }
+  .eb-cartao .eb-desc { font-size: var(--letra-p); line-height: 1.45; color: var(--texto-2); }
+  .eb-cartao .eb-ajustes { font-size: var(--letra-p); color: var(--texto-3); margin: 0; padding-left: 16px; }
   .eb-cartao .eb-ajustes li { margin: 2px 0; }
   .eb-cartao .eb-ajustes b { color: var(--texto-2); font-weight: 600; }
   .ea-painel { width: min(620px, calc(100vw - 32px)); }
-  .estilo-op .mini { height: 150px; border-radius: 8px; overflow: hidden; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+  .estilo-op .mini { height: 150px; border-radius: var(--canto-p); overflow: hidden; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
   .m-padrao { background: linear-gradient(#050605, #0b160d); }
   .m-padrao b { font-family: 'Arial Black', sans-serif; color: #fff; font-size: 18px; position: absolute; top: 18px; }
   .m-padrao i { width: 70%; height: 26px; border-radius: 7px; border: 1.5px solid rgba(34,242,60,.55); background: rgba(255,255,255,.06); display: block; margin-top: 8px; }
@@ -195,8 +196,8 @@
   .m-livre { background: repeating-linear-gradient(0deg, transparent 0 21px, rgba(34,242,60,.07) 21px 22px), #0b0f0c; border: 1px dashed var(--verde-borda); align-items: flex-start !important; padding: 10px 14px; }
   .m-livre small { font-family: Consolas, monospace; font-size: 11px; color: var(--texto-2); }
   .m-livre b { margin-top: 6px; font-size: 18px; letter-spacing: .04em; color: var(--verde); }
-  .dica.livre-aviso { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--verde-fundo); border: 1px solid var(--verde-borda); color: var(--texto); }
-  .estilo-op .novo { font-style: normal; font-size: 10px; font-weight: 700; color: #050605; background: var(--verde); border-radius: 6px; padding: 1px 6px; margin-left: 4px; vertical-align: middle; }
+  .dica.livre-aviso { margin-top: 10px; padding: 10px 12px; border-radius: var(--canto-m); background: var(--verde-fundo); border: 1px solid var(--verde-borda); color: var(--texto); }
+  .estilo-op .novo { font-style: normal; font-size: var(--letra-pp); font-weight: 700; color: #050605; background: var(--verde); border-radius: var(--canto-p); padding: 1px 6px; margin-left: 4px; vertical-align: middle; }
   .m-noticia { background: radial-gradient(circle at 50% 30%, #1C3A7A, #0A1530); align-items: flex-start; padding: 0 12px; }
   .m-noticia .vivo { position: absolute; top: 10px; left: 10px; background: #E41E2B; color: #fff; font-size: 9px; font-weight: 800; padding: 2px 6px; }
   .m-noticia .faixa { background: #fff; color: #E41E2B; font-size: 9px; font-weight: 800; padding: 1px 6px; font-family: var(--fonte-oswald, sans-serif); }
@@ -211,35 +212,35 @@
   .m-neon b { font-family: var(--fonte-russo, sans-serif); color: #fff; font-size: 20px; text-shadow: 0 0 10px #00F0FF, 0 0 2px #00F0FF; z-index: 1; margin-bottom: 30px; }
   .m-neon .sol { position: absolute; width: 90px; height: 45px; bottom: 30%; left: calc(50% - 45px); border-radius: 90px 90px 0 0; background: repeating-linear-gradient(#FFD34D 0 6px, #FF2BD6 6px 9px, transparent 9px 11px); opacity: .7; }
   .m-neon .chao { position: absolute; left: -20%; right: -20%; bottom: 0; height: 30%; background-image: linear-gradient(rgba(255,43,214,.7) 1px, transparent 1px), linear-gradient(90deg, rgba(255,43,214,.7) 1px, transparent 1px); background-size: 14px 10px; transform: perspective(60px) rotateX(35deg); transform-origin: top; }
-  .ver-tr { margin-left: 8px; font-weight: 600; color: var(--verde); cursor: pointer; font-size: 13px; }
+  .ver-tr { margin-left: 8px; font-weight: 600; color: var(--verde); cursor: pointer; font-size: var(--letra-p); }
   /* aba Transições */
   .tr-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
-  .tr-card { border: 1px solid var(--linha); border-radius: 12px; background: var(--painel); padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .tr-card { border: 1px solid var(--linha); border-radius: var(--canto-m); background: var(--painel); padding: 10px; display: flex; flex-direction: column; gap: 8px; }
   .tr-card.sel { border-color: var(--verde); box-shadow: 0 0 0 1px var(--verde) inset; }
-  .tr-card .tela-tr { aspect-ratio: 9 / 16; border-radius: 8px; overflow: hidden; background: #050605; display: grid; place-items: center; color: var(--texto-3); font-size: 13px; text-align: center; }
+  .tr-card .tela-tr { aspect-ratio: 9 / 16; border-radius: var(--canto-p); overflow: hidden; background: #050605; display: grid; place-items: center; color: var(--texto-3); font-size: var(--letra-p); text-align: center; }
   .tr-card video { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .tr-card b { font-size: 14px; }
-  .tr-card p { margin: 0; font-size: 13px; line-height: 1.4; color: var(--texto-2); flex: 1; }
-  .tr-card .botao { padding: 8px 10px; font-size: 13px; justify-content: center; }
+  .tr-card b { font-size: var(--letra-n); }
+  .tr-card p { margin: 0; font-size: var(--letra-p); line-height: 1.4; color: var(--texto-2); flex: 1; }
+  .tr-card .botao { padding: 8px 10px; font-size: var(--letra-p); justify-content: center; }
   .arquivo.audio .miniatura { height: 46px; }
   .arq-info { flex: 1; min-width: 0; }
   .arq-nome { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .arq-meta { font-size: 13px; color: var(--texto-3); margin-top: 3px; }
-  .aviso { font-size: 13px; color: var(--amarelo); margin-top: 4px; }
-  .barra { height: 4px; border-radius: 4px; background: var(--linha); margin-top: 8px; overflow: hidden; }
+  .arq-meta { font-size: var(--letra-p); color: var(--texto-3); margin-top: 3px; }
+  .aviso { font-size: var(--letra-p); color: var(--amarelo); margin-top: 4px; }
+  .barra { height: 4px; border-radius: var(--canto-p); background: var(--linha); margin-top: 8px; overflow: hidden; }
   .barra i { display: block; height: 100%; width: 0; background: var(--verde); transition: width .2s; }
-  .remover, .mover { background: none; border: 0; color: var(--texto-3); cursor: pointer; padding: 8px; border-radius: 8px; line-height: 1; }
+  .remover, .mover { background: none; border: 0; color: var(--texto-3); cursor: pointer; padding: 8px; border-radius: var(--canto-p); line-height: 1; }
   .remover:hover { color: var(--vermelho); background: rgba(255,77,77,.08); }
   .mover:hover:not(:disabled) { color: var(--verde); background: var(--verde-fundo); }
   .mover:disabled { opacity: .25; cursor: default; }
-  .ordem { font-size: 13px; font-weight: 800; color: var(--verde); width: 18px; text-align: center; flex: none; }
+  .ordem { font-size: var(--letra-p); font-weight: 800; color: var(--verde); width: 18px; text-align: center; flex: none; }
 
   /* passos do tutorial */
   .passos { display: grid; gap: 10px; }
   .passo { display: flex; align-items: center; gap: 10px; }
   .passo .num { background: var(--painel-2); color: var(--verde); border: 1px solid var(--verde-borda); }
   .botao-add {
-    margin-top: 12px; padding: 10px 16px; border-radius: 10px; border: 1px dashed #2f3a31; background: none;
+    margin-top: 12px; padding: 10px 16px; border-radius: var(--canto-m); border: 1px dashed #2f3a31; background: none;
     color: var(--texto-2); cursor: pointer; font-weight: 600;
   }
   .botao-add:hover { border-color: var(--verde); color: var(--verde); }
@@ -250,24 +251,24 @@
   .atalhos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .chip {
     padding: 6px 12px; border-radius: 99px; border: 1px solid var(--linha); background: var(--fundo);
-    color: var(--texto-2); font-size: 13px; cursor: pointer; transition: all .15s;
+    color: var(--texto-2); font-size: var(--letra-p); cursor: pointer; transition: all .15s;
   }
   .chip:hover { border-color: var(--verde-borda); color: var(--verde); }
   .chip.sel { border-color: var(--verde); background: var(--verde-fundo); color: var(--verde); }
   .linha-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
-  .rotulo { font-size: 13px; font-weight: 600; color: var(--texto-2); margin-bottom: 8px; }
+  .rotulo { font-size: var(--letra-p); font-weight: 600; color: var(--texto-2); margin-bottom: 8px; }
 
   /* botões */
   .acoes { display: flex; align-items: center; gap: 14px; justify-content: flex-end; margin-top: 8px; }
-  .erro-msg { color: var(--vermelho); font-size: 14px; margin-right: auto; }
+  .erro-msg { color: var(--vermelho); font-size: var(--letra-n); margin-right: auto; }
   .botao {
-    display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 12px; border: 0;
-    background: var(--verde); color: #000; font-weight: 800; font-size: 15px; letter-spacing: .02em; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: var(--canto-m); border: 0;
+    background: var(--verde); color: #000; font-weight: 800; font-size: var(--letra-n); letter-spacing: .02em; cursor: pointer;
     transition: transform .1s, box-shadow .2s, background .15s;
   }
   .botao:hover:not(:disabled) { box-shadow: 0 0 24px rgba(34,242,60,.35); }
   .botao:active:not(:disabled) { transform: translateY(1px); }
-  .botao:disabled { background: #1f2a20; color: #4d5a4e; cursor: not-allowed; }
+  .botao:disabled { background: #1f2a20; color: #8b958c; cursor: not-allowed; }
   .botao.fantasma { background: none; color: var(--texto); border: 1px solid var(--linha); }
   .botao.fantasma:hover { border-color: var(--verde); box-shadow: none; }
   .botao svg { width: 18px; height: 18px; }
@@ -276,20 +277,20 @@
   .sucesso { text-align: center; padding: 50px 30px; }
   .sucesso .check { width: 72px; height: 72px; margin: 0 auto 18px; border-radius: 50%; background: var(--verde-fundo); border: 2px solid var(--verde); display: grid; place-items: center; color: var(--verde); }
   .sucesso .check svg { width: 36px; }
-  .proximo { margin: 26px auto 26px; max-width: 520px; text-align: left; background: var(--fundo); border: 1px solid var(--linha); border-radius: 12px; padding: 16px 18px; color: var(--texto-2); line-height: 1.6; }
-    .proximo code { color: var(--verde); font-family: Consolas, monospace; background: var(--verde-fundo); padding: 2px 6px; border-radius: 6px; user-select: all; }
+  .proximo { margin: 26px auto 26px; max-width: 520px; text-align: left; background: var(--fundo); border: 1px solid var(--linha); border-radius: var(--canto-m); padding: 16px 18px; color: var(--texto-2); line-height: 1.6; }
+    .proximo code { color: var(--verde); font-family: Consolas, monospace; background: var(--verde-fundo); padding: 2px 6px; border-radius: var(--canto-p); user-select: all; }
 
   /* meus vídeos */
   .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
   .cartao { background: var(--painel); border: 1px solid var(--linha); border-radius: var(--raio); padding: 18px; display: flex; flex-direction: column; gap: 10px; }
-  .cartao h3 { margin: 0; font-size: 16px; }
-  .cartao .meta { font-size: 13px; color: var(--texto-3); }
-  .status { align-self: flex-start; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 99px; }
+  .cartao h3 { margin: 0; font-size: var(--letra-m); }
+  .cartao .meta { font-size: var(--letra-p); color: var(--texto-3); }
+  .status { align-self: flex-start; font-size: var(--letra-pp); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 99px; }
   .status.pronto { background: var(--verde-fundo); color: var(--verde); border: 1px solid var(--verde-borda); }
   .status.aguardando { background: rgba(255,229,0,.08); color: var(--amarelo); border: 1px solid rgba(255,229,0,.3); }
   .status.enviando { background: rgba(255,77,77,.08); color: var(--vermelho); border: 1px solid rgba(255,77,77,.3); }
   .cartao .botoes { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; }
-  .cartao .botao { padding: 9px 14px; font-size: 13px; border-radius: 9px; }
+  .cartao .botao { padding: 9px 14px; font-size: var(--letra-p); border-radius: var(--canto-p); }
   .vazio { text-align: center; color: var(--texto-3); padding: 60px 20px; border: 1px dashed var(--linha); border-radius: var(--raio); }
 
   /* ---------- legenda (igual ao vídeo: branca, contorno preto, palavra falada em amarelo) ---------- */
@@ -313,22 +314,22 @@
   .fonte-amostra .leg-texto { top: 50%; }
   .fonte-info { padding: 14px 16px; display: grid; gap: 4px; }
   .fonte-info .topo { display: flex; align-items: center; gap: 8px; }
-  .fonte-info b { font-size: 15px; }
-  .fonte-info .meta { font-size: 13px; color: var(--texto-3); }
-  .fonte-info .status { padding: 2px 8px; font-size: 11px; }
+  .fonte-info b { font-size: var(--letra-n); }
+  .fonte-info .meta { font-size: var(--letra-p); color: var(--texto-3); }
+  .fonte-info .status { padding: 2px 8px; font-size: var(--letra-pp); }
   .add-fonte { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   .add-fonte .linha { display: flex; gap: 10px; }
   .add-fonte select.campo { width: 130px; flex: none; }
   .add-fonte .botao { padding: 12px 18px; }
-  .msg-fonte { font-size: 13px; margin-top: 10px; min-height: 18px; color: var(--texto-2); }
+  .msg-fonte { font-size: var(--letra-p); margin-top: 10px; min-height: 18px; color: var(--texto-2); }
   .msg-fonte.erro { color: var(--vermelho); }
   .msg-fonte.ok { color: var(--verde); }
 
   /* bloco de legenda nos formulários: prévia + controles */
   .leg-config { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 22px; align-items: start; }
   .leg-previa-col { display: grid; gap: 8px; justify-items: center; }
-  .leg-previa-col small { color: var(--texto-3); font-size: 13px; }
-  .leg-moldura { position: relative; overflow: hidden; border-radius: 14px; border: 2px solid #283028; background: #000; cursor: ns-resize; touch-action: none; user-select: none; }
+  .leg-previa-col small { color: var(--texto-3); font-size: var(--letra-p); }
+  .leg-moldura { position: relative; overflow: hidden; border-radius: var(--canto-m); border: 2px solid #283028; background: #000; cursor: ns-resize; touch-action: none; user-select: none; }
   .leg-tela { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; }
   .leg-tela video { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .leg-tela .v-fundo { object-fit: cover; filter: blur(50px) brightness(.75) saturate(1.2); transform: scale(1.1); }
@@ -351,37 +352,37 @@
   .leg-controles { display: grid; gap: 6px; min-width: 0; }
   .leg-controles .rotulo { margin: 10px 0 4px; display: flex; align-items: center; gap: 10px; }
   .leg-controles .rotulo:first-child { margin-top: 0; }
-  .leg-controles .rotulo a { color: var(--verde); font-weight: 500; font-size: 13px; cursor: pointer; text-decoration: underline; }
+  .leg-controles .rotulo a { color: var(--verde); font-weight: 500; font-size: var(--letra-p); cursor: pointer; text-decoration: underline; }
   .leg-fontes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; max-height: 236px; overflow-y: auto; padding: 2px 4px 2px 0; }
-  .fonte-op { display: grid; gap: 4px; justify-items: center; padding: 10px 6px 8px; border-radius: 10px; border: 1px solid var(--linha); background: var(--fundo); cursor: pointer; transition: border-color .15s, background .15s; }
+  .fonte-op { display: grid; gap: 4px; justify-items: center; padding: 10px 6px 8px; border-radius: var(--canto-m); border: 1px solid var(--linha); background: var(--fundo); cursor: pointer; transition: border-color .15s, background .15s; }
   .fonte-op:hover { border-color: #2f3a31; }
   .fonte-op.sel { border-color: var(--verde); background: var(--verde-fundo); }
   .fonte-op .aa { font-size: 26px; line-height: 1.1; color: #fff; white-space: nowrap; overflow: hidden; max-width: 100%; font-weight: 400; font-synthesis: none; }
-  .fonte-op small { font-size: 12px; color: var(--texto-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .fonte-op small { font-size: var(--letra-pp); color: var(--texto-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   .fonte-op.sel small { color: var(--verde); }
   .faixa { display: flex; align-items: center; gap: 12px; }
   .faixa input[type=range] { flex: 1; min-width: 0; accent-color: var(--verde); }
-  .faixa output { font-family: Consolas, monospace; font-size: 13px; color: var(--texto-2); min-width: 78px; text-align: right; }
+  .faixa output { font-family: Consolas, monospace; font-size: var(--letra-p); color: var(--texto-2); min-width: 78px; text-align: right; }
 
   /* temas e cores da legenda */
   .leg-texto .cx { -webkit-text-stroke: 0; text-shadow: none; padding: .02em .2em; border-radius: .2em; box-shadow: 4px 4px 0 rgba(0,0,0,.3); }
   .leg-texto.caixa { word-spacing: .3em; }
   .leg-texto .oculta { visibility: hidden; }
   .leg-temas { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; max-height: 236px; overflow-y: auto; padding: 2px 4px 2px 0; }
-  .tema-op { display: grid; gap: 6px; justify-items: center; padding: 12px 6px 8px; border-radius: 10px; border: 1px solid var(--linha); cursor: pointer; transition: border-color .15s;
+  .tema-op { display: grid; gap: 6px; justify-items: center; padding: 12px 6px 8px; border-radius: var(--canto-m); border: 1px solid var(--linha); cursor: pointer; transition: border-color .15s;
     background: radial-gradient(120% 90% at 30% 20%, #2b3a2e 0%, #121812 60%, #070907 100%); }
   .tema-op:hover { border-color: #2f3a31; }
   .tema-op.sel { border-color: var(--verde); box-shadow: 0 0 0 1px var(--verde) inset; }
   .tema-op .mini { position: relative; height: 30px; width: 100%; overflow: hidden; }
   .tema-op .mini .leg-texto { top: 50%; font-size: 19px; -webkit-text-stroke-width: 5px; text-shadow: 2px 2px 0 rgba(0,0,0,.45); }
-  .tema-op small { font-size: 12px; color: var(--texto-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .tema-op small { font-size: var(--letra-pp); color: var(--texto-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   .tema-op.sel small { color: var(--verde); }
   .leg-cores { display: flex; flex-wrap: wrap; gap: 10px; }
-  .cor-campo { display: flex; align-items: center; gap: 8px; padding: 6px 10px 6px 6px; border: 1px solid var(--linha); border-radius: 10px; background: var(--fundo); font-size: 13px; color: var(--texto-2); cursor: pointer; }
-  .cor-campo input[type=color] { width: 30px; height: 30px; padding: 0; border: 0; border-radius: 7px; background: none; cursor: pointer; }
+  .cor-campo { display: flex; align-items: center; gap: 8px; padding: 6px 10px 6px 6px; border: 1px solid var(--linha); border-radius: var(--canto-m); background: var(--fundo); font-size: var(--letra-p); color: var(--texto-2); cursor: pointer; }
+  .cor-campo input[type=color] { width: 30px; height: 30px; padding: 0; border: 0; border-radius: var(--canto-p); background: none; cursor: pointer; }
   .cor-campo input[type=color]::-webkit-color-swatch-wrapper { padding: 0; }
-  .cor-campo input[type=color]::-webkit-color-swatch { border: 1px solid rgba(255,255,255,.25); border-radius: 7px; }
-  .cor-campo code { font-family: Consolas, monospace; font-size: 12px; color: var(--texto-3); }
+  .cor-campo input[type=color]::-webkit-color-swatch { border: 1px solid rgba(255,255,255,.25); border-radius: var(--canto-p); }
+  .cor-campo code { font-family: Consolas, monospace; font-size: var(--letra-pp); color: var(--texto-3); }
 
   /* aprimorador de voz */
   .opcoes.quatro { grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); }
@@ -398,67 +399,79 @@
   .tocar { width: 56px; height: 56px; border-radius: 50%; border: 0; background: var(--verde); color: #000; cursor: pointer; display: grid; place-items: center; flex: none; transition: box-shadow .2s; }
   .tocar:hover { box-shadow: 0 0 24px rgba(34,242,60,.4); }
   .tocar svg { width: 24px; height: 24px; }
-  .chave { display: inline-flex; border: 1px solid var(--linha); border-radius: 12px; padding: 4px; background: var(--fundo); }
-  .chave button { border: 0; background: none; padding: 10px 18px; border-radius: 9px; cursor: pointer; color: var(--texto-2); font-weight: 700; }
+  .chave { display: inline-flex; border: 1px solid var(--linha); border-radius: var(--canto-m); padding: 4px; background: var(--fundo); }
+  .chave button { border: 0; background: none; padding: 10px 18px; border-radius: var(--canto-p); cursor: pointer; color: var(--texto-2); font-weight: 700; }
   .chave button.sel { background: var(--verde); color: #000; }
   .chave button.sel.orig { background: #e8ebe8; }
-  .ab-tempo { font-family: Consolas, monospace; font-size: 13px; color: var(--texto-2); margin-left: auto; }
-  .onda { position: relative; height: 84px; border-radius: 10px; background: var(--fundo); border: 1px solid var(--linha); overflow: hidden; cursor: pointer; transition: opacity .2s, border-color .2s; }
+  .ab-tempo { font-family: Consolas, monospace; font-size: var(--letra-p); color: var(--texto-2); margin-left: auto; }
+  .onda { position: relative; height: 84px; border-radius: var(--canto-m); background: var(--fundo); border: 1px solid var(--linha); overflow: hidden; cursor: pointer; transition: opacity .2s, border-color .2s; }
   .onda.apagada { opacity: .4; }
   .onda.ativa { border-color: var(--verde-borda); }
   .onda canvas { width: 100%; height: 100%; display: block; }
-  .onda .nome { position: absolute; left: 10px; top: 6px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-3); pointer-events: none; }
+  .onda .nome { position: absolute; left: 10px; top: 6px; font-size: var(--letra-pp); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-3); pointer-events: none; }
   .onda .cursor { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff; box-shadow: 0 0 8px #fff; pointer-events: none; left: 0; }
-  .numeros { display: flex; gap: 22px; flex-wrap: wrap; font-size: 13px; color: var(--texto-2); }
+  .numeros { display: flex; gap: 22px; flex-wrap: wrap; font-size: var(--letra-p); color: var(--texto-2); }
   .numeros b { color: var(--texto); font-family: Consolas, monospace; }
   .carregando { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(0,0,0,.25); border-top-color: #000; border-radius: 50%; animation: gira .7s linear infinite; }
   @keyframes gira { to { transform: rotate(360deg); } }
   .vozes { display: grid; gap: 10px; }
-  .voz-item { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 12px; background: var(--fundo); border: 1px solid var(--linha); flex-wrap: wrap; }
+  .voz-item { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: var(--canto-m); background: var(--fundo); border: 1px solid var(--linha); flex-wrap: wrap; }
   .voz-item .arq-info { min-width: 180px; }
   .voz-item audio { height: 36px; flex: 1; min-width: 220px; max-width: 360px; }
-  .voz-item .botao { padding: 9px 14px; font-size: 13px; border-radius: 9px; }
+  .voz-item .botao { padding: 9px 14px; font-size: var(--letra-p); border-radius: var(--canto-p); }
 
   /* player */
   .modal { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: grid; place-items: center; z-index: 10; }
-  .modal video { height: min(86vh, 900px); aspect-ratio: 9/16; background: #000; border-radius: 12px; border: 1px solid var(--verde-borda); }
+  .modal video { height: min(86vh, 900px); aspect-ratio: 9/16; background: #000; border-radius: var(--canto-m); border: 1px solid var(--verde-borda); }
   .modal video.deitado { height: auto; width: min(92vw, 1500px); max-height: 86vh; aspect-ratio: 16/9; }
   .modal .fechar { position: absolute; top: 20px; right: 24px; }
 
   /* "Editar agora": status novos + painel que acompanha a edição */
   .status.editando, .status.na-fila { background: rgba(0,229,255,.08); color: #5be7ff; border: 1px solid rgba(0,229,255,.3); }
   .status.erro { background: rgba(255,77,77,.08); color: var(--vermelho); border: 1px solid rgba(255,77,77,.3); }
-  .cartao .andamento { font-size: 13px; color: var(--texto-2); display: flex; gap: 8px; align-items: center; min-height: 18px; }
+  .cartao .andamento { font-size: var(--letra-p); color: var(--texto-2); display: flex; gap: 8px; align-items: center; min-height: 18px; }
   .cartao .andamento span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .girando { width: 12px; height: 12px; flex: none; border-radius: 50%; border: 2px solid rgba(91,231,255,.25); border-top-color: #5be7ff; animation: girar .8s linear infinite; }
   @keyframes girar { to { transform: rotate(360deg); } }
   .painel-edicao { width: min(720px, calc(100vw - 32px)); max-height: 88vh; display: flex; flex-direction: column; gap: 14px; background: var(--painel); border: 1px solid var(--linha); border-radius: var(--raio); padding: 22px; }
   .pe-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-  .pe-topo h2 { margin: 8px 0 2px; font-size: 20px; }
-  .pe-topo .meta { font-size: 13px; color: var(--texto-3); }
-  .pe-barra { height: 4px; border-radius: 4px; background: var(--fundo); overflow: hidden; }
+  .pe-topo h2 { margin: 8px 0 2px; font-size: var(--letra-g); }
+  .pe-topo .meta { font-size: var(--letra-p); color: var(--texto-3); }
+  .pe-barra { height: 4px; border-radius: var(--canto-p); background: var(--fundo); overflow: hidden; }
   .pe-barra div { height: 100%; width: 30%; background: linear-gradient(90deg, transparent, #5be7ff, transparent); animation: correr 1.4s ease-in-out infinite; }
+  .pe-barra.certa div { animation: none; background: var(--verde); transition: width .6s ease; }
+  .pe-andamento { flex: none; display: grid; gap: 10px; }
+  .pe-passos { display: flex; flex-wrap: wrap; gap: 6px 8px; list-style: none; margin: 0; padding: 0; font-size: var(--letra-p); color: var(--texto-3); }
+  .pe-passos li { display: flex; align-items: center; gap: 8px; }
+  .pe-passos li:not(:last-child)::after { content: '→'; opacity: .5; }
+  .pe-passos .feita { color: var(--texto-2); }
+  .pe-passos .feita b::before { content: '✓ '; color: var(--verde); }
+  .pe-passos b { font-weight: 500; }
+  .pe-passos .agora b { font-weight: 700; color: var(--verde); }
+  .pe-quanto { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: var(--letra-n); color: var(--texto); font-variant-numeric: tabular-nums; }
+  .pe-quanto b { flex: none; font-size: var(--letra-g); }
+  .cartao .andamento b { flex: none; margin-left: auto; color: var(--texto); font-variant-numeric: tabular-nums; }
   .pe-barra.parada div { animation: none; width: 100%; background: var(--verde); }
   .pe-barra.falhou div { animation: none; width: 100%; background: var(--vermelho); }
   @keyframes correr { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
   .pe-etapas { overflow-y: auto; min-height: 120px; max-height: 40vh; display: grid; gap: 6px; align-content: start; padding-right: 4px; }
-  .pe-etapa { display: grid; grid-template-columns: 52px 18px minmax(0,1fr); gap: 6px; font-size: 13px; color: var(--texto-2); line-height: 1.45; }
-  .pe-etapa time { font-family: Consolas, monospace; font-size: 12px; color: var(--texto-3); padding-top: 2px; }
+  .pe-etapa { display: grid; grid-template-columns: 52px 18px minmax(0,1fr); gap: 6px; font-size: var(--letra-p); color: var(--texto-2); line-height: 1.45; }
+  .pe-etapa time { font-family: Consolas, monospace; font-size: var(--letra-pp); color: var(--texto-3); padding-top: 2px; }
   .pe-etapa.claude { color: var(--texto); }
   .pe-etapa.acao i { color: #5be7ff; font-style: normal; }
   .pe-etapa.sistema { color: var(--texto-3); }
   .pe-etapa p { margin: 0; white-space: pre-wrap; word-break: break-word; }
-  .pe-resumo { background: var(--verde-fundo); border: 1px solid var(--verde-borda); border-radius: 12px; padding: 14px 16px; white-space: pre-wrap; font-size: 14px; line-height: 1.55; max-height: 30vh; overflow-y: auto; }
-  .pe-erro { background: rgba(255,77,77,.08); border: 1px solid rgba(255,77,77,.3); color: #ffb3b3; border-radius: 12px; padding: 14px 16px; font-size: 14px; line-height: 1.5; white-space: pre-wrap; }
+  .pe-resumo { background: var(--verde-fundo); border: 1px solid var(--verde-borda); border-radius: var(--canto-m); padding: 14px 16px; white-space: pre-wrap; font-size: var(--letra-n); line-height: 1.55; max-height: 30vh; overflow-y: auto; }
+  .pe-erro { background: rgba(255,77,77,.08); border: 1px solid rgba(255,77,77,.3); color: #ffb3b3; border-radius: var(--canto-m); padding: 14px 16px; font-size: var(--letra-n); line-height: 1.5; white-space: pre-wrap; }
   .pe-ajuste textarea { width: 100%; height: 84px; min-height: 60px; max-height: 200px; resize: vertical; font: inherit; display: block; }
   .pe-ajuste, .pe-resumo, .pe-erro, .pe-barra, .pe-topo, .painel-edicao .acoes { flex: none; }
   a.botao { text-decoration: none; display: inline-flex; align-items: center; }
   /* escolha do modelo do Claude que edita ("Editar agora") */
   .lateral-modelo { margin-top: auto; padding: 14px 10px 10px; }
   .lateral-modelo + .lateral-rodape { margin-top: 0; }
-  .lateral-modelo select { width: 100%; padding: 8px 10px; font-size: 13px; }
+  .lateral-modelo select { width: 100%; padding: 8px 10px; font-size: var(--letra-p); }
 /* mostrador de uso da IA (interface\ias.mjs → GET /api/ia/uso) */
-.uso-ia { margin-top: 12px; font-size: 13px; color: var(--texto-2); }
+.uso-ia { margin-top: 12px; font-size: var(--letra-p); color: var(--texto-2); }
 .uso-ia:empty { display: none; }
 .uso-ia .uso-linha { display: flex; justify-content: space-between; gap: 6px; margin-top: 8px; }
 .uso-ia .uso-linha b { color: var(--texto); font-weight: 700; }
@@ -470,24 +483,24 @@
   /* gerador de roteiro */
   .rp-linha { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
   .rp-linha select.campo { flex: 1; min-width: 220px; }
-  .rp-resumo { margin-top: 12px; color: var(--texto-3); font-size: 13px; line-height: 1.5; }
+  .rp-resumo { margin-top: 12px; color: var(--texto-3); font-size: var(--letra-p); line-height: 1.5; }
   .rp-janela { width: min(860px, calc(100vw - 32px)); }
   .rp-rolagem { overflow-y: auto; min-height: 0; padding-right: 4px; }
-  .rp-modelo { border: 1px solid var(--linha); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+  .rp-modelo { border: 1px solid var(--linha); border-radius: var(--canto-m); padding: 10px 12px; margin-bottom: 10px; }
   .rp-modelo-topo { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
   .rp-modelo-topo input.campo { flex: 1; padding: 6px 10px; }
   .rp-modelo-topo small { color: var(--texto-3); white-space: nowrap; }
-  .rp-modelo textarea.campo { min-height: 110px; font-size: 13px; line-height: 1.5; }
+  .rp-modelo textarea.campo { min-height: 110px; font-size: var(--letra-p); line-height: 1.5; }
   .r-saida-topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
   .pr-etapas { min-height: 0; max-height: 18vh; }
-  .pr-texto { flex: 1 1 auto; min-height: 120px; max-height: 46vh; overflow-y: auto; margin: 0; background: var(--fundo); border: 1px solid var(--linha); border-radius: 12px; padding: 14px 16px; font-family: Consolas, 'Cascadia Mono', monospace; font-size: 13px; line-height: 1.55; white-space: pre-wrap; word-break: break-word; color: var(--texto); }
+  .pr-texto { flex: 1 1 auto; min-height: 120px; max-height: 46vh; overflow-y: auto; margin: 0; background: var(--fundo); border: 1px solid var(--linha); border-radius: var(--canto-m); padding: 14px 16px; font-family: Consolas, 'Cascadia Mono', monospace; font-size: var(--letra-p); line-height: 1.55; white-space: pre-wrap; word-break: break-word; color: var(--texto); }
   .pr-texto.escrevendo::after { content: '▍'; color: var(--verde); animation: piscar 1s steps(1) infinite; }
   @keyframes piscar { 50% { opacity: 0; } }
-  .r-saida { min-height: 420px; font-family: Consolas, 'Cascadia Mono', monospace; font-size: 14px; line-height: 1.55; white-space: pre-wrap; }
+  .r-saida { min-height: 420px; font-family: Consolas, 'Cascadia Mono', monospace; font-size: var(--letra-n); line-height: 1.55; white-space: pre-wrap; }
   .cartao .botoes { flex-wrap: wrap; }
-  .linha-modelo { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; font-size: 13px; color: var(--texto-2); flex: none; }
+  .linha-modelo { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; font-size: var(--letra-p); color: var(--texto-2); flex: none; }
   .proximo .linha-modelo { justify-content: center; margin-top: 12px; }
-  .linha-modelo select { width: auto; min-width: 240px; padding: 7px 10px; font-size: 13px; }
+  .linha-modelo select { width: auto; min-width: 240px; padding: 7px 10px; font-size: var(--letra-p); }
   .linha-modelo select.sel-esforco { min-width: 170px; }
   .painel-edicao .acoes { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; margin: 0; }
 
@@ -519,85 +532,34 @@
     <span>Ir para…</span><kbd>Ctrl K</kbd>
   </button>
   <nav class="lateral-nav" id="lateral-nav">
-
-  <div class="menu-titulo">Edição</div>
-  <button class="menu-item ativo" data-tela="novo">
+  <button class="menu-item ativo" data-tela="inicio">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+    Início
+  </button>
+  <button class="menu-item menu-grupo" data-grupo="criar" aria-expanded="false" aria-controls="menu-criar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+    <span>Criar</span><svg class="menu-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+  </button>
+  <div class="menu-sub" id="menu-criar">
+  <button class="menu-item" data-tela="novo">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/><path d="M9.5 9.5v5M7 12h5"/></svg>
     Editar novo vídeo
+  </button>
+  <button class="menu-item" data-tela="animado">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15l3-4 3 3 4-6"/><path d="M18 2.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg>
+    Vídeo animado
   </button>
   <button class="menu-item" data-tela="cortes">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="12" height="12" rx="2"/><rect x="16" y="3" width="6" height="10" rx="1.5"/><rect x="16" y="15" width="6" height="6" rx="1.5"/><path d="M6.5 10l3 2-3 2z"/></svg>
     Cortes para Shorts
   </button>
-  <button class="menu-item" data-tela="cortesanim" style="white-space:normal;line-height:1.25;height:auto;min-height:40px;text-align:left">
+  <button class="menu-item" data-tela="cortesanim">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="12" height="8" rx="1.5"/><rect x="16" y="3" width="6" height="18" rx="1.5"/><path d="M14 11h2"/><path d="m5.5 9.5 3 1.5-3 1.5z"/></svg>
     Gerar cortes de vídeos horizontais animados
   </button>
   <button class="menu-item" data-tela="tutorial">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m10 8 5 2.5-2.2.8-.8 2.2z"/></svg>
     Vídeo tutorial
-  </button>
-  <button class="menu-item" data-tela="lista">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-    Meus vídeos <span class="contador" id="contador">0</span>
-  </button>
-
-  <div class="menu-titulo">Áudio</div>
-  <button class="menu-item" data-tela="voz">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="12" rx="4"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/><path d="M20 3l.5 1.5L22 5l-1.5.5L20 7l-.5-1.5L18 5l1.5-.5z"/></svg>
-    Aprimorar voz
-  </button>
-  <button class="menu-item" data-tela="gravar">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg>
-    Gravar narração
-  </button>
-  <button class="menu-item" data-tela="sons">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
-    Sons e músicas <span class="contador" id="contador-sons">0</span>
-  </button>
-  <button class="menu-item" data-tela="midia">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>
-    Banco de mídia
-  </button>
-
-  <div class="menu-titulo">Biblioteca</div>
-  <button class="menu-item" data-tela="perfis">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>
-    Perfis de canal
-  </button>
-  <button class="menu-item" data-tela="marca">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a10 10 0 1 1 10-10c0 2.2-1.8 3-3.5 3H17a2 2 0 0 0-1.5 3.3 2 2 0 0 1-1.5 3.7z"/><circle cx="7.5" cy="10.5" r="1.3"/><circle cx="11" cy="6.8" r="1.3"/><circle cx="16" cy="8" r="1.3"/></svg>
-    Minha marca
-  </button>
-  <button class="menu-item" data-tela="fontes">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 19 5.5-14h1L15 19"/><path d="M5.2 14h7.6"/><path d="M17 11.5c.6-.9 1.6-1.4 2.6-1.2 1 .2 1.4 1 1.4 2V19"/><path d="M21 15.5c-2.6-.3-4.6.4-4.6 2 0 1.9 3.3 2 4.6-.5"/></svg>
-    Fontes <span class="contador" id="contador-fontes">0</span>
-  </button>
-  <button class="menu-item" data-tela="transicoes">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="9" height="14" rx="1.5"/><rect x="13" y="5" width="9" height="14" rx="1.5"/><path d="m9 12 6 0M13 9.5 15.5 12 13 14.5"/></svg>
-    Transições
-  </button>
-  <button class="menu-item" data-tela="estilos">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
-    Estilos de vídeo
-  </button>
-  <button class="menu-item" data-tela="cenasusuario">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>
-    Cenas <span class="contador" id="contador-cenas">0</span>
-  </button>
-  <button class="menu-item" data-tela="biblioteca">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="m16 5 3.8-1 2.2 15.5-3.8 1z"/></svg>
-    Importar biblioteca
-  </button>
-
-  <div class="menu-titulo">Criação</div>
-  <button class="menu-item" data-tela="roteiro">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
-    Roteiro
-  </button>
-  <button class="menu-item" data-tela="animado">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15l3-4 3 3 4-6"/><path d="M18 2.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg>
-    Vídeo animado
   </button>
   <button class="menu-item" data-tela="carrossel">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M3 6v12M21 6v12"/><path d="M9 9h6M9 12.5h6M9 16h3.5"/></svg>
@@ -607,14 +569,90 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M5 15l4-4 3 3 3-3 4 4"/><path d="M15.5 8.5h.01"/></svg>
     Thumbnail
   </button>
-
-  <div class="menu-titulo">Canais</div>
+  <button class="menu-item" data-tela="roteiro">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+    Roteiro
+  </button>
+  </div>
+  <button class="menu-item" data-tela="lista">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    Meus vídeos <span class="contador" id="contador">0</span>
+  </button>
+  <button class="menu-item menu-grupo" data-grupo="audio" aria-expanded="false" aria-controls="menu-audio">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+    <span>Áudio</span><svg class="menu-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+  </button>
+  <div class="menu-sub" id="menu-audio">
+  <button class="menu-item" data-tela="voz">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="12" rx="4"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/><path d="M20 3l.5 1.5L22 5l-1.5.5L20 7l-.5-1.5L18 5l1.5-.5z"/></svg>
+    Aprimorar voz
+  </button>
+  <button class="menu-item" data-tela="gravar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg>
+    Gravar narração
+  </button>
+  <button class="menu-item" data-tela="gerarvoz">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9M4 11h6M4 16h5"/><path d="M14 12v4M17 9v10M20 11.5v5"/></svg>
+    Gerar voz
+  </button>
+  <button class="menu-item" data-tela="sons">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+    Sons e músicas <span class="contador" id="contador-sons">0</span>
+  </button>
+  </div>
+  <button class="menu-item menu-grupo" data-grupo="biblioteca" aria-expanded="false" aria-controls="menu-biblioteca">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="m16 5 3.8-1 2.2 15.5-3.8 1z"/></svg>
+    <span>Biblioteca</span><svg class="menu-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+  </button>
+  <div class="menu-sub" id="menu-biblioteca">
+  <button class="menu-item" data-tela="estilos">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+    Estilos de vídeo
+  </button>
+  <button class="menu-item" data-tela="transicoes">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="9" height="14" rx="1.5"/><rect x="13" y="5" width="9" height="14" rx="1.5"/><path d="m9 12 6 0M13 9.5 15.5 12 13 14.5"/></svg>
+    Transições
+  </button>
+  <button class="menu-item" data-tela="fontes">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 19 5.5-14h1L15 19"/><path d="M5.2 14h7.6"/><path d="M17 11.5c.6-.9 1.6-1.4 2.6-1.2 1 .2 1.4 1 1.4 2V19"/><path d="M21 15.5c-2.6-.3-4.6.4-4.6 2 0 1.9 3.3 2 4.6-.5"/></svg>
+    Fontes <span class="contador" id="contador-fontes">0</span>
+  </button>
+  <button class="menu-item" data-tela="cenasusuario">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>
+    Cenas <span class="contador" id="contador-cenas">0</span>
+  </button>
+  <button class="menu-item" data-tela="midia">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>
+    Banco de mídia
+  </button>
+  <button class="menu-item" data-tela="biblioteca">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4v16H4zM10 4h4v16h-4z"/><path d="m16 5 3.8-1 2.2 15.5-3.8 1z"/></svg>
+    Importar biblioteca
+  </button>
+  </div>
+  <button class="menu-item menu-grupo" data-grupo="canal" aria-expanded="false" aria-controls="menu-canal">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>
+    <span>Meu canal</span><svg class="menu-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+  </button>
+  <div class="menu-sub" id="menu-canal">
+  <button class="menu-item" data-tela="perfis">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>
+    Perfis de canal
+  </button>
+  <button class="menu-item" data-tela="marca">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a10 10 0 1 1 10-10c0 2.2-1.8 3-3.5 3H17a2 2 0 0 0-1.5 3.3 2 2 0 0 1-1.5 3.7z"/><circle cx="7.5" cy="10.5" r="1.3"/><circle cx="11" cy="6.8" r="1.3"/><circle cx="16" cy="8" r="1.3"/></svg>
+    Minha marca
+  </button>
   <button class="menu-item" data-tela="youtube">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>
     YouTube
   </button>
-
-  <div class="menu-titulo">Programa</div>
+  </div>
+  <button class="menu-item menu-grupo" data-grupo="config" aria-expanded="false" aria-controls="menu-config">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+    <span>Configurações</span><svg class="menu-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+  </button>
+  <div class="menu-sub" id="menu-config">
   <button class="menu-item" data-tela="ias">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 4h6M2 13v3M22 13v3"/><path d="M9 13v1.5M15 13v1.5"/></svg>
     Assistentes de IA
@@ -627,14 +665,14 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/><path d="M12 8v5l3 2"/></svg>
     Atualizações
   </button>
-
+  </div>
   </nav>
   <div class="lateral-modelo fechado" id="lateral-ia">
     <button class="lm-topo" id="lm-topo" type="button" aria-expanded="false" title="Mostrar ou esconder a IA, o modelo e o uso da conta">
       <span><b id="lm-nome">Assistente de IA</b><small id="lm-resumo"></small></span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>
     </button>
-    <div class="aviso-ia" style="display:none;font-size:12px;line-height:1.35;margin:0 4px 6px;color:#ffb347"></div>
+    <div class="aviso-ia" style="display:none;font-size:var(--letra-pp);line-height:1.35;margin:0 4px 6px;color:#ffb347"></div>
     <div class="lm-corpo">
     <div class="menu-titulo" style="padding:0 0 6px">Assistente de IA</div>
     <select class="campo sel-ia" title="Qual IA faz tudo que você pede no programa (edição, cortes, roteiro, YouTube). Precisa estar instalada e com a sua conta conectada."></select>
@@ -650,10 +688,25 @@
 
 <main>
   <!-- ================= EDITAR NOVO VÍDEO ================= -->
-  <section class="tela ativa" id="tela-novo">
+  <!-- ================= INÍCIO (interface\publico\inicio.js) ================= -->
+  <section class="tela ativa" id="tela-inicio">
+    <h1>O que você quer fazer?</h1>
+    <div class="ini-grade">
+      <button class="ini-cartao" data-ir="novo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg><b>Editar um vídeo</b><span>Já tenho a gravação</span></button>
+      <button class="ini-cartao" data-ir="animado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16v4M17 18h4"/></svg><b>Criar do zero</b><span>Só com o roteiro, sem gravar nada</span></button>
+      <button class="ini-cartao" data-ir="cortes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg><b>Fazer cortes</b><span>De um vídeo longo para vários curtos</span></button>
+      <button class="ini-cartao" data-ir="tutorial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m10 8 5 2.5-2.2.8-.8 2.2z"/></svg><b>Tutorial</b><span>Com a gravação da tela</span></button>
+      <button class="ini-cartao" data-ir="carrossel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M3 6v12M21 6v12"/></svg><b>Carrossel</b><span>Post em imagens</span></button>
+      <button class="ini-cartao" data-ir="thumb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m5 16 4-4 3 3 3-3 4 4"/></svg><b>Thumbnail</b><span>Capa para YouTube e Reels</span></button>
+    </div>
+    <div class="ini-topo escondido" id="ini-topo"><h2>Últimos vídeos</h2><button class="ver-tr" data-ir="lista" type="button">Ver todos</button></div>
+    <div class="ini-ultimos" id="ini-ultimos"></div>
+  </section>
+
+  <section class="tela" id="tela-novo">
     <div class="formulario">
       <h1>Editar <em>novo vídeo</em></h1>
-      <p class="sub">Anexe o(s) vídeo(s), escolha o formato e escreva o roteiro do que você quer. Sai em vertical 9:16 (Shorts, Reels, TikTok) ou horizontal 16:9 (YouTube longo).</p>
+      <p class="sub">Anexe um ou mais vídeos, escolha o formato e escreva o roteiro do que você quer. Sai em vertical 9:16 (Shorts, Reels, TikTok) ou horizontal 16:9 (YouTube longo).</p>
 
       <div class="form-grade">
       <div class="bloco">
@@ -706,51 +759,6 @@
         <div class="arquivos" id="n-lista-videos"></div>
       </div>
 
-      <div class="bloco largo" id="n-bloco-recorte">
-        <h2>✂ Recortar uma área do vídeo <span class="opcional">opcional</span></h2>
-        <p class="dica">Usa só uma parte da tela — a webcam de uma gravação, um pedaço do jogo, uma pessoa, um produto — e a edição (legenda, textos que pulam, zoom) vai por cima da área recortada. Vale para todos os vídeos anexados.</p>
-        <label class="ig-check"><input type="checkbox" id="n-recorte-usar"> Usar só uma área do vídeo</label>
-        <div class="c-editor escondido" id="n-recorte-editor">
-          <div class="c-marcar-col">
-            <div class="rotulo">Marque a <b style="color:#22F23C">área</b> — arraste para mover, puxe o canto para mudar o tamanho</div>
-            <div class="c-marcar" id="n-marcar">
-              <video id="n-quadro" muted playsinline preload="auto"></video>
-              <div class="c-ret cam" id="n-ret"><span>ÁREA</span><i></i></div>
-              <div class="c-sem-video" id="n-sem-video">Anexe o vídeo (passo 4) para marcar a área.</div>
-            </div>
-            <div class="faixa" style="margin-top:8px"><small style="color:var(--texto-3);flex:none">Quadro do vídeo</small><input type="range" id="n-quadro-t" min="0" max="1" step="0.01" value="0"></div>
-            <div class="rotulo" style="margin-top:12px">Formato da área</div>
-            <div class="atalhos unico" id="n-recorte-prop" style="margin-top:0">
-              <button class="chip sel" data-v="saida">Igual ao vídeo final</button><button class="chip" data-v="1">Quadrado 1:1</button>
-              <button class="chip" data-v="0.8">4:5</button><button class="chip" data-v="1.7778">16:9</button><button class="chip" data-v="livre">Livre</button>
-            </div>
-          </div>
-          <div class="c-previa-col">
-            <div class="rotulo">Prévia</div>
-            <canvas id="n-previa" width="270" height="480"></canvas>
-            <div class="rotulo" style="margin-top:12px">Como a área entra no vídeo</div>
-            <div class="atalhos unico" id="n-recorte-encaixe" style="margin-top:0"><button class="chip sel" data-v="cortar">Preencher a tela</button><button class="chip" data-v="fundo-borrado">Inteira, com fundo borrado</button></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="bloco largo" id="n-bloco-pessoa">
-        <h2>🎭 Pessoa na câmera <span class="opcional">opcional</span></h2>
-        <p class="dica">Para vídeo de webcam / pessoa falando: troca o fundo atrás da pessoa e esconde o rosto. Roda no seu computador antes da edição (vídeo de 1 min ≈ 1 a 2 min), sem IA paga. Combina com o recorte acima.</p>
-        <div class="linha-2">
-          <div><div class="rotulo">Trocar o fundo</div>
-            <div class="atalhos unico" id="n-fundo" style="margin-top:0"><button class="chip sel" data-v="">Não</button><button class="chip" data-v="volktra">Futurista (preto e verde)</button><button class="chip" data-v="preto">Preto</button><button class="chip" data-v="desfocado">Desfocado</button></div></div>
-          <div><div class="rotulo">Esconder o rosto</div>
-            <div class="atalhos unico" id="n-rosto" style="margin-top:0"><button class="chip sel" data-v="">Não</button><button class="chip" data-v="mosaico">Quadradinhos</button><button class="chip" data-v="borrao">Borrado</button></div></div>
-        </div>
-      </div>
-
-      <div class="bloco largo" id="n-bloco-webcam">
-        <h2>🎥 Webcam por cima <span class="opcional">opcional</span></h2>
-        <p class="dica">Um quadrinho com você no canto do vídeo. Anexe a gravação da webcam inteira (acompanha o vídeo, no mesmo tempo) ou só um clipe curto (ex.: 30 s) que fica repetindo do começo ao fim, para parecer uma webcam ao vivo.</p>
-        <div id="n-webcam"></div>
-      </div>
-
       <div class="bloco largo escondido" id="n-bloco-narracao">
         <h2><span class="num">5</span> Narração</h2>
         <p class="dica">O áudio que você gravou. A legenda vai sair dele.</p>
@@ -763,20 +771,7 @@
       </div>
 
       <div class="bloco largo">
-        <h2><span class="num" id="n-num-legenda">5</span> Legenda</h2>
-        <p class="dica">Escolha a fonte e arraste a prévia para mudar a altura. A palavra falada fica amarela.</p>
-        <div id="n-legenda"></div>
-      </div>
-
-      <div class="bloco largo escondido" id="n-bloco-modelo">
-        <h2>⭐ Modelo pronto <span class="opcional">Kit Premium · opcional</span></h2>
-        <p class="dica">A edição já sai no jeito da sua área: legenda, filtro de cor, música, sons, elementos na tela e chamada final. O que você escrever no roteiro vale por cima.</p>
-        <div class="atalhos unico" id="n-modelo" style="margin-top:0"><button class="chip sel" data-v="">Nenhum</button></div>
-        <p class="dica escondido" id="n-modelo-desc" style="margin-top:10px"></p>
-      </div>
-
-      <div class="bloco largo">
-        <h2><span class="num" id="n-num-roteiro">6</span> Roteiro — o que fazer com o vídeo</h2>
+        <h2><span class="num" id="n-num-roteiro">5</span> Roteiro — o que fazer com o vídeo</h2>
         <p class="dica">Escreva do seu jeito: o que destacar, textos que pulam, onde cortar, o tom, o final…</p>
         <textarea class="campo" id="n-roteiro" placeholder="Ex.:
 - Corta o começo até o jogador pegar a bola
@@ -792,6 +787,21 @@
           <button class="chip" data-txt="- Sem legenda neste trecho: ___ até ___">+ Trecho sem legenda</button>
         </div>
 
+      </div>
+
+      <div class="bloco largo">
+        <h2><span class="num" id="n-num-legenda">6</span> Legenda</h2>
+        <p class="dica">A palavra que está sendo falada fica em destaque.</p>
+        <div id="n-legenda"></div>
+      </div>
+
+      <button class="mais-opcoes" type="button" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+        <span><b>Mais opções</b><small></small></span>
+      </button>
+
+      <div class="bloco largo so-mais">
+        <h2>Música, pausas e onde vai postar</h2>
         <div class="linha-2">
           <div>
             <div class="rotulo">Música de fundo</div>
@@ -821,6 +831,58 @@
         </div>
       </div>
 
+      <div class="bloco largo so-mais escondido" id="n-bloco-modelo">
+        <h2>⭐ Modelo pronto <span class="opcional">Kit Premium · opcional</span></h2>
+        <p class="dica">A edição já sai no jeito da sua área: legenda, filtro de cor, música, sons, elementos na tela e chamada final. O que você escrever no roteiro vale por cima.</p>
+        <div class="atalhos unico" id="n-modelo" style="margin-top:0"><button class="chip sel" data-v="">Nenhum</button></div>
+        <p class="dica escondido" id="n-modelo-desc" style="margin-top:10px"></p>
+      </div>
+
+      <div class="bloco largo so-mais" id="n-bloco-recorte">
+        <h2>✂ Recortar uma área do vídeo <span class="opcional">opcional</span></h2>
+        <p class="dica">Usa só uma parte da tela — a webcam de uma gravação, um pedaço do jogo, uma pessoa, um produto — e a edição (legenda, textos que pulam, zoom) vai por cima da área recortada. Vale para todos os vídeos anexados.</p>
+        <label class="ig-check"><input type="checkbox" id="n-recorte-usar"> Usar só uma área do vídeo</label>
+        <div class="c-editor escondido" id="n-recorte-editor">
+          <div class="c-marcar-col">
+            <div class="rotulo">Marque a <b style="color:#22F23C">área</b> — arraste para mover, puxe o canto para mudar o tamanho</div>
+            <div class="c-marcar" id="n-marcar">
+              <video id="n-quadro" muted playsinline preload="auto"></video>
+              <div class="c-ret cam" id="n-ret"><span>ÁREA</span><i></i></div>
+              <div class="c-sem-video" id="n-sem-video">Anexe o vídeo (passo 4) para marcar a área.</div>
+            </div>
+            <div class="faixa" style="margin-top:8px"><small style="color:var(--texto-3);flex:none">Quadro do vídeo</small><input type="range" id="n-quadro-t" min="0" max="1" step="0.01" value="0"></div>
+            <div class="rotulo" style="margin-top:12px">Formato da área</div>
+            <div class="atalhos unico" id="n-recorte-prop" style="margin-top:0">
+              <button class="chip sel" data-v="saida">Igual ao vídeo final</button><button class="chip" data-v="1">Quadrado 1:1</button>
+              <button class="chip" data-v="0.8">4:5</button><button class="chip" data-v="1.7778">16:9</button><button class="chip" data-v="livre">Livre</button>
+            </div>
+          </div>
+          <div class="c-previa-col">
+            <div class="rotulo">Prévia</div>
+            <canvas id="n-previa" width="270" height="480"></canvas>
+            <div class="rotulo" style="margin-top:12px">Como a área entra no vídeo</div>
+            <div class="atalhos unico" id="n-recorte-encaixe" style="margin-top:0"><button class="chip sel" data-v="cortar">Preencher a tela</button><button class="chip" data-v="fundo-borrado">Inteira, com fundo borrado</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bloco largo so-mais" id="n-bloco-pessoa">
+        <h2>🎭 Pessoa na câmera <span class="opcional">opcional</span></h2>
+        <p class="dica">Para vídeo de webcam / pessoa falando: troca o fundo atrás da pessoa e esconde o rosto. Roda no seu computador antes da edição (vídeo de 1 min ≈ 1 a 2 min), sem IA paga. Combina com o recorte acima.</p>
+        <div class="linha-2">
+          <div><div class="rotulo">Trocar o fundo</div>
+            <div class="atalhos unico" id="n-fundo" style="margin-top:0"><button class="chip sel" data-v="">Não</button><button class="chip" data-v="volktra">Futurista (preto e verde)</button><button class="chip" data-v="preto">Preto</button><button class="chip" data-v="desfocado">Desfocado</button></div></div>
+          <div><div class="rotulo">Esconder o rosto</div>
+            <div class="atalhos unico" id="n-rosto" style="margin-top:0"><button class="chip sel" data-v="">Não</button><button class="chip" data-v="mosaico">Quadradinhos</button><button class="chip" data-v="borrao">Borrado</button></div></div>
+        </div>
+      </div>
+
+      <div class="bloco largo so-mais" id="n-bloco-webcam">
+        <h2>🎥 Webcam por cima <span class="opcional">opcional</span></h2>
+        <p class="dica">Um quadrinho com você no canto do vídeo. Anexe a gravação da webcam inteira (acompanha o vídeo, no mesmo tempo) ou só um clipe curto (ex.: 30 s) que fica repetindo do começo ao fim, para parecer uma webcam ao vivo.</p>
+        <div id="n-webcam"></div>
+      </div>
+
       </div>
       <div class="acoes">
         <span class="erro-msg"></span>
@@ -837,7 +899,7 @@
   <section class="tela" id="tela-cortes">
     <div class="formulario">
       <h1>Cortes para <em>Shorts</em></h1>
-      <p class="sub">Mande um vídeo longo (live, podcast, aula, entrevista) e receba vários vídeos curtos 9:16 com os melhores momentos, já com legenda, textos que pulam, zoom e efeitos. O Claude lê a fala inteira e escolhe trechos que se sustentam sozinhos e começam com um gancho forte.</p>
+      <p class="sub">Mande um vídeo longo (live, podcast, aula, entrevista) e receba vários vídeos curtos 9:16 com os melhores momentos, já com legenda, textos que pulam, zoom e efeitos. O {IA} lê a fala inteira e escolhe trechos que se sustentam sozinhos e começam com um gancho forte.</p>
       <div class="form-grade">
         <div class="bloco">
           <h2><span class="num">1</span> Nome</h2>
@@ -847,7 +909,7 @@
         </div>
         <div class="bloco">
           <h2><span class="num">2</span> Vídeo longo</h2>
-          <p class="dica">Pode ser horizontal: cada corte vira 9:16. Live com webcam? Escolha o layout no passo 3.</p>
+          <p class="dica">Pode ser horizontal: cada corte vira 9:16. Live com webcam? Escolha o layout em <b>Mais opções</b>.</p>
           <div class="th-origens c-origens" id="c-origem">
             <button class="th-origem sel" data-v="arquivo"><b>📁 Arquivo do computador</b><span>o vídeo/VOD que você já tem</span></button>
             <button class="th-origem" data-v="link"><b>🔗 Link</b><span>YouTube, Twitch, Kick e outros</span></button>
@@ -857,7 +919,7 @@
             <div class="c-baixados" id="c-baixados"></div>
             <p class="dica" style="margin:8px 0 0">Usa o mesmo arquivo (não baixa de novo). Se a fala já foi reconhecida, também não precisa reconhecer de novo.</p>
           </div>
-          <label class="ig-check" id="c-revisar-op" title="O Claude escolhe os trechos e para: você confere numa linha do tempo, ajusta e gera (ajuste não gasta Claude)"><input type="checkbox" id="c-revisar" checked> ✂ Revisar os cortes antes de gerar <small style="color:var(--texto-3)">(recomendado: ajuste começo e fim sem esperar o Claude)</small></label>
+          <label class="ig-check" id="c-revisar-op" title="O {IA} escolhe os trechos e para: você confere numa linha do tempo, ajusta e gera (ajuste não gasta a sua conta)"><input type="checkbox" id="c-revisar" checked> ✂ Revisar os cortes antes de gerar <small style="color:var(--texto-3)">(recomendado: ajuste começo e fim sem esperar o {IA})</small></label>
           <label class="ig-check escondido" id="c-chat-op" title="Momentos em que o chat explodiu (risadas, CLIPA, Super Chat) viram sinal forte de corte bom"><input type="checkbox" id="c-chat" checked> 💬 Usar o chat da live para achar os melhores momentos <small style="color:var(--texto-3)">(YouTube e Twitch ao vivo)</small></label>
           <div id="c-src-arquivo" style="margin-top:12px">
           <div class="soltar" id="c-soltar">
@@ -898,48 +960,13 @@
             </div>
           </div>
         </div>
-        <div class="bloco largo" id="c-bloco-layout">
-          <h2><span class="num">3</span> Layout do corte</h2>
-          <p class="dica">Live com webcam? Escolha como a cam e o jogo ficam na tela em pé. Para conversa/podcast, "Normal" enquadra quem fala.</p>
-          <div class="c-layouts" id="c-layouts">
-            <button class="c-layout sel" data-v="normal"><i class="lx lx-normal"><b></b></i><span>Normal</span></button>
-            <button class="c-layout" data-v="cam-jogo"><i class="lx lx-camjogo"><b class="c"></b><b class="j"></b></i><span>Cam em cima + jogo</span></button>
-            <button class="c-layout" data-v="jogo-cam"><i class="lx lx-jogocam"><b class="j"></b><b class="c"></b></i><span>Jogo + cam embaixo</span></button>
-            <button class="c-layout" data-v="jogo-cam-canto"><i class="lx lx-canto"><b class="j"></b><b class="c"></b></i><span>Jogo + cam no canto</span></button>
-            <button class="c-layout" data-v="jogo"><i class="lx lx-so"><b class="j"></b></i><span>Só o jogo</span></button>
-            <button class="c-layout" data-v="cam"><i class="lx lx-so"><b class="c"></b></i><span>Só a cam</span></button>
-          </div>
-          <label class="ig-check" id="c-rosto-op" style="margin-top:12px" title="Acha os rostos no vídeo e move o enquadramento junto com a pessoa; quando outra pessoa começa a falar, corta para ela. Roda no seu computador."><input type="checkbox" id="c-rosto" checked> 🙂 Seguir o rosto de quem fala <small style="color:var(--texto-3)">(conversa, podcast, vlog — sem rosto na tela, o corte fica parado no meio)</small></label>
-          <div class="c-editor escondido" id="c-editor">
-            <div class="c-marcar-col">
-              <div class="rotulo">1. Marque a <b style="color:#22F23C">webcam</b> (verde) e a área do <b style="color:#4da3ff">jogo</b> (azul) — arraste para mover, puxe o canto para mudar o tamanho</div>
-              <div class="c-marcar" id="c-marcar">
-                <video id="c-quadro" muted playsinline preload="auto"></video>
-                <div class="c-ret jogo" id="c-ret-jogo"><span>JOGO</span><i></i></div>
-                <div class="c-ret cam" id="c-ret-cam"><span>WEBCAM</span><i></i></div>
-                <div class="c-sem-video" id="c-sem-video">Anexe o vídeo (ou baixe pelo link) para marcar a webcam.</div>
-              </div>
-              <div class="faixa" style="margin-top:8px"><small style="color:var(--texto-3);flex:none">Quadro do vídeo</small><input type="range" id="c-quadro-t" min="0" max="1" step="0.01" value="0.2"></div>
-            </div>
-            <div class="c-previa-col">
-              <div class="rotulo">2. Prévia 9:16</div>
-              <canvas id="c-previa" width="270" height="480"></canvas>
-              <div class="rotulo" style="margin-top:12px">Legenda</div>
-              <div class="atalhos unico" id="c-leg-pos" style="margin-top:0"><button class="chip sel" data-v="meio">Na emenda</button><button class="chip" data-v="baixo">Embaixo</button><button class="chip" data-v="cima">Em cima</button></div>
-              <div id="c-canto-bloco" class="escondido"><div class="rotulo" style="margin-top:12px">Canto da cam</div>
-                <div class="atalhos unico" id="c-canto" style="margin-top:0"><button class="chip" data-v="esq">Esquerdo</button><button class="chip sel" data-v="dir">Direito</button></div></div>
-              <div id="c-altura-bloco"><div class="rotulo" style="margin-top:12px">Altura da webcam</div>
-                <div class="faixa"><input type="range" id="c-altura" min="25" max="50" value="38"><output id="c-altura-txt">38%</output></div></div>
-            </div>
-          </div>
-        </div>
         <div class="bloco">
-          <h2><span class="num">4</span> Quantos cortes</h2>
+          <h2><span class="num">3</span> Quantos cortes</h2>
           <div class="atalhos unico" id="c-modo" style="margin-top:0">
             <button class="chip sel" data-v="separados" title="Cada momento bom vira um Short">Cortes separados</button><button class="chip" data-v="melhores" title="Vários trechos do vídeo juntos num Short só">⚡ Melhores momentos</button>
           </div>
           <div id="c-melhores" class="escondido">
-          <p class="dica" style="margin:6px 0 0">O Claude pega os trechos mais fortes do vídeo inteiro e junta num Short só, com um whoosh em cada emenda.</p>
+          <p class="dica" style="margin:6px 0 0">O {IA} pega os trechos mais fortes do vídeo inteiro e junta num Short só, com um whoosh em cada emenda.</p>
           <div class="rotulo" style="margin-top:16px">Duração do vídeo de melhores momentos</div>
           <div class="atalhos unico" id="c-mm-duracao" style="margin-top:0">
             <button class="chip" data-v="30">30 s</button><button class="chip sel" data-v="60">1 min</button><button class="chip" data-v="90">1 min 30</button>
@@ -963,7 +990,55 @@
           </div>
         </div>
         <div class="bloco">
-          <h2><span class="num">5</span> Pausas e "éé"</h2>
+          <h2><span class="num">4</span> Legenda</h2>
+          <p class="dica">Vale para todos os cortes.</p>
+          <div id="c-legenda"></div>
+        </div>
+      <button class="mais-opcoes" type="button" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+        <span><b>Mais opções</b><small></small></span>
+      </button>
+
+        <div class="bloco largo so-mais" id="c-bloco-layout">
+          <h2>Layout do corte</h2>
+          <p class="dica">Live com webcam? Escolha como a cam e o jogo ficam na tela em pé. Para conversa/podcast, "Normal" enquadra quem fala.</p>
+          <div class="c-layouts" id="c-layouts">
+            <button class="c-layout sel" data-v="normal"><i class="lx lx-normal"><b></b></i><span>Normal</span></button>
+            <button class="c-layout" data-v="cam-jogo"><i class="lx lx-camjogo"><b class="c"></b><b class="j"></b></i><span>Cam em cima + jogo</span></button>
+            <button class="c-layout" data-v="jogo-cam"><i class="lx lx-jogocam"><b class="j"></b><b class="c"></b></i><span>Jogo + cam embaixo</span></button>
+            <button class="c-layout" data-v="jogo-cam-canto"><i class="lx lx-canto"><b class="j"></b><b class="c"></b></i><span>Jogo + cam no canto</span></button>
+            <button class="c-layout" data-v="jogo"><i class="lx lx-so"><b class="j"></b></i><span>Só o jogo</span></button>
+            <button class="c-layout" data-v="cam"><i class="lx lx-so"><b class="c"></b></i><span>Só a cam</span></button>
+          </div>
+          <label class="ig-check" id="c-rosto-op" style="margin-top:12px" title="Acha os rostos no vídeo e move o enquadramento junto com a pessoa; quando outra pessoa começa a falar, corta para ela. Roda no seu computador."><input type="checkbox" id="c-rosto" checked> 🙂 Seguir o rosto de quem fala <small style="color:var(--texto-3)">(conversa, podcast, vlog — sem rosto na tela, o corte fica parado no meio)</small></label>
+          <div class="c-editor escondido" id="c-editor">
+            <div class="c-marcar-col">
+              <div class="rotulo">1. Marque a <b style="color:#22F23C">webcam</b> (verde) e a área do <b style="color:#4da3ff">jogo</b> (azul) — arraste para mover, puxe o canto para mudar o tamanho</div>
+              <div class="c-marcar" id="c-marcar">
+                <video id="c-quadro" muted playsinline preload="auto"></video>
+                <div class="c-ret jogo" id="c-ret-jogo"><span>JOGO</span><i></i></div>
+                <div class="c-ret cam" id="c-ret-cam"><u id="c-forma"></u><span>WEBCAM</span><i></i></div>
+                <div class="c-sem-video" id="c-sem-video">Anexe o vídeo (ou baixe pelo link) para marcar a webcam.</div>
+              </div>
+              <div class="faixa" style="margin-top:8px"><small style="color:var(--texto-3);flex:none">Quadro do vídeo</small><input type="range" id="c-quadro-t" min="0" max="1" step="0.01" value="0.2"></div>
+            </div>
+            <div class="c-previa-col">
+              <div class="rotulo">2. Prévia 9:16</div>
+              <canvas id="c-previa" width="270" height="480"></canvas>
+              <div class="rotulo" style="margin-top:12px">Legenda</div>
+              <div class="atalhos unico" id="c-leg-pos" style="margin-top:0"><button class="chip sel" data-v="meio">Na emenda</button><button class="chip" data-v="baixo">Embaixo</button><button class="chip" data-v="cima">Em cima</button></div>
+              <div id="c-canto-bloco" class="escondido"><div class="rotulo" style="margin-top:12px">Canto da cam</div>
+                <div class="atalhos unico" id="c-canto" style="margin-top:0"><button class="chip" data-v="esq">Esquerdo</button><button class="chip sel" data-v="dir">Direito</button></div></div>
+              <div id="c-formato-bloco"><div class="rotulo" style="margin-top:12px">Formato da webcam</div>
+                <div class="atalhos unico" id="c-formato-cam" style="margin-top:0"><button class="chip sel" data-v="reto">Reto</button><button class="chip" data-v="arredondado">Cantos redondos</button><button class="chip" data-v="quadrado">Quadrado</button><button class="chip" data-v="circulo">Redondo</button></div>
+                <div class="leg-cores" style="margin-top:10px"><label class="ig-check" style="margin-top:0"><input type="checkbox" id="c-borda" checked> Borda</label><label class="cor-campo"><input type="color" id="c-cor-borda" value="#22F23C"> Cor da borda</label></div></div>
+              <div id="c-altura-bloco"><div class="rotulo" style="margin-top:12px">Altura da webcam</div>
+                <div class="faixa"><input type="range" id="c-altura" min="25" max="50" value="38"><output id="c-altura-txt">38%</output></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="bloco largo so-mais">
+          <h2>Pausas e "éé"</h2>
           <p class="dica">Corta silêncios, "éé", "hum" e palavras repetidas: o corte fica mais dinâmico.</p>
           <div class="opcoes tres" id="c-enxugar">
             <button class="opcao" data-v="nao"><b>Manter</b><span>Fala como foi gravada.</span></button>
@@ -971,24 +1046,19 @@
             <button class="opcao" data-v="zoom"><b>Cortar + zoom</b><span>Jump cut com zoom a cada corte.</span></button>
           </div>
         </div>
-        <div class="bloco largo">
-          <h2><span class="num">6</span> O que você quer nos cortes <span class="opcional">opcional</span></h2>
-          <p class="dica">Assuntos, momentos, tom, o que evitar. Vazio = o Claude escolhe os melhores momentos sozinho.</p>
+        <div class="bloco largo so-mais">
+          <h2>O que você quer nos cortes <span class="opcional">opcional</span></h2>
+          <p class="dica">Assuntos, momentos, tom, o que evitar. Vazio = o {IA} escolhe os melhores momentos sozinho.</p>
           <textarea class="campo baixo" id="c-roteiro" placeholder="Ex.:
 - Foco nas partes em que ele conta histórias engraçadas
 - Evitar a parte de propaganda (20:00 a 23:00)
 - Títulos curtos e chamativos"></textarea>
           <div class="linha-2">
-            <div><div class="rotulo">Chamada no final de cada corte</div><input class="campo" id="c-chamada" maxlength="40" placeholder="Ex.: EPISÓDIO COMPLETO NO CANAL · vazio = o Claude escolhe"></div>
+            <div><div class="rotulo">Chamada no final de cada corte</div><input class="campo" id="c-chamada" maxlength="40" placeholder="Ex.: EPISÓDIO COMPLETO NO CANAL · vazio = o {IA} escolhe"></div>
             <div><div class="rotulo">Música de fundo</div>
               <div class="atalhos unico" id="c-musica" style="margin-top:0"><button class="chip sel" data-v="">Nenhuma</button></div>
             </div>
           </div>
-        </div>
-        <div class="bloco largo">
-          <h2><span class="num">7</span> Legenda</h2>
-          <p class="dica">Vale para todos os cortes.</p>
-          <div id="c-legenda"></div>
         </div>
       </div>
       <div class="acoes">
@@ -1114,7 +1184,7 @@
         <div class="opcoes tres" id="t-fala">
           <button class="opcao" data-v="narracao">
             <b>Minha narração</b>
-            <span>Gravei um áudio explicando. A legenda sai dele.</span>
+            <span>Um áudio explicando, gravado ou gerado. A legenda sai dele.</span>
           </button>
           <button class="opcao" data-v="gravacao">
             <b>Fala na gravação</b>
@@ -1137,12 +1207,6 @@
           <div class="rotulo" style="margin-bottom:12px">Legenda da fala</div>
           <div id="t-legenda"></div>
         </div>
-      </div>
-
-      <div class="bloco largo" id="t-bloco-webcam">
-        <h2>🎥 Webcam por cima <span class="opcional">opcional</span></h2>
-        <p class="dica">Um quadrinho com você no canto do vídeo. Anexe a gravação da webcam inteira (acompanha o vídeo, no mesmo tempo) ou só um clipe curto (ex.: 30 s) que fica repetindo do começo ao fim, para parecer uma webcam ao vivo.</p>
-        <div id="t-webcam"></div>
       </div>
 
       <div class="bloco">
@@ -1169,7 +1233,16 @@
           <button class="chip" data-txt="- Texto que pula em ___: &quot;___&quot;">+ Texto que pula</button>
         </div>
 
-        <div class="rotulo" style="margin-top:20px">Efeitos</div>
+      </div>
+
+      <button class="mais-opcoes" type="button" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+        <span><b>Mais opções</b><small></small></span>
+      </button>
+
+      <div class="bloco largo so-mais">
+        <h2>Efeitos, música e final</h2>
+        <div class="rotulo" style="margin-top:14px">Efeitos</div>
         <div class="atalhos multi" id="t-efeitos" style="margin-top:0">
           <button class="chip sel" data-v="zoom">Zoom na ação</button>
           <button class="chip sel" data-v="setas">Setas</button>
@@ -1199,7 +1272,13 @@
           </div>
         </div>
         <div class="rotulo" style="margin-top:20px">Chamada no final</div>
-        <input class="campo" id="t-chamada" value="" maxlength="40" placeholder="Escreva a sua (ex.: SEGUE PRA MAIS DICAS!) · vazio = o Claude escolhe">
+        <input class="campo" id="t-chamada" value="" maxlength="40" placeholder="Escreva a sua (ex.: SEGUE PRA MAIS DICAS!) · vazio = o {IA} escolhe">
+      </div>
+
+      <div class="bloco largo so-mais" id="t-bloco-webcam">
+        <h2>🎥 Webcam por cima <span class="opcional">opcional</span></h2>
+        <p class="dica">Um quadrinho com você no canto do vídeo. Anexe a gravação da webcam inteira (acompanha o vídeo, no mesmo tempo) ou só um clipe curto (ex.: 30 s) que fica repetindo do começo ao fim, para parecer uma webcam ao vivo.</p>
+        <div id="t-webcam"></div>
       </div>
 
       </div>
@@ -1287,7 +1366,7 @@ JOÃO: ___">+ Falas de personagens</button>
 
       <div class="bloco largo">
         <h2><span class="num">4</span> Voz</h2>
-        <p class="dica">Voz por inteligência artificial não é usada: ou você grava a sua, ou o vídeo vai só com textos, música e efeitos.</p>
+        <p class="dica">Grave a sua, gere uma pelo texto (menu Gerar voz) ou deixe o vídeo só com textos, música e efeitos.</p>
         <div class="opcoes" id="a-fala">
           <button class="opcao sel" data-v="nenhuma">
             <b>Sem voz</b>
@@ -1295,7 +1374,7 @@ JOÃO: ___">+ Falas de personagens</button>
           </button>
           <button class="opcao" data-v="narracao">
             <b>Minha narração</b>
-            <span>Gravei a fala do roteiro. As cenas entram junto com a fala e a legenda sai dela.</span>
+            <span>A fala do roteiro, gravada ou gerada. As cenas entram junto com a fala e a legenda sai dela.</span>
           </button>
           <button class="opcao" data-v="personagens">
             <b>Várias vozes</b>
@@ -1395,7 +1474,7 @@ JOÃO: ___">+ Falas de personagens</button>
 
       <button class="mais-opcoes" id="a-mais" type="button" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
-        <span><b>Mais opções</b><small id="a-mais-resumo"></small></span>
+        <span><b>Mais opções</b><small></small></span>
       </button>
 
       <div class="bloco largo so-mais">
@@ -1469,7 +1548,7 @@ JOÃO: ___">+ Falas de personagens</button>
   <section class="tela" id="tela-carrossel">
     <div class="formulario">
       <h1>Carrossel <em>/ post</em></h1>
-      <p class="sub">Slides em imagem para o Instagram, TikTok (modo foto) e LinkedIn. Você manda o assunto (ou o texto de cada slide) e o Claude monta capa, conteúdo e chamada final, com as cores e fontes do VolktraEditor.</p>
+      <p class="sub">Slides em imagem para o Instagram, TikTok (modo foto) e LinkedIn. Você manda o assunto (ou o texto de cada slide) e o {IA} monta capa, conteúdo e chamada final, com as cores e fontes do VolktraEditor.</p>
       <div class="form-grade">
         <div class="bloco">
           <h2><span class="num">1</span> Nome</h2>
@@ -1485,14 +1564,9 @@ JOÃO: ___">+ Falas de personagens</button>
             <button class="opcao com-forma" data-v="stories"><b>Stories 9:16</b><span>Stories e TikTok modo foto.</span><br><span class="res">1080×1920</span><i class="forma em-pe"></i></button>
           </div>
         </div>
-        <div class="bloco largo escondido" id="k-bloco-modelo">
-          <h2>⭐ Modelo pronto <span class="opcional">Kit Premium · opcional</span></h2>
-          <p class="dica">A estrutura dos slides, as cores e as fontes já vêm prontas para o tipo de post. Seu conteúdo entra nela.</p>
-          <div class="atalhos unico" id="k-modelo" style="margin-top:0"><button class="chip sel" data-v="">Nenhum</button></div>
-        </div>
         <div class="bloco largo">
           <h2><span class="num">3</span> Conteúdo</h2>
-          <p class="dica">Só o assunto, os tópicos ou o texto de cada slide. Números e dados que você não escrever, o Claude avisa para você conferir.</p>
+          <p class="dica">Só o assunto, os tópicos ou o texto de cada slide. Números e dados que você não escrever, o {IA} avisa para você conferir.</p>
           <textarea class="campo" id="k-roteiro" placeholder="Ex.:
 Assunto: 3 erros que travam a restituição do Imposto de Renda
 - Capa forte
@@ -1509,24 +1583,34 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
             <button class="chip" data-txt="- Imagem: materiais/___.png com o texto ___">+ Usar meu material</button>
           </div>
         </div>
-        <div class="bloco largo">
-          <h2><span class="num">4</span> Cores e letra</h2>
+      <button class="mais-opcoes" type="button" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+        <span><b>Mais opções</b><small></small></span>
+      </button>
+
+        <div class="bloco largo so-mais escondido" id="k-bloco-modelo">
+          <h2>⭐ Modelo pronto <span class="opcional">Kit Premium · opcional</span></h2>
+          <p class="dica">A estrutura dos slides, as cores e as fontes já vêm prontas para o tipo de post. Seu conteúdo entra nela.</p>
+          <div class="atalhos unico" id="k-modelo" style="margin-top:0"><button class="chip sel" data-v="">Nenhum</button></div>
+        </div>
+        <div class="bloco largo so-mais">
+          <h2>Cores e letra</h2>
           <p class="dica">A paleta do carrossel e a fonte dos títulos.</p>
           <div class="paletas" id="k-visual"></div>
           <div class="rotulo" style="margin-top:18px">Fonte dos títulos</div>
           <div class="atalhos unico k-fontes" id="k-fonte" style="margin-top:0"></div>
         </div>
-        <div class="bloco">
-          <h2><span class="num">5</span> Detalhes</h2>
+        <div class="bloco so-mais">
+          <h2>Detalhes</h2>
           <div class="rotulo">Quantos slides</div>
           <div class="atalhos unico" id="k-slides" style="margin-top:0"><button class="chip sel" data-v="auto">Auto</button><button class="chip" data-v="5">5</button><button class="chip" data-v="7">7</button><button class="chip" data-v="10">10</button></div>
           <div class="linha-2">
             <div><div class="rotulo">Seu @ (aparece nos slides)</div><input class="campo" id="k-perfil" maxlength="40" placeholder="@seuperfil"></div>
-            <div><div class="rotulo">Chamada no final</div><input class="campo" id="k-chamada" maxlength="60" placeholder="Ex.: Salva pra não esquecer · vazio = o Claude escolhe"></div>
+            <div><div class="rotulo">Chamada no final</div><input class="campo" id="k-chamada" maxlength="60" placeholder="Ex.: Salva pra não esquecer · vazio = o {IA} escolhe"></div>
           </div>
         </div>
-        <div class="bloco">
-          <h2><span class="num">6</span> Imagens de apoio <span class="opcional">opcional</span></h2>
+        <div class="bloco so-mais">
+          <h2>Imagens de apoio <span class="opcional">opcional</span></h2>
           <p class="dica">Prints, fotos, logo. Cite o nome do arquivo no conteúdo para dizer onde usar.</p>
           <div class="soltar" id="k-soltar" style="padding:22px">
             <div><b>Arraste as imagens aqui</b> ou clique para escolher</div><small>PNG, JPG, WEBP, SVG</small>
@@ -1547,9 +1631,20 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
     <p class="sub">Escolha um quadro do seu vídeo, uma foto ou um fundo pronto; solte imagens e textos por cima e ajuste. Arraste tudo direto na imagem. Fica salva na pasta do vídeo e entra sozinha no Upload do YouTube.</p>
     <div class="th-layout">
       <div class="th-palco">
-        <div class="th-moldura" id="th-moldura"><canvas id="th-canvas" width="1280" height="720"></canvas></div>
+        <div class="th-moldura" id="th-moldura"><canvas id="th-canvas" width="1280" height="720"></canvas>
+          <div class="th-comeco escondido" id="th-comeco">
+            <b>Por onde você quer começar?</b>
+            <div>
+              <button type="button" class="botao fantasma" data-c="projeto">🎬 Vídeo de um projeto</button>
+              <button type="button" class="botao fantasma" data-c="imagem">🖼 Anexar imagem</button>
+              <button type="button" class="botao fantasma" data-c="fundo">🎨 Fundo pronto</button>
+              <button type="button" class="botao fantasma" data-c="ia">✨ Criar com IA</button>
+            </div>
+          </div></div>
         <div class="th-barra">
-          <label class="chave-mini"><input type="checkbox" id="th-guias" checked> Mostrar áreas cobertas pelo app</label>
+          <button class="botao fantasma th-voltar" id="th-desfazer" title="Desfazer (Ctrl+Z)" aria-label="Desfazer" disabled><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 4 9l4 4M4 9h10a5 5 0 0 1 0 10h-3"/></svg></button>
+          <button class="botao fantasma th-voltar" id="th-refazer" title="Refazer (Ctrl+Y)" aria-label="Refazer" disabled><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 5 4 4-4 4M20 9H10a5 5 0 0 0 0 10h3"/></svg></button>
+          <label class="chave-mini" title="Mostra o que o aplicativo cobre: a duração do vídeo no YouTube, os botões do Reels e do TikTok"><input type="checkbox" id="th-guias" checked> Áreas do app</label>
           <span class="dica" id="th-msg" style="margin:0 auto 0 12px"></span>
           <button class="botao fantasma" id="th-baixar">Baixar PNG</button>
           <button class="botao" id="th-salvar">Salvar thumbnail</button>
@@ -1565,6 +1660,21 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
             <button class="th-origem" data-v="video"><b>📁 Anexar vídeo</b><span>qualquer vídeo do computador: escolha o quadro</span></button>
             <button class="th-origem" data-v="imagem"><b>🖼 Anexar imagem</b><span>uma foto ou print (PNG, JPG, WEBP)</span></button>
             <button class="th-origem" data-v="fundo"><b>🎨 Fundo pronto</b><span>um fundo gerado nas suas cores; depois solte imagens e textos por cima</span></button>
+            <button class="th-origem" data-v="ia"><b>✨ Criar com IA</b><span>descreva a imagem e a IA desenha; dá para anexar imagens de apoio</span></button>
+          </div>
+          <div class="th-src escondido" id="th-src-ia">
+            <div class="rotulo" style="margin-top:14px">O que você quer na imagem?</div>
+            <textarea class="campo" id="th-ia-pedido" rows="4" maxlength="3000" placeholder="Ex.: a pessoa da foto de apoio com cara de susto, segurando um celular quebrado, quarto escuro com luz verde, lado direito livre para o título"></textarea>
+            <label class="ig-check escondido" id="th-ia-base-linha"><input type="checkbox" id="th-ia-base"> Mudar só um detalhe da imagem atual (o resto fica igual)</label>
+            <div class="rotulo" style="margin-top:12px">Imagens de apoio <span class="opcional">opcional · até 4</span></div>
+            <div class="soltar" id="th-ia-soltar" style="padding:14px"><div><b>Arraste imagens aqui</b> ou clique para escolher</div><small>seu rosto, um produto, a logo, um estilo para copiar · diga no pedido o que fazer com cada uma</small></div>
+            <div class="th-camadas" id="th-ia-apoios"></div>
+            <div class="rotulo" style="margin-top:12px">Quem desenha</div>
+            <select class="campo" id="th-ia-qual"></select>
+            <p class="dica" id="th-ia-aviso" style="margin:6px 0 0"></p>
+            <div class="acoes" style="justify-content:flex-start;margin-top:12px"><button class="botao" id="th-ia-criar">✨ Criar imagem</button><button class="botao fantasma escondido" id="th-ia-cancelar">Cancelar</button></div>
+            <p class="dica" id="th-ia-msg" style="margin:8px 0 0" aria-live="polite"></p>
+            <div class="escondido" id="th-ia-galeria"><div class="rotulo" style="margin-top:14px">Imagens já criadas <small style="color:var(--texto-3);font-weight:500">(clique para usar de fundo)</small></div><div class="th-ia-lista" id="th-ia-lista"></div></div>
           </div>
           <div class="th-src escondido" id="th-src-fundo">
             <div class="th-fundos" id="th-fundos"></div>
@@ -1608,6 +1718,11 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
               <p class="dica" style="margin:6px 0 0">Expressão e olhar valem para o personagem de blocos.</p>
             </div>
           </div>
+          <div class="th-opcoes">
+            <div class="acoes" style="justify-content:flex-start;margin-top:14px"><button class="botao fantasma" id="th-gerar">⚡ Gerar opções</button></div>
+            <p class="dica" id="th-gerar-msg" style="margin:8px 0 0" aria-live="polite">Monta 6 thumbnails prontas com os melhores quadros do vídeo (ou com a sua foto), sem IA.</p>
+            <div class="th-opcoes-lista" id="th-opcoes-lista"></div>
+          </div>
           <video id="th-video" muted playsinline preload="auto" style="display:none" crossorigin="anonymous"></video>
         </div>
         <div class="bloco">
@@ -1636,7 +1751,7 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
           </div>
           <div class="th-faixas">
             <label>Nitidez<input type="range" id="th-nitidez" min="0" max="100" value="35"></label>
-            <label>Vinheta (bordas escuras)<input type="range" id="th-vinheta" min="0" max="100" value="35"></label>
+            <label title="Escurece as bordas da imagem">Vinheta (bordas)<input type="range" id="th-vinheta" min="0" max="100" value="35"></label>
             <label title="Desfoca tudo longe do ponto de foco (arraste a mira ⊕ na imagem)">Desfoque fora do foco<input type="range" id="th-foco" min="0" max="100" value="0"></label>
             <label>Granulado<input type="range" id="th-grao" min="0" max="100" value="0"></label>
           </div>
@@ -1701,6 +1816,8 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
           <p class="dica" style="margin-left:0">PNGs seus por cima do fundo: rosto recortado, logo, produto, print. Solte quantas quiser, aqui ou <b>direto na thumbnail</b> (ou cole com Ctrl+V). Clique numa imagem para escolher; arraste para mover; roda do mouse muda o tamanho; Delete tira.</p>
           <div class="th-marca escondido" id="th-marca-linha"><select class="campo" id="th-marca"></select><button class="botao fantasma" id="th-marca-aplicar" title="Fonte e cores da marca + logo como imagem por cima">Aplicar a marca</button></div>
           <div class="soltar" id="th-soltar-camada" style="padding:14px"><div><b>Arraste imagens aqui</b> ou clique para escolher</div><small>PNG com fundo transparente fica melhor · pode escolher várias</small></div>
+          <div class="atalhos" style="margin-top:10px"><button class="chip" id="th-recortar" title="Tira o fundo da foto ou do quadro que está na thumbnail e põe a pessoa por cima, no mesmo lugar">✂ Recortar a pessoa da imagem</button></div>
+          <p class="dica escondido" id="th-recortar-msg" style="margin:8px 0 0" aria-live="polite"></p>
           <div class="th-camadas" id="th-camadas"></div>
           <div class="th-camada-ajustes escondido" id="th-camada-ajustes">
             <div class="th-faixas"><label>Tamanho<input type="range" id="th-camada-tam" min="10" max="200" value="70"></label><label>Giro<input type="range" id="th-camada-giro" min="-180" max="180" value="0"></label></div>
@@ -1714,6 +1831,7 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
               <button class="chip" id="th-camada-frente" title="Fica por cima das outras imagens">⬆ Para frente</button>
               <button class="chip" id="th-camada-tras" title="Fica por baixo das outras imagens">⬇ Para trás</button>
               <button class="chip" id="th-camada-duplicar">⧉ Duplicar</button>
+              <button class="chip" id="th-camada-fundo" title="Deixa só a pessoa desta imagem">✂ Tirar o fundo</button>
               <button class="chip" id="th-camada-tirar">✕ Tirar imagem</button>
             </div>
           </div>
@@ -1867,7 +1985,7 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
     </div>
 
     <div class="bloco largo">
-      <h2><span class="num">5</span> Ajuste fino <span style="font-weight:500;color:var(--texto-3);font-size:13px">(opcional)</span></h2>
+      <h2><span class="num">5</span> Ajuste fino <span style="font-weight:500;color:var(--texto-3);font-size:var(--letra-p)">(opcional)</span></h2>
       <p class="dica">Já vem no ponto certo para o estilo escolhido. Mexa se quiser e aprimore de novo para comparar.</p>
       <div class="ajustes-voz">
         <div>
@@ -1930,14 +2048,14 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
         <div class="numeros" id="v-numeros"></div>
       </div>
       <div class="acoes" style="margin-top:18px">
-        <span style="margin-right:auto;font-size:12px;color:var(--texto-3)" id="v-pasta"></span>
+        <span style="margin-right:auto;font-size:var(--letra-pp);color:var(--texto-3)" id="v-pasta"></span>
         <button class="botao fantasma" id="v-abrir">Abrir pasta</button>
         <a class="botao fantasma" id="v-baixar-wav" style="text-decoration:none">Baixar WAV</a>
         <a class="botao" id="v-baixar-mp3" style="text-decoration:none">Baixar MP3</a>
       </div>
     </div>
 
-    <h2 style="font-size:18px;margin:34px 0 12px">Minhas vozes aprimoradas</h2>
+    <h2 style="font-size:var(--letra-m);margin:34px 0 12px">Minhas vozes aprimoradas</h2>
     <div class="vozes" id="v-lista"></div>
   </section>
 
@@ -1996,13 +2114,79 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
     </div>
   </section>
 
+  <!-- ================= GERAR VOZ (interface\publico\gerar-voz.js) ================= -->
+  <section class="tela" id="tela-gerarvoz">
+    <h1>Gerar <em>voz</em></h1>
+    <p class="sub">Escreva o texto e o programa fala por você. A voz é criada aqui no seu computador: sem conta, sem pagar por uso e sem mandar o texto para ninguém.</p>
+    <div class="bloco escondido" id="gv-baixar-bloco" style="margin-bottom:18px">
+      <h2><span class="num">↓</span> Baixe as vozes (uma vez só)</h2>
+      <p class="dica">São cerca de 400 MB. As vozes vêm do modelo aberto Supertonic 3 e têm regras de uso: não imitar uma pessoa real sem autorização, não enganar nem prejudicar ninguém, e avisar no post que a voz é de IA. Ao baixar, você concorda com a <a href="https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE" style="color:var(--verde)">licença</a>.</p>
+      <div class="lp-barra escondido" id="gv-baixa-barra"><i></i></div>
+      <div class="acoes" style="justify-content:flex-start;margin-top:14px">
+        <button class="botao" id="gv-baixar">Baixar as vozes</button><button class="botao fantasma escondido" id="gv-baixa-parar">Parar</button><span class="dica" id="gv-baixa-msg" role="status"></span>
+      </div>
+    </div>
+    <div class="form-grade">
+      <div class="bloco largo">
+        <h2><span class="num">1</span> Texto</h2>
+        <div class="linha-2" style="margin-top:0;margin-bottom:10px">
+          <div><div class="rotulo">Nome da narração</div><input class="campo" id="gv-nome" maxlength="60" placeholder="Ex.: Três jeitos de economizar" autocomplete="off"></div>
+          <div><div class="rotulo">Puxar o roteiro de um projeto</div><select class="campo" id="gv-projeto"></select></div>
+        </div>
+        <textarea class="campo" id="gv-texto" maxlength="60000" style="min-height:220px" placeholder="Escreva ou cole aqui o que a voz vai falar…"></textarea>
+        <div class="gv-abaixo"><div class="atalhos" style="margin-top:0"><button class="chip" type="button" data-por=" (pausa 1s) ">+ Pausa</button><button class="chip" type="button" data-por=" (risos) ">+ Risos</button><button class="chip" type="button" data-por=" (respira) ">+ Respiração</button></div><span class="dica" id="gv-conta"></span></div>
+        <p class="dica" style="margin:10px 0 0">Números, preços, datas e siglas são lidos por extenso. Linhas como "Na tela:" e títulos ficam de fora.</p>
+      </div>
+      <div class="bloco largo">
+        <h2><span class="num">2</span> Quem fala</h2>
+        <div class="atalhos unico" id="gv-modo" style="margin:0 0 14px"><button class="chip sel" type="button" data-v="uma">Uma voz só</button><button class="chip" type="button" data-v="personagens">Uma voz para cada personagem</button></div>
+        <div class="gv-vozes" id="gv-vozes"></div>
+        <div class="gv-lista-pers escondido" id="gv-personagens"></div>
+      </div>
+      <div class="bloco">
+        <h2><span class="num">3</span> Velocidade</h2>
+        <p class="dica">Mais rápida para Shorts e Reels, mais lenta para explicar com calma.</p>
+        <div class="faixa"><input type="range" id="gv-vel" min="0.8" max="1.3" step="0.05" value="1.05" aria-label="Velocidade da fala"><output id="gv-vel-txt">1,05×</output></div>
+      </div>
+      <div class="bloco">
+        <h2><span class="num">4</span> Como se fala <span style="font-weight:500;color:var(--texto-3);font-size:var(--letra-p)">(opcional)</span></h2>
+        <p class="dica">Nome ou marca que a voz lê errado: escreva do jeito que se fala, um por linha. Vale para todas as narrações.</p>
+        <textarea class="campo" id="gv-pron" style="min-height:84px" placeholder="Volktra = Vólquitra" spellcheck="false"></textarea>
+        <small class="dica" id="gv-pron-msg" role="status"></small>
+      </div>
+    </div>
+    <div class="gv-andamento escondido" id="gv-andamento"><div class="lp-barra"><i></i></div><small role="status"></small><button class="botao fantasma" id="gv-parar">Parar</button></div>
+    <div class="acoes">
+      <span class="erro-msg" id="gv-erro"></span>
+      <button class="botao fantasma" id="gv-nova">Nova narração</button>
+      <button class="botao" id="gv-gerar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9M4 11h6M4 16h5"/><path d="M14 12v4M17 9v10M20 11.5v5"/></svg><span>Gerar voz</span></button>
+    </div>
+    <div class="bloco escondido" id="gv-resultado" style="margin-top:18px">
+      <h2><span class="num">✓</span> Sua narração</h2>
+      <p class="dica" id="gv-info"></p>
+      <audio controls id="gv-audio" style="width:100%;margin:6px 0 14px"></audio>
+      <div class="acoes" style="justify-content:flex-start;margin-top:0">
+        <button class="botao" id="gv-usar-animado"></button><button class="botao fantasma" id="gv-usar-novo"></button><button class="botao fantasma" id="gv-usar-tutorial"></button>
+      </div>
+      <div class="acoes gv-menores" style="justify-content:flex-start;margin-top:10px">
+        <a class="botao fantasma" id="gv-mp3" style="text-decoration:none">Baixar MP3</a><a class="botao fantasma" id="gv-wav" style="text-decoration:none">Baixar WAV</a><button class="botao fantasma" id="gv-aprimorar">Abrir no Aprimorar voz</button><button class="botao fantasma" id="gv-abrir">Abrir pasta</button>
+      </div>
+      <p class="dica" style="margin:14px 0 0">Ao postar, avise que a voz é de IA (ex.: "Narração com voz gerada por IA"). É regra das vozes e também do YouTube e do TikTok em alguns casos.</p>
+      <div class="rotulo" style="margin-top:20px">Frase por frase</div>
+      <p class="dica">Alguma saiu estranha? Peça outra versão ou mude o texto dela: só essa frase é refeita.</p>
+      <div class="gv-falas" id="gv-falas"></div>
+    </div>
+    <h2 style="font-size:var(--letra-m);margin:34px 0 12px">Minhas vozes geradas</h2>
+    <div class="vozes" id="gv-lista"></div>
+  </section>
+
   <section class="tela" id="tela-sucesso">
     <div class="bloco sucesso">
       <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>
       <h1>Pedido <em>salvo!</em></h1>
       <p class="sub" style="margin:0">Os arquivos e o roteiro estão na pasta <b id="ok-pasta"></b>.</p>
       <div class="proximo">
-        <b style="color:var(--texto)">Próximo passo:</b> clique em <b style="color:var(--verde)">Editar agora</b>.
+        <b style="color:var(--texto)">Próximo passo:</b> clique em <b>Editar agora</b>.
         A IA lê o seu pedido, monta a edição e gera o vídeo pronto. Você acompanha tudo por aqui
         (pode levar alguns minutos, e usa a sua conta da IA).
         <div class="aviso" id="ok-sem-claude" style="display:none"></div>
@@ -2024,7 +2208,7 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
       <h2>Como criar e mudar</h2>
       <p class="dica" style="margin-left:0"><b>Criar:</b> no roteiro do vídeo animado, descreva o que quer ver, de preferência com o tempo (ex.: <i>[0:05–0:12] um sistema solar 3D com a câmera girando em volta</i>). Se nenhuma cena faz isso, a IA cria uma, testa e usa no vídeo.<br>
       <b>Usar de novo:</b> é só pedir de novo (ex.: <i>"igual ao sistema solar do vídeo anterior, agora com mais planetas"</i>).<br>
-      <b>Mudar:</b> peça no roteiro (ex.: <i>"na cena Sistema solar, deixe os planetas maiores"</i>). A primeira vez de uma cena complexa demora mais e usa mais do seu Claude; depois fica rápido.</p>
+      <b>Mudar:</b> peça no roteiro (ex.: <i>"na cena Sistema solar, deixe os planetas maiores"</i>). A primeira vez de uma cena complexa demora mais e gasta mais da sua conta do {IA}; depois fica rápido.</p>
     </div>
     <div class="cu-grade" id="cu-grade"></div>
   </section>
@@ -2042,7 +2226,7 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
 
     <div class="bloco largo">
       <h2>+ Importar áudio</h2>
-      <p class="dica" style="margin-left:0">Efeitos e músicas seus ou livres de direitos. Eles aparecem aqui, nos seletores de música dos formulários e no 🎬 Editor, e o Claude pode usar nos vídeos.</p>
+      <p class="dica" style="margin-left:0">Efeitos e músicas seus ou livres de direitos. Eles aparecem aqui, nos seletores de música dos formulários e no 🎬 Editor, e o {IA} pode usar nos vídeos.</p>
       <div class="add-fonte">
         <div>
           <div class="rotulo">Do seu computador</div>
@@ -2239,10 +2423,11 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
         <div class="atalhos unico" id="eb-filtro" style="margin:0">
           <button class="chip sel" data-v="">Todos</button>
           <button class="chip" data-v="fabrica">Do programa</button>
-          <button class="chip" data-v="meus">Criados por você</button>
+          <button class="chip" data-v="meus">Seus estilos</button>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="botao fantasma" id="eb-importar">＋ Importar estilo de um vídeo</button>
+          <button class="botao fantasma" id="eb-pacote" title="Um estilo que alguém já fez, num arquivo .zip">📦 Importar estilo pronto (.zip)</button>
+          <button class="botao fantasma" id="eb-importar" title="O {IA} aprende o jeito de um vídeo de exemplo e cria o estilo">＋ Criar estilo a partir de um vídeo</button>
           <button class="botao" id="eb-novo">✨ Criar estilo novo</button>
         </div>
       </div>
@@ -2265,7 +2450,7 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
       </div>
 
       <div class="bloco">
-        <h2><span class="num">2</span> Vídeo(s) de exemplo</h2>
+        <h2><span class="num">2</span> Vídeos de exemplo</h2>
         <p class="dica">Um já basta. Com mais de um (do mesmo estilo), ele aprende melhor.</p>
         <div class="soltar" id="b-soltar">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></svg>
@@ -2289,7 +2474,7 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
           <span>Enviar e criar estilo</span>
         </button>
       </div>
-      <p class="dica" style="margin:10px 0 0; text-align:right">Pode levar bastante tempo (a IA estuda o vídeo, programa o estilo e gera um vídeo de exemplo) e usa a sua conta Claude.</p>
+      <p class="dica" style="margin:10px 0 0; text-align:right">Pode levar bastante tempo (a IA estuda o vídeo, programa o estilo e gera um vídeo de exemplo) e usa a sua conta do {IA}.</p>
 
       <h2 style="margin-top:40px">Estilos importados</h2>
       <div class="grade" id="b-grade"></div>
@@ -2385,7 +2570,7 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
           <button class="chip" data-dias="custom">Personalizado</button>
         </div>
         <button class="botao fantasma" id="ypn-atualizar">↻ Atualizar</button>
-        <button class="botao" id="ypn-analise" title="O Claude lê as métricas do período e mostra padrões, o que melhorar e ideias dos próximos vídeos">✨ O que está funcionando?</button>
+        <button class="botao" id="ypn-analise" title="O {IA} lê as métricas do período e mostra padrões, o que melhorar e ideias dos próximos vídeos">✨ O que está funcionando?</button>
       </div>
       <div class="ypn-custom escondido" id="ypn-custom">
         <label>De <input type="date" class="campo" id="ypn-de"></label>
@@ -2630,7 +2815,8 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
       <div><span class="status" id="pe-status"></span><h2 id="pe-titulo"></h2><div class="meta" id="pe-tempo"></div></div>
       <button class="botao fantasma" id="pe-fechar">Fechar ✕</button>
     </div>
-    <div class="pe-barra"><div></div></div>
+    <div class="pe-andamento escondido" id="pe-andamento"><ol class="pe-passos" id="pe-passos"></ol><div class="pe-quanto"><span id="pe-medido"></span><b id="pe-geral" title="Estimativa: pelo tempo que as últimas edições deste tipo levaram"></b></div></div>
+    <div class="pe-barra" id="pe-barra"><div></div></div>
     <label class="ig-check escondido" id="pe-avisar" style="margin:0;flex:none"><input type="checkbox" checked> Avisar no Windows quando terminar</label>
     <div class="pe-etapas" id="pe-etapas"></div>
     <div class="pe-resumo escondido" id="pe-resumo"></div>
@@ -2649,7 +2835,7 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
 <div class="modal escondido" id="m-roteiro">
   <div class="painel-edicao">
     <div class="pe-topo">
-      <div><span class="status editando" id="pr-status">Escrevendo</span><h2>Roteiro com o Claude</h2><div class="meta" id="pr-tempo"></div></div>
+      <div><span class="status editando" id="pr-status">Escrevendo</span><h2>Roteiro com o {IA}</h2><div class="meta" id="pr-tempo"></div></div>
     </div>
     <div class="pe-barra" id="pr-barra"><div></div></div>
     <div class="pe-etapas pr-etapas" id="pr-etapas"></div>
@@ -2673,7 +2859,7 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
         <div><div class="rotulo">Sobre o canal <span class="opcional">opcional</span></div><input class="campo" id="rp-canal" maxlength="600" placeholder="Ex.: receitas de 15 minutos para quem trabalha fora, público adulto"></div>
       </div>
       <div class="rotulo" style="margin-top:18px">Roteiros-modelo <span class="opcional" id="rp-conta"></span></div>
-      <p class="dica" style="margin:0 0 10px">Anexe ou cole roteiros que são a cara do canal. O Claude copia o <b>estilo</b> (gancho, estrutura, tamanho das frases, bordões, jeito de fechar), nunca o conteúdo. Quanto mais modelos bons, mais fiel. Até 12.</p>
+      <p class="dica" style="margin:0 0 10px">Anexe ou cole roteiros que são a cara do canal. O {IA} copia o <b>estilo</b> (gancho, estrutura, tamanho das frases, bordões, jeito de fechar), nunca o conteúdo. Quanto mais modelos bons, mais fiel. Até 12.</p>
       <div id="rp-modelos"></div>
       <div class="rp-linha" style="margin-top:10px">
         <label class="botao fantasma" style="cursor:pointer">📎 Anexar arquivo (.txt, .md, .srt)<input type="file" id="rp-arquivo" accept=".txt,.md,.srt,.vtt,text/plain" multiple hidden></label>
@@ -2725,7 +2911,7 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
       <input class="campo" id="yp-extra" maxlength="500" placeholder="Opcional: algum direcionamento (ex.: para o meu nicho de finanças)">
       <button class="botao" id="yp-gerar">Gerar ideias</button>
     </div>
-    <div class="meta" id="yp-etapa" style="font-size:13px;color:var(--texto-2)"></div>
+    <div class="meta" id="yp-etapa" style="font-size:var(--letra-p);color:var(--texto-2)"></div>
     <pre class="pr-texto escondido" id="yp-texto"></pre>
     <div class="pe-erro escondido" id="yp-erro"></div>
     <div class="acoes">
@@ -2748,7 +2934,7 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
     </div>
     <div class="pe-erro escondido" id="yse-erro"></div>
     <div class="acoes">
-      <button class="botao fantasma" id="yse-sugerir" style="margin-right:auto">✨ Sugerir com Claude</button>
+      <button class="botao fantasma" id="yse-sugerir" style="margin-right:auto">✨ Sugerir com o {IA}</button>
       <button class="botao fantasma" id="yse-cancelar">Cancelar</button>
       <button class="botao" id="yse-salvar">Salvar no YouTube (51 créditos)</button>
     </div>
@@ -2759,7 +2945,7 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
 <div class="modal escondido" id="m-yt-sugestoes">
   <div class="painel-edicao" style="width:min(900px, calc(100vw - 32px))">
     <div class="pe-topo">
-      <div><span class="status editando" id="ysg-status">Escrevendo</span><h2>Sugestões do Claude</h2><div class="meta" id="ysg-etapa"></div></div>
+      <div><span class="status editando" id="ysg-status">Escrevendo</span><h2>Sugestões do {IA}</h2><div class="meta" id="ysg-etapa"></div></div>
     </div>
     <div class="yp-pedido" id="ysg-pedido">
       <input class="campo" id="ysg-extra" maxlength="400" placeholder="Opcional: direcionamento (ex.: foco em quem está começando; palavra-chave: bolo de pote)">
@@ -2781,11 +2967,11 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
   <div class="painel-edicao">
     <div><h2 style="margin:0">💡 Clonar ideia</h2><div class="meta" id="ycl-sub"></div></div>
     <p class="dica" style="margin:0">Leva o tema e os números deste vídeo como ponto de partida para um vídeo <b>seu</b> (outro gancho, outro título, o seu jeito). Dá para editar o texto antes.</p>
-    <textarea class="campo" id="ycl-texto" style="min-height:220px;font-size:13px;line-height:1.5"></textarea>
+    <textarea class="campo" id="ycl-texto" style="min-height:220px;font-size:var(--letra-p);line-height:1.5"></textarea>
     <div class="acoes">
       <button class="botao fantasma" id="ycl-cancelar">Cancelar</button>
       <button class="botao fantasma" id="ycl-animado" title="Abre o Vídeo animado com este texto como roteiro">🎞 Fazer vídeo animado</button>
-      <button class="botao" id="ycl-roteiro" title="O Claude escreve o roteiro (título, fala, legenda e hashtags)">📝 Gerar roteiro</button>
+      <button class="botao" id="ycl-roteiro" title="O {IA} escreve o roteiro (título, fala, legenda e hashtags)">📝 Gerar roteiro</button>
     </div>
   </div>
 </div>
@@ -2795,7 +2981,7 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
 <div class="modal escondido" id="m-estilo-ajuste">
   <div class="painel-edicao ea-painel">
     <div><h2 style="margin:0">✎ Ajustar estilo</h2><div class="meta" id="ea-titulo"></div></div>
-    <p class="dica" style="margin:0">Diga o que mudar no jeito do vídeo: cores, letras, ritmo, transições, que cenas usar, quanto 3D, música… O Claude muda o estilo e gera um vídeo de exemplo novo para você ver.</p>
+    <p class="dica" style="margin:0">Diga o que mudar no jeito do vídeo: cores, letras, ritmo, transições, que cenas usar, quanto 3D, música… O {IA} muda o estilo e gera um vídeo de exemplo novo para você ver.</p>
     <textarea class="campo" id="ea-txt" rows="5" maxlength="2000" placeholder="Ex.: cenas mais rápidas (2 a 3 s) · títulos maiores · use mais elementos 3D · troque o verde por laranja · sempre termine com uma pergunta para comentar · menos texto por cena"></textarea>
     <div>
       <div class="rotulo">Como aplicar</div>
@@ -2814,10 +3000,26 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
   </div>
 </div>
 
+<!-- Estilos de vídeo: importar um estilo pronto (.zip) -->
+<div class="modal escondido" id="m-estilo-pacote">
+  <div class="painel-edicao ea-painel">
+    <div><h2 style="margin:0">📦 Importar estilo pronto</h2><div class="meta">Escolha o .zip do estilo do jeito que você baixou, sem extrair. Ele entra em Estilos de vídeo e no Vídeo animado.</div></div>
+    <div class="soltar" id="ep-soltar" role="button" tabindex="0"><b id="ep-nome">Clique ou arraste o .zip aqui</b><small>Só serve .zip de estilo do VolktraEditor</small></div>
+    <input type="file" id="ep-arquivo" accept=".zip" class="escondido">
+    <div class="barra escondido" id="ep-barra"><i></i></div>
+    <p class="dica" style="margin:0">Importe só estilos de quem você confia: eles trazem desenhos feitos em código e instruções que o {IA} vai ler.</p>
+    <div class="ex-erro" id="ep-erro"></div>
+    <div class="acoes">
+      <button class="botao fantasma" id="ep-cancelar">Cancelar</button>
+      <button class="botao" id="ep-enviar" disabled>Importar</button>
+    </div>
+  </div>
+</div>
+
 <!-- Estilos de vídeo: criar um estilo novo só pela descrição -->
 <div class="modal escondido" id="m-estilo-novo">
   <div class="painel-edicao ea-painel">
-    <div><h2 style="margin:0">✨ Criar estilo novo</h2><div class="meta">Sem vídeo de exemplo: o Claude cria o estilo a partir da sua descrição e gera um vídeo de exemplo.</div></div>
+    <div><h2 style="margin:0">✨ Criar estilo novo</h2><div class="meta">Sem vídeo de exemplo: o {IA} cria o estilo a partir da sua descrição e gera um vídeo de exemplo.</div></div>
     <input class="campo" id="en-nome" maxlength="60" placeholder="Nome do estilo (ex.: Luxo dourado)" autocomplete="off">
     <textarea class="campo" id="en-txt" rows="7" maxlength="4000" placeholder="Descreva o jeito do vídeo: cores, tipo de letra, fundo, como os textos entram, ritmo das cenas, transições, 3D, música…&#10;Ex.: fundo preto com detalhes dourados, letras finas e elegantes em caixa alta, textos surgindo devagar com brilho, cenas de 4 a 5 s, transição desfocando, moeda e diamante 3D girando, música suave. Bom para finanças e produtos premium."></textarea>
     <div>
@@ -2903,7 +3105,7 @@ Assunto: 3 erros que travam a restituição do Imposto de Renda
 
 <div class="modal escondido" id="m-yt-projetos">
   <div class="painel-edicao">
-    <div class="pe-topo"><div><h2 style="margin-top:0">Vídeos prontos</h2><div class="meta">Vídeos editados no VolktraEditor (Meus vídeos). O título e o roteiro vão junto para o Claude sugerir o SEO.</div></div></div>
+    <div class="pe-topo"><div><h2 style="margin-top:0">Vídeos prontos</h2><div class="meta">Vídeos editados no VolktraEditor (Meus vídeos). O título e o roteiro vão junto para o {IA} sugerir o SEO.</div></div></div>
     <div class="yu-projetos" id="yup-lista"></div>
     <div class="acoes">
       <button class="botao fantasma" id="yup-cancelar">Cancelar</button>
@@ -3048,6 +3250,24 @@ function slug(t) {
 const tamanho = b => b > 1e9 ? (b / 1e9).toFixed(2) + ' GB' : (b / 1e6).toFixed(1) + ' MB';
 const tempo = s => isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}` : '–';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+/** qtd(1, 'corte') → "1 corte"; qtd(2, 'corte') → "2 cortes"; plural diferente vai no 3º */
+const qtd = (n, um, varios = um + 's') => `${n} ${+n === 1 ? um : varios}`;
+// Nome curto da IA em uso (Claude, Codex, Antigravity, Gemini). Texto fixo do HTML (ou title/placeholder) escreve {IA}; texto montado no script usa ${nomeIA()}
+let NOME_IA = 'Claude', textosIA = null;
+try { NOME_IA = { codex: 'Codex', antigravity: 'Antigravity', gemini: 'Gemini' }[localStorage.getItem('volktra-ia')] || NOME_IA; } catch {}
+const nomeIA = () => NOME_IA;
+function porNomeIA(nome = NOME_IA) {
+  NOME_IA = nome;
+  if (!textosIA) { // acha os {IA} uma vez só e guarda o texto original de cada um
+    textosIA = [];
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, { acceptNode: (n) => (/^(SCRIPT|STYLE)$/.test(n.nodeName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      if (n.nodeType === 3) { if (n.data.includes('{IA}')) textosIA.push([n, null, n.data]); } else for (const a of ['title', 'placeholder', 'aria-label']) if (n.getAttribute(a)?.includes('{IA}')) textosIA.push([n, a, n.getAttribute(a)]);
+    }
+  }
+  for (const [n, a, txt] of textosIA) { const t = txt.replaceAll('{IA}', NOME_IA); if (a) n.setAttribute(a, t); else n.data = t; }
+}
+porNomeIA();
 const ehVideo = f => f.type.startsWith('video/') || /\.(mp4|mov|mkv|webm|avi|m4v)$/i.test(f.name);
 const ehAudio = f => f.type.startsWith('audio/') || /\.(mp3|wav|m4a|aac|ogg|opus|flac)$/i.test(f.name);
 const ehFonte = f => /\.(ttf|otf)$/i.test(f.name);
@@ -3058,6 +3278,7 @@ $$('.menu-item[data-tela]').forEach(b => b.onclick = () => irPara(b.dataset.tela
 function irPara(tela) {
   $$('.menu-item[data-tela]').forEach(b => b.classList.toggle('ativo', b.dataset.tela === tela));
   $$('.tela').forEach(t => t.classList.toggle('ativa', t.id === 'tela-' + tela));
+  if (typeof IN !== 'undefined') { if (tela === 'inicio') IN.abrir(); else IN.parar(); }
   if (tela === 'lista') { reiniciarEntrada($('#grade')); carregarLista(); }
   if (tela === 'voz') V.carregarVozes();
   if (tela === 'sons' && typeof SN !== 'undefined') SN.abrir(); else if (typeof SN !== 'undefined') SN.parar();
@@ -3070,6 +3291,7 @@ function irPara(tela) {
   // telas de interface\publico\ferramentas.js
   if (tela === 'thumb' && typeof TH !== 'undefined') TH.abrir();
   if (tela === 'gravar' && typeof GR !== 'undefined') GR.abrir();
+  if (typeof GV !== 'undefined') { if (tela === 'gerarvoz') GV.abrir(); else GV.parar(); }
   if (tela === 'carrossel' && typeof KR !== 'undefined') KR.abrir();
   if (tela === 'cortesanim' && typeof CA !== 'undefined') CA.abrir();
   if (tela === 'marca' && typeof MK !== 'undefined') MK.abrir();
@@ -3158,16 +3380,19 @@ function criarListaVideos(zona, alvo, { tutorial = false, semAvisos = false, aoM
   return lista;
 }
 
-/* narração (um arquivo só) */
-function criarNarracao(zona, alvo, aoMudar) {
-  const n = { item: null, desenhar, limpar() { n.item = null; desenhar(); } };
-  ligarSoltar(zona, ehAudio, false, arqs => {
-    if (!arqs[0]) return;
-    n.item = { arquivo: arqs[0], meta: null };
-    const a = new Audio(URL.createObjectURL(arqs[0]));
+/* narração (um arquivo só). gerar() = { para, texto, titulo } do formulário, para o atalho "Gerar a voz pelo texto" (tela Gerar voz) */
+function criarNarracao(zona, alvo, aoMudar, gerar) {
+  const n = { item: null, desenhar, limpar() { n.item = null; desenhar(); }, receber };
+  function receber(arquivo) {
+    n.item = { arquivo, meta: null };
+    const a = new Audio(URL.createObjectURL(arquivo));
     a.onloadedmetadata = () => { if (n.item) n.item.meta = { dur: a.duration }; desenhar(); };
     desenhar(); aoMudar();
-  });
+  }
+  ligarSoltar(zona, ehAudio, false, arqs => { if (arqs[0]) receber(arqs[0]); });
+  const atalho = document.createElement('p'); atalho.className = 'dica gv-atalho'; atalho.innerHTML = 'Não quer gravar? <button type="button" class="ci-link">Gerar a voz pelo texto</button>';
+  $('button', atalho).onclick = () => GV.comecar(gerar());
+  alvo.before(atalho);
   function desenhar() {
     alvo.innerHTML = '';
     if (!n.item) return;
@@ -3510,8 +3735,9 @@ async function enviarPedido(form, dados, videos, narracao, materiais = [], poses
     rot.textContent = ['animado', 'carrossel'].includes(dados.formato) ? 'Enviar para criação' : dados.formato === 'cortes' ? 'Enviar para cortar' : 'Enviar para edição';
   }
 }
-function prepararBotao(form, faltando) {
-  const atualizar = () => { travarBotao($('.enviar', form), faltando()); $('.erro-msg', form).textContent = ''; };
+// pendencias() → [[texto, campo na tela, nome curto], ...] na ordem do formulário: o rodapé mostra todas e o clique leva até o campo
+function prepararBotao(form, pendencias) {
+  const atualizar = () => { travarBotao($('.enviar', form), pendencias()); $('.erro-msg', form).textContent = ''; };
   queueMicrotask(() => { try { atualizar(); } catch {} }); // já mostra o que falta quando a tela abre
   return atualizar;
 }
@@ -3520,6 +3746,9 @@ function prepararBotao(form, faltando) {
 // (disabled continua valendo para "ocupado": enviando, gravando, processando.)
 function travarBotao(b, falta) {
   if (!b) return;
+  const lista = Array.isArray(falta) ? falta : null; // formulários: lista de pendências; os outros botões: um texto só
+  if (lista) falta = lista[0]?.[0] || null;
+  b._pendencias = lista;
   b.disabled = false;
   b.classList.toggle('travado', !!falta);
   if (falta) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
@@ -3531,13 +3760,25 @@ function travarBotao(b, falta) {
     if (erro) erro.after(d); else b.before(d);
     b._faltaDica = d;
   }
-  b._faltaDica.textContent = '⚠ ' + falta;
+  const html = lista ? 'Falta: ' + lista.map(([txt, campo, curto]) => `<button type="button" class="falta-item" data-campo="${esc(campo)}" title="${esc(txt)}">${esc(curto)}</button>`).join('') : '⚠ ' + esc(falta);
+  if (b._faltaDica._html !== html) b._faltaDica.innerHTML = b._faltaDica._html = html;
+}
+// leva até o campo que falta (abre o "Mais opções" se ele estiver lá dentro) e pisca o bloco
+function irAoCampo(sel) {
+  const el = sel && $(sel); if (!el) return;
+  const form = el.closest('.formulario'), bloco = el.closest('.bloco') || el, m = $('main');
+  if (el.closest('.so-mais') && form && !form.classList.contains('mais')) $('.mais-opcoes', form)?.click();
+  m.scrollTo({ top: m.scrollTop + bloco.getBoundingClientRect().top - m.getBoundingClientRect().top - 24, behavior: 'smooth' });
+  if (el.matches('input, textarea')) el.focus({ preventScroll: true });
+  bloco.classList.remove('chamar-bloco'); void bloco.offsetWidth; bloco.classList.add('chamar-bloco');
 }
 document.addEventListener('click', e => {
+  const item = e.target.closest?.('.falta-item'); if (item) return void irAoCampo(item.dataset.campo);
   const b = e.target.closest?.('.travado'); if (!b) return;
   e.preventDefault(); e.stopImmediatePropagation();
   const d = b._faltaDica; if (!d) return;
   d.classList.remove('chamar'); void d.offsetWidth; d.classList.add('chamar');
+  if (b._pendencias) irAoCampo(b._pendencias[0]?.[1]);
 }, true);
 
 /* ================= BIBLIOTECA DE FONTES ================= */
@@ -3636,7 +3877,7 @@ const F = (() => {
   return { desenhar };
 })();
 
-/* ---------- bloco "Legenda": fonte, posição (arrastando a prévia) e tamanho ---------- */
+/* ---------- bloco "Legenda": no formulário só o resumo; "Mudar legenda" abre a janela com fonte, tema, cores, posição e tamanho ---------- */
 // valor() → { ativa, fonte, y (px da saída; null = padrão), tamanho (%) }
 function criarLegenda(alvo, { orientacao, video, tutorial = false, aoMudar = () => {} }) {
   const PADRAO_Y = tutorial ? { vertical: 1500, horizontal: 1000 } : { vertical: 1440, horizontal: 870 };
@@ -3650,7 +3891,16 @@ function criarLegenda(alvo, { orientacao, video, tutorial = false, aoMudar = () 
     return t;
   };
   alvo.innerHTML = `
-    <div class="leg-config">
+    <div class="leg-resumo">
+      <div class="leg-amostra"><div class="leg-texto"></div></div>
+      <div class="leg-resumo-txt"><b></b><small></small><div class="aviso"></div></div>
+      <button class="botao fantasma leg-abrir" type="button">Mudar legenda</button>
+    </div>`;
+  // a janela fica no body: dentro da tela, a animação de entrada prenderia o "position: fixed"
+  const jan = document.createElement('div'); jan.className = 'modal escondido leg-janela';
+  jan.innerHTML = `<div class="painel-edicao" role="dialog" aria-modal="true" aria-label="Legenda">
+    <h2>Legenda</h2>
+    <div class="leg-rolagem"><div class="leg-config">
       <div class="leg-previa-col">
         <div class="leg-moldura"><div class="leg-tela">
           <div class="leg-vazio"><span>seu vídeo aqui</span></div>
@@ -3693,8 +3943,29 @@ function criarLegenda(alvo, { orientacao, video, tutorial = false, aoMudar = () 
           <div class="aviso leg-aviso"></div>
         </div>
       </div>
-    </div>`;
-  const q = s => $(s, alvo);
+    </div></div>
+    <div class="leg-fim"><button class="botao leg-pronto" type="button">Pronto</button></div>
+  </div>`;
+  document.body.append(jan);
+  const q = s => $(s, jan);
+  const abrirJanela = () => { jan.classList.remove('escondido'); desenhar(); q('.leg-pronto').focus(); };
+  const fecharJanela = () => { if (jan.classList.contains('escondido')) return; jan.classList.add('escondido'); $('.leg-abrir', alvo).focus({ preventScroll: true }); };
+  $('.leg-abrir', alvo).onclick = abrirJanela;
+  q('.leg-pronto').onclick = fecharJanela;
+  jan.addEventListener('mousedown', e => { if (e.target === jan) fecharJanela(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharJanela(); });
+  // o que muda na janela conta como mudança do formulário (o rascunho escuta o formulário)
+  const avisarMudou = aoMudar; aoMudar = () => { avisarMudou(); alvo.dispatchEvent(new Event('change', { bubbles: true })); };
+  function desenharResumo(aviso) {
+    const t = temaAtual(), am = $('.leg-amostra .leg-texto', alvo), ori = orientacao(), y = yAtual();
+    Object.assign(am.style, { fontFamily: `'${familiaCss(st.fonte || '')}'`, fontSize: 30 * st.tamanho / 100 + 'px', webkitTextStrokeWidth: 7 * st.tamanho / 100 + 'px' });
+    vestirLegenda(am, t, 'VAI LÁ', 0);
+    $('.leg-amostra', alvo).classList.toggle('desligada', !st.ativa);
+    const f = FONTES.find(x => x.arquivo === st.fonte), lugar = PRESETS[ori].find(([, v]) => (v ?? PADRAO_Y[ori]) === y)?.[0].replace(' (padrão)', '') || `altura ${y} px`;
+    $('.leg-resumo-txt b', alvo).textContent = st.ativa ? `${f ? nomeBonito(f) : 'Fonte padrão'} · ${TEMAS[st.tema]?.nome || 'Clássico'}` : 'Sem legenda';
+    $('.leg-resumo-txt small', alvo).textContent = st.ativa ? `Posição: ${lugar.toLowerCase()} · Tamanho: ${st.tamanho}%${Object.keys(st.mud).length ? ' · cores mudadas' : ''}` : 'O vídeo sai sem a fala escrita na tela.';
+    $('.leg-resumo-txt .aviso', alvo).innerHTML = aviso;
+  }
   const moldura = q('.leg-moldura'), tela = q('.leg-tela');
   const dims = () => orientacao() === 'horizontal' ? [1920, 1080] : [1080, 1920];
   const yAtual = () => st.y ?? PADRAO_Y[orientacao()];
@@ -3706,7 +3977,7 @@ function criarLegenda(alvo, { orientacao, video, tutorial = false, aoMudar = () 
         <span class="aa" style="font-family:'${familiaCss(f.arquivo)}'">PASSOU</span>
         <small>${esc(nomeBonito(f))}</small>
       </button>`).join('');
-    $$('.fonte-op', alvo).forEach(b => b.onclick = () => { st.fonte = b.dataset.f; desenharFontes(); desenharTemas(); desenhar(); aoMudar(); });
+    $$('.fonte-op', jan).forEach(b => b.onclick = () => { st.fonte = b.dataset.f; desenharFontes(); desenharTemas(); desenhar(); aoMudar(); });
   }
 
   // temas: cartões com a amostra de cada um (na fonte escolhida)
@@ -3718,18 +3989,18 @@ function criarLegenda(alvo, { orientacao, video, tutorial = false, aoMudar = () 
         <div class="mini"><div class="leg-texto ${t.estilo === 'caixa' ? 'caixa' : ''}" style="font-family:${fam}; color:${t.cor}; -webkit-text-stroke-color:${t.contorno}; ${st.maiusculas ? '' : 'text-transform:none'}">${htmlLegenda('VAI LÁ', { ...t, maiusculas: st.maiusculas })}</div></div>
         <small>${esc(t.nome)}</small>
       </button>`).join('');
-    $$('.tema-op', alvo).forEach(b => b.onclick = () => { st.tema = b.dataset.t; st.mud = {}; desenharTemas(); desenharCores(); desenhar(); aoMudar(); });
+    $$('.tema-op', jan).forEach(b => b.onclick = () => { st.tema = b.dataset.t; st.mud = {}; desenharTemas(); desenharCores(); desenhar(); aoMudar(); });
   }
   // jeito de destacar + campos de cor (só redesenha quando muda o tema/estilo, para não fechar o seletor de cor)
   function desenharCores() {
     const t = temaAtual();
     q('.leg-estilo').innerHTML = ESTILOS_LEG.map(([v, nome]) => `<button class="chip ${t.estilo === v ? 'sel' : ''}" data-v="${v}">${nome}</button>`).join('');
-    $$('.leg-estilo .chip', alvo).forEach(c => c.onclick = () => { st.mud.estilo = c.dataset.v; desenharCores(); desenhar(); aoMudar(); });
+    $$('.leg-estilo .chip', jan).forEach(c => c.onclick = () => { st.mud.estilo = c.dataset.v; desenharCores(); desenhar(); aoMudar(); });
     const campos = [['cor', 'Texto'], ...(t.estilo === 'simples' ? [] : [['destaque', t.estilo === 'caixa' ? 'Caixa' : 'Palavra falada']]),
       ...(t.estilo === 'caixa' ? [['caixaTexto', 'Letra na caixa']] : []), ['contorno', 'Contorno']];
     q('.leg-cores').innerHTML = campos.map(([k, nome]) => `
       <label class="cor-campo"><input type="color" data-k="${k}" value="${t[k].toLowerCase()}"><span>${nome}<br><code>${t[k]}</code></span></label>`).join('');
-    $$('.leg-cores input', alvo).forEach(inp => {
+    $$('.leg-cores input', jan).forEach(inp => {
       inp.oninput = () => { st.mud[inp.dataset.k] = inp.value.toUpperCase(); inp.parentElement.querySelector('code').textContent = inp.value.toUpperCase(); desenhar(); };
       inp.onchange = () => { desenharCores(); aoMudar(); };
     });
@@ -3789,7 +4060,7 @@ function criarLegenda(alvo, { orientacao, video, tutorial = false, aoMudar = () 
     q('.leg-y-txt').textContent = `y = ${y} px`;
     q('.leg-tam-txt').textContent = st.tamanho + '%';
     q('.leg-pos').innerHTML = PRESETS[ori].map(([nome, v]) => `<button class="chip ${(v ?? PADRAO_Y[ori]) === y ? 'sel' : ''}" data-y="${v ?? ''}">${nome}</button>`).join('');
-    $$('.leg-pos .chip', alvo).forEach(c => c.onclick = () => { st.y = c.dataset.y ? +c.dataset.y : null; desenhar(); aoMudar(); });
+    $$('.leg-pos .chip', jan).forEach(c => c.onclick = () => { st.y = c.dataset.y ? +c.dataset.y : null; desenhar(); aoMudar(); });
 
     // avisos
     const meia = px * 0.6, av = [];
@@ -3798,7 +4069,8 @@ function criarLegenda(alvo, { orientacao, video, tutorial = false, aoMudar = () 
       if (y + meia > H - 350) av.push('Muito embaixo: a descrição e os botões do Instagram/TikTok cobrem a legenda.');
     } else if (y + meia > H - 90) av.push('Muito embaixo: a barra do player do YouTube pode cobrir a legenda.');
     if (Math.abs(y - CARIMBO_Y[ori]) < (ori === 'horizontal' ? 110 : 150)) av.push('Na mesma altura dos textos que pulam: nesses momentos um fica por cima do outro.');
-    q('.leg-aviso').innerHTML = st.ativa ? av.map(a => '⚠ ' + a).join('<br>') : '';
+    const aviso = st.ativa ? av.map(a => '⚠ ' + a).join('<br>') : '';
+    q('.leg-aviso').innerHTML = aviso; desenharResumo(aviso);
   }
 
   // arrastar na prévia
@@ -3813,16 +4085,16 @@ function criarLegenda(alvo, { orientacao, video, tutorial = false, aoMudar = () 
   moldura.onpointerup = moldura.onpointercancel = () => { if (arrastando) { arrastando = false; aoMudar(); } };
   q('.leg-y').oninput = e => { st.y = +e.target.value; desenhar(); };
   q('.leg-tam').oninput = e => { st.tamanho = +e.target.value; desenhar(); };
-  $$('.leg-ativa .chip', alvo).forEach(c => c.onclick = () => {
+  $$('.leg-ativa .chip', jan).forEach(c => c.onclick = () => {
     st.ativa = c.dataset.v === 'sim';
-    $$('.leg-ativa .chip', alvo).forEach(o => o.classList.toggle('sel', o === c));
+    $$('.leg-ativa .chip', jan).forEach(o => o.classList.toggle('sel', o === c));
     desenhar(); aoMudar();
   });
-  q('.ver-bib').onclick = () => irPara('fontes');
+  q('.ver-bib').onclick = () => { fecharJanela(); irPara('fontes'); };
   q('.leg-reset').onclick = () => { st.mud = {}; desenharCores(); desenhar(); aoMudar(); };
-  $$('.leg-letras .chip', alvo).forEach(c => c.onclick = () => {
+  $$('.leg-letras .chip', jan).forEach(c => c.onclick = () => {
     st.maiusculas = c.dataset.v === 'sim';
-    $$('.leg-letras .chip', alvo).forEach(o => o.classList.toggle('sel', o === c));
+    $$('.leg-letras .chip', jan).forEach(o => o.classList.toggle('sel', o === c));
     desenharTemas(); desenhar(); aoMudar();
   });
   desenharFontes(); desenharTemas(); desenharCores(); desenhar();
@@ -3837,15 +4109,15 @@ function criarLegenda(alvo, { orientacao, video, tutorial = false, aoMudar = () 
       if (+c.tamanho) { st.tamanho = Math.round(Math.min(140, Math.max(70, +c.tamanho))); q('.leg-tam').value = st.tamanho; }
       if (c.y !== undefined) st.y = c.y === null ? null : +c.y || null;
       if (typeof c.ativa === 'boolean') st.ativa = c.ativa;
-      $$('.leg-ativa .chip', alvo).forEach(o => o.classList.toggle('sel', o.dataset.v === (st.ativa ? 'sim' : 'nao')));
-      $$('.leg-letras .chip', alvo).forEach(o => o.classList.toggle('sel', o.dataset.v === (st.maiusculas ? 'sim' : 'nao')));
+      $$('.leg-ativa .chip', jan).forEach(o => o.classList.toggle('sel', o.dataset.v === (st.ativa ? 'sim' : 'nao')));
+      $$('.leg-letras .chip', jan).forEach(o => o.classList.toggle('sel', o.dataset.v === (st.maiusculas ? 'sim' : 'nao')));
       desenharFontes(); desenharTemas(); desenharCores(); desenhar(); aoMudar();
     },
     limpar() {
       Object.assign(st, { ativa: true, fonte: fontePadrao()?.arquivo || null, y: null, tamanho: 100, tema: TEMA_PADRAO, mud: {}, maiusculas: true });
       q('.leg-tam').value = 100;
-      $$('.leg-ativa .chip', alvo).forEach(o => o.classList.toggle('sel', o.dataset.v === 'sim'));
-      $$('.leg-letras .chip', alvo).forEach(o => o.classList.toggle('sel', o.dataset.v === 'sim'));
+      $$('.leg-ativa .chip', jan).forEach(o => o.classList.toggle('sel', o.dataset.v === 'sim'));
+      $$('.leg-letras .chip', jan).forEach(o => o.classList.toggle('sel', o.dataset.v === 'sim'));
       desenharFontes(); desenharTemas(); desenharCores(); desenhar();
     },
   };
@@ -3943,7 +4215,7 @@ const N = (() => {
       limpar() { $('#n-recorte-usar').checked = false; $('#n-recorte-editor').classList.add('escondido'); escolherUnico($('#n-recorte-prop'), 'saida'); escolherUnico($('#n-recorte-encaixe'), 'cortar'); Object.assign(r, { x: 0.3, y: 0.1, w: 0.4, h: 0.8 }); carregar(); },
     };
   })();
-  const narr = criarNarracao($('#n-soltar-audio'), $('#n-lista-audio'), validar);
+  const narr = criarNarracao($('#n-soltar-audio'), $('#n-lista-audio'), validar, () => ({ para: 'novo', titulo: $('#n-titulo').value.trim() }));
   previaPasta($('#n-titulo'), $('#n-pasta'), validar);
   $('#n-roteiro').oninput = validar;
   ligarOpcoes($('#n-formato'), v => {
@@ -3951,20 +4223,20 @@ const N = (() => {
     const comNarr = v === 'video-narracao';
     $('#n-bloco-narracao').classList.toggle('escondido', !comNarr);
     $('#n-bloco-enxugar').classList.toggle('escondido', v !== 'somente-video');
-    $('#n-num-legenda').textContent = comNarr ? '6' : '5';
-    $('#n-num-roteiro').textContent = comNarr ? '7' : '6';
+    $('#n-num-roteiro').textContent = comNarr ? '6' : '5';
+    $('#n-num-legenda').textContent = comNarr ? '7' : '6';
     { const g = $('#n-musica'), m = $('#n-modelo .chip.sel')?.dataset.musica; escolherUnico(g, m && $(`.chip[data-v="${CSS.escape(m)}"]`, g) ? m : comNarr && $('.chip[data-v="tensao"]', g) ? 'tensao' : ''); } // padrão aprovado (ou a do modelo)
     validar();
   });
-  function faltando() {
-    if (!slug($('#n-titulo').value)) return 'Dê um nome para o vídeo.';
-    if (!formato) return 'Escolha o formato da edição.';
-    if (!videos.itens.length) return 'Anexe pelo menos um vídeo.';
-    if (formato === 'video-narracao' && !narr.item) return 'Anexe a narração.';
-    if (!$('#n-roteiro').value.trim()) return 'Escreva o roteiro.';
-    return null;
-  }
-  const botao = prepararBotao(form, faltando);
+  const pendencias = () => [
+    !slug($('#n-titulo').value) && ['Dê um nome para o vídeo.', '#n-titulo', 'nome'],
+    !formato && ['Escolha o formato da edição.', '#n-formato', 'formato'],
+    !videos.itens.length && ['Anexe pelo menos um vídeo.', '#n-soltar-video', 'vídeo'],
+    formato === 'video-narracao' && !narr.item && ['Anexe a narração.', '#n-soltar-audio', 'narração'],
+    !$('#n-roteiro').value.trim() && ['Escreva o roteiro.', '#n-roteiro', 'roteiro'],
+  ].filter(Boolean);
+  const faltando = () => pendencias()[0]?.[0] || null;
+  const botao = prepararBotao(form, pendencias);
   $('.enviar', form).onclick = () => {
     const f = faltando(); if (f) return void ($('.erro-msg', form).textContent = f);
     enviarPedido(form, {
@@ -3978,11 +4250,12 @@ const N = (() => {
     }, videos.itens, formato === 'video-narracao' ? narr.item : null, [], [], wc.item);
   };
   return {
+    receberNarracao(arquivo) { $('#n-formato [data-v="video-narracao"]').click(); narr.receber(arquivo); irAoCampo('#n-bloco-narracao'); },
     limpar() {
       formato = null; videos.limpar(); narr.limpar();
       $('#n-titulo').value = ''; $('#n-roteiro').value = ''; $('#n-titulo').dispatchEvent(new Event('input'));
       $$('#n-formato .opcao, #n-plataformas .chip').forEach(o => o.classList.remove('sel'));
-      $('#n-bloco-narracao').classList.add('escondido'); $('#n-num-legenda').textContent = '5'; $('#n-num-roteiro').textContent = '6';
+      $('#n-bloco-narracao').classList.add('escondido'); $('#n-num-roteiro').textContent = '5'; $('#n-num-legenda').textContent = '6';
       ori.escolher('vertical'); leg.limpar(); rc.limpar(); wc.limpar(); escolherUnico($('#n-fundo'), ''); escolherUnico($('#n-rosto'), '');
       escolherUnico($('#n-musica'), ''); escolherUnico($('#n-modelo'), ''); $('#n-modelo-desc').classList.add('escondido'); escolherUnico($('#n-enxugar'), 'nao'); $('#n-bloco-enxugar').classList.add('escondido'); validar();
     },
@@ -3998,7 +4271,7 @@ const T = (() => {
   const videos = criarListaVideos($('#t-soltar-video'), $('#t-lista-videos'), { tutorial: true, aoMudar: () => { validar(); wc?.desenhar(); } });
   const wc = criarWebcam($('#t-webcam'), { orientacao: () => ori.valor, video: () => videos.itens[0] });
   leg = criarLegenda($('#t-legenda'), { orientacao: () => ori.valor, video: () => videos.itens[0], tutorial: true });
-  const narr = criarNarracao($('#t-soltar-audio'), $('#t-lista-audio'), validar);
+  const narr = criarNarracao($('#t-soltar-audio'), $('#t-lista-audio'), validar, () => ({ para: 'tutorial', titulo: $('#t-titulo').value.trim() }));
   previaPasta($('#t-titulo'), $('#t-pasta'), validar);
   $('#t-roteiro').oninput = validar;
   ligarOpcoes($('#t-fala'), v => {
@@ -4028,15 +4301,15 @@ const T = (() => {
   for (let i = 0; i < 3; i++) addPasso();
   const listaPassos = () => $$('input', passos).map(i => i.value.trim()).filter(Boolean);
 
-  function faltando() {
-    if (!slug($('#t-titulo').value)) return 'Dê um título para o tutorial.';
-    if (!videos.itens.length) return 'Anexe pelo menos uma gravação de tela.';
-    if (!fala) return 'Diga de onde sai a fala do tutorial.';
-    if (fala === 'narracao' && !narr.item) return 'Anexe a narração.';
-    if (!listaPassos().length && !$('#t-roteiro').value.trim()) return 'Escreva os passos ou o roteiro.';
-    return null;
-  }
-  const botao = prepararBotao(form, faltando);
+  const pendencias = () => [
+    !slug($('#t-titulo').value) && ['Dê um título para o tutorial.', '#t-titulo', 'título'],
+    !videos.itens.length && ['Anexe pelo menos uma gravação de tela.', '#t-soltar-video', 'gravação'],
+    !fala && ['Diga de onde sai a fala do tutorial.', '#t-fala', 'fala'],
+    fala === 'narracao' && !narr.item && ['Anexe a narração.', '#t-soltar-audio', 'narração'],
+    !listaPassos().length && !$('#t-roteiro').value.trim() && ['Escreva os passos ou o roteiro.', '#t-passos', 'passos ou roteiro'],
+  ].filter(Boolean);
+  const faltando = () => pendencias()[0]?.[0] || null;
+  const botao = prepararBotao(form, pendencias);
   $('.enviar', form).onclick = () => {
     const f = faltando(); if (f) return void ($('.erro-msg', form).textContent = f);
     enviarPedido(form, {
@@ -4048,6 +4321,7 @@ const T = (() => {
     }, videos.itens, fala === 'narracao' ? narr.item : null, [], [], wc.item);
   };
   return {
+    receberNarracao(arquivo) { $('#t-fala [data-v="narracao"]').click(); narr.receber(arquivo); irAoCampo('#t-fala'); },
     limpar() {
       fala = null; videos.limpar(); narr.limpar(); wc.limpar();
       $('#t-titulo').value = ''; $('#t-roteiro').value = ''; $('#t-titulo').dispatchEvent(new Event('input'));
@@ -4090,7 +4364,7 @@ const AN = (() => {
   let wc = null; // webcam por cima
   const ori = ligarOrientacao($('#a-orientacao'), $('#a-plataformas'), () => { validar(); wc?.desenhar(); });
   wc = criarWebcam($('#a-webcam'), { orientacao: () => ori.valor });
-  const narr = criarNarracao($('#a-soltar-audio'), $('#a-lista-audio'), validar);
+  const narr = criarNarracao($('#a-soltar-audio'), $('#a-lista-audio'), validar, () => ({ para: 'animado', titulo: $('#a-titulo').value.trim(), texto: $('#a-roteiro').value, personagens: fala === 'personagens' }));
   leg = criarLegenda($('#a-legenda'), { orientacao: () => ori.valor, video: () => null });
   previaPasta($('#a-titulo'), $('#a-pasta'), validar);
   $('#a-roteiro').oninput = validar;
@@ -4114,7 +4388,7 @@ const AN = (() => {
   // estilos novos do motor (ex.: criados no "Importar biblioteca" ou clonados da área YouTube) que ainda não têm cartão nesta tela.
   // Roda ao abrir o programa e toda vez que a tela do Vídeo animado é aberta (o estilo pode ter sido criado com o programa aberto).
   async function atualizarEstilos() {
-    try { const d = await (await fetch('/api/visuais')).json(); adicionarEstilos(d.estilos || {}, d.excluidos || []); } catch {}
+    try { const d = await (await fetch('/api/visuais')).json(); if (d.paletas && Object.keys(d.paletas).join() !== Object.keys(PALETAS).join()) { PALETAS = d.paletas; desenharPaletas(); } adicionarEstilos(d.estilos || {}, d.excluidos || []); } catch {}
   }
   // excluidos = estilos que o usuário excluiu em Estilos de vídeo: o cartão fica escondido (não é apagado: a biblioteca usa a miniatura dele)
   function adicionarEstilos(estilosMotor, excluidos = []) {
@@ -4183,7 +4457,7 @@ const AN = (() => {
   // transição: '' = a do estilo
   function desenharTransicoes() {
     const g = $('#a-transicao');
-    g.innerHTML = `<button class="chip ${!transicao ? 'sel' : ''}" data-v="" title="${estilo === 'livre' ? 'O Claude escolhe (ou usa as que você pedir no roteiro)' : 'A transição que combina com o estilo'}">${estilo === 'livre' ? 'Automática' : 'Do estilo'}</button>` +
+    g.innerHTML = `<button class="chip ${!transicao ? 'sel' : ''}" data-v="" title="${estilo === 'livre' ? `O ${nomeIA()} escolhe (ou usa as que você pedir no roteiro)` : 'A transição que combina com o estilo'}">${estilo === 'livre' ? 'Automática' : 'Do estilo'}</button>` +
       Object.entries(TRANSICOES).map(([id, x]) => `<button class="chip ${transicao === id ? 'sel' : ''}" data-v="${esc(id)}" title="${esc(x.desc)}">${esc(x.nome)}</button>`).join('');
     $$('.chip', g).forEach(c => c.onclick = () => { transicao = c.dataset.v; desenharTransicoes(); TR.marcar(transicao); });
   }
@@ -4244,14 +4518,17 @@ const AN = (() => {
     });
   }
 
-  function faltando() {
-    if (!slug($('#a-titulo').value)) return 'Dê um nome para o vídeo.';
-    if (!$('#a-roteiro').value.trim()) return 'Escreva o roteiro (ou pelo menos o assunto).';
-    if (fala === 'personagens') { const f = vozes.faltando(); if (f) return f; }
-    if (umAudio() && !narr.item) return 'Anexe a narração (ou escolha "Sem voz").';
-    return null;
-  }
-  const botao = prepararBotao(form, faltando);
+  const pendencias = () => {
+    const v = fala === 'personagens' ? vozes.faltando() : null; // já diz qual personagem está sem áudio
+    return [
+      !slug($('#a-titulo').value) && ['Dê um nome para o vídeo.', '#a-titulo', 'nome'],
+      !$('#a-roteiro').value.trim() && ['Escreva o roteiro (ou pelo menos o assunto).', '#a-roteiro', 'roteiro'],
+      v && [v, '#a-fala', v],
+      umAudio() && !narr.item && ['Anexe a narração (ou escolha "Sem voz").', '#a-fala', 'narração'],
+    ].filter(Boolean);
+  };
+  const faltando = () => pendencias()[0]?.[0] || null;
+  const botao = prepararBotao(form, pendencias);
   $('.enviar', form).onclick = () => {
     const f = faltando(); if (f) return void ($('.erro-msg', form).textContent = f);
     enviarPedido(form, {
@@ -4266,6 +4543,13 @@ const AN = (() => {
   };
   return {
     atualizarEstilos,
+    // narração feita no menu Gerar voz: com personagens = um áudio só, com todos (o programa já sabe quem fala pelo roteiro)
+    receberNarracao(arquivo, { texto = '', titulo = '', personagens = null } = {}) {
+      if (!$('#a-roteiro').value.trim() && texto) { $('#a-roteiro').value = texto; $('#a-roteiro').dispatchEvent(new Event('input')); }
+      if (!$('#a-titulo').value.trim() && titulo) { $('#a-titulo').value = titulo; $('#a-titulo').dispatchEvent(new Event('input')); }
+      if (personagens) vozes.porRascunho({ modo: 'juntas', lista: personagens.map((p, i) => ({ nome: p.nome, cor: p.id.startsWith('narra') ? '#FFFFFF' : ['#FFE500', '#FF5C8A', '#00D1FF', '#22F23C', '#FF8A3D', '#B98CFF', '#3AD6C5', '#FF4D4D'][i % 8] })) });
+      $(`#a-fala [data-v="${personagens ? 'personagens' : 'narracao'}"]`).click(); narr.receber(arquivo); irAoCampo('#a-fala');
+    },
     lerRascunho: () => ({ estilo, momentos: momentos.filter((m) => m.texto.trim()), ...(fala === 'personagens' ? { vozes: vozes.lerRascunho() } : {}) }),
     porRascunho(x) {
       if (x.estilo && x.estilo !== estilo && $(`#a-estilo .estilo-op[data-e="${CSS.escape(x.estilo)}"]:not(.escondido)`)) escolherEstilo(x.estilo);
@@ -4301,22 +4585,6 @@ const AN = (() => {
       validar();
     },
   };
-})();
-// Vídeo animado: o essencial aparece sempre; o resto abre em "Mais opções" (lembrado). Fechado, o botão mostra o que está escolhido.
-(() => {
-  const form = $('#tela-animado .formulario'), b = $('#a-mais');
-  const nome = (g) => $('.chip.sel', $(g))?.textContent.replace(/[▶✓]/g, '').trim() || '';
-  function resumo() {
-    if (form.classList.contains('mais')) { $('#a-mais-resumo').textContent = 'Clique para esconder'; return; }
-    $('#a-mais-resumo').textContent = [`Transição: ${nome('#a-transicao') || 'a do estilo'}`, $('#a-bloco-cores').classList.contains('escondido') ? '' : `Cores: ${$('#a-visual .paleta.sel small')?.textContent || 'padrão'}`,
-      `Duração: ${nome('#a-duracao').toLowerCase()}`, `Música: ${nome('#a-musica').toLowerCase() || 'nenhuma'}`, `3D: ${nome('#a-tres').toLowerCase()}`,
-      $('#a-lista-ap').children.length ? 'com personagem' : '', $('#a-webcam .arquivo') ? 'com webcam' : ''].filter(Boolean).join(' · ');
-  }
-  function abrir(sim) { form.classList.toggle('mais', sim); b.setAttribute('aria-expanded', sim); try { localStorage.setItem('volktra-animado-mais', sim ? '1' : '0'); } catch {} resumo(); }
-  b.onclick = () => abrir(!form.classList.contains('mais'));
-  let sim = false; try { sim = localStorage.getItem('volktra-animado-mais') === '1'; } catch {}
-  abrir(sim);
-  let timer = null; new MutationObserver(() => { clearTimeout(timer); timer = setTimeout(resumo, 80); }).observe($('.form-grade', form), { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
 })();
 function limparTudo() { for (const f of $$('.formulario')) f._envioParado = null; N.limpar(); T.limpar(); AN.limpar(); if (typeof CT !== 'undefined') CT.limpar(); if (typeof KR !== 'undefined') KR.limpar(); }
 
@@ -4849,9 +5117,9 @@ const B = (() => {
       return `<div class="cartao">
         <span class="status ${p.status === 'baixando' ? 'editando' : p.status === 'erro-download' ? 'erro' : p.status}">${rotulo}</span>
         <h3>${esc(p.estilo?.nome || p.titulo)}</h3>
-        <div class="meta">${esc(p.pasta)}<br>${p.origem ? `🧬 Clonado do YouTube${p.origem.canal ? ' · ' + esc(p.origem.canal) : ''}` : p.baseDe ? `Variação de ${esc(p.baseDe)}` : p.doPrompt ? '✨ Criado por descrição' : p.videos.length + ' vídeo(s) de exemplo'} · ${new Date(p.criadoEm).toLocaleDateString('pt-BR')}${p.estilo?.id ? `<br>Estilo no Vídeo animado: <b>${esc(p.estilo.nome || p.estilo.id)}</b>` : ''}</div>
+        <div class="meta">${esc(p.pasta)}<br>${p.origem ? `🧬 Clonado do YouTube${p.origem.canal ? ' · ' + esc(p.origem.canal) : ''}` : p.baseDe ? `Variação de ${esc(p.baseDe)}` : p.doPrompt ? '✨ Criado por descrição' : qtd(p.videos.length, 'vídeo de exemplo', 'vídeos de exemplo')} · ${new Date(p.criadoEm).toLocaleDateString('pt-BR')}${p.estilo?.id ? `<br>Estilo no Vídeo animado: <b>${esc(p.estilo.nome || p.estilo.id)}</b>` : ''}</div>
         ${p.estilo?.descricao ? `<div class="meta">${esc(p.estilo.descricao)}</div>` : ''}
-        ${p.status === 'baixando' ? `<div class="andamento"><div class="girando"></div><span>Baixando o vídeo de referência… ${p.baixando?.pct || 0}% (depois o Claude começa sozinho)</span></div>` : ''}
+        ${p.status === 'baixando' ? `<div class="andamento"><div class="girando"></div><span>Baixando o vídeo de referência… ${p.baixando?.pct || 0}% (depois o ${nomeIA()} começa sozinho)</span></div>` : ''}
         ${p.status === 'erro-download' ? `<div class="meta" style="color:var(--vermelho)">${esc(p.baixando?.erro || 'O download não terminou (o programa foi fechado no meio?). Clone de novo pela área YouTube.')}</div>` : ''}
         ${ocupado ? `<div class="andamento"><div class="girando"></div><span>${esc(resumirEtapa(p.ultimaEtapa || 'Começando…'))}</span></div>` : ''}
         <div class="botoes">${acoes.join('')}</div>
@@ -4975,7 +5243,7 @@ let atualizarMusicas = async () => {};
 const EB = (() => {
   const eb = { lista: [], timer: null, alvo: null, temPrevia: {} };
   const naTela = () => !!$('#tela-estilos')?.classList.contains('ativa');
-  const ORIGEM = { fabrica: 'Do programa', importado: 'Importado', clonado: '🧬 Clonado', variacao: 'Variação', descricao: '✨ Criado por descrição' };
+  const ORIGEM = { fabrica: 'Do programa', importado: 'Importado', clonado: '🧬 Clonado', variacao: 'Variação', descricao: '✨ Criado por descrição', pacote: '📦 Importado pronto' };
   // miniatura: a mesma do cartão do Vídeo animado (desenhada em CSS ou a foto); sem nenhuma = nome do estilo
   function mini(x) {
     const doAnimado = x.id && $(`#a-estilo .estilo-op[data-e="${CSS.escape(x.id)}"] .mini`);
@@ -5003,7 +5271,7 @@ const EB = (() => {
     // estilos excluídos: só uma linha no fim para trazer de volta
     trocarHtml($('#eb-excluidos'), !excluidos.length ? '' : `<span>🗑 Excluído${excluidos.length > 1 ? 's' : ''}:</span>` +
       excluidos.map(x => `<button class="chip" data-restaurar="${esc(x.id)}" title="Trazer este estilo de volta para a biblioteca e para o Vídeo animado">↺ ${esc(x.nome)}</button>`).join(''));
-    trocarHtml($('#eb-grade'), !itens.length ? '<div class="vazio">Nenhum estilo aqui ainda. Crie um em "Importar estilo de um vídeo" ou peça uma variação de um estilo do programa.</div>' : itens.map(x => {
+    trocarHtml($('#eb-grade'), !itens.length ? '<div class="vazio">Nenhum estilo aqui ainda. Importe um estilo pronto (.zip), crie um a partir de um vídeo ou peça uma variação de um estilo do programa.</div>' : itens.map(x => {
       const ocupado = x.status === 'editando' || x.status === 'na-fila';
       const st = ocupado ? (x.status === 'na-fila' && x.posicaoFila ? `Na fila (${x.posicaoFila}º)` : x.id ? 'Ajustando…' : 'Criando…') : x.status === 'erro' ? 'Parou' : ORIGEM[x.origem] || '';
       const acoes = [];
@@ -5023,6 +5291,7 @@ const EB = (() => {
         <span class="status ${ocupado ? 'editando' : x.status === 'erro' ? 'erro' : x.origem === 'fabrica' ? 'aguardando' : 'pronto'}">${esc(st)}</span>
         <h3>${esc(x.nome)}</h3>
         <div class="eb-desc">${esc(x.desc)}</div>
+        ${x.pacote ? `<div class="meta">Versão ${esc(x.pacote.versao)}${x.pacote.autor ? ' · feito por ' + esc(x.pacote.autor) : ''}</div>` : ''}
         ${x.baseDe && x.id ? `<div class="meta">Variação de ${esc(eb.lista.find(o => o.id === x.baseDe)?.nome || x.baseDe)}</div>` : ''}
         ${x.ajustes?.length ? `<ul class="eb-ajustes">${x.ajustes.slice(0, 3).map(a => `<li><b>${new Date(a.em).toLocaleDateString('pt-BR')}</b> ${esc(a.texto.slice(0, 110))}${a.texto.length > 110 ? '…' : ''}</li>`).join('')}</ul>` : ''}
         ${!x.exemplo && !temPrevia && !ocupado ? '<div class="meta">Sem vídeo de exemplo ainda (o próximo ajuste gera um).</div>' : ''}
@@ -5039,7 +5308,7 @@ const EB = (() => {
     if (b.dataset.previa) return x && abrirPrevia(x);
     if (b.dataset.excluir) {
       const e = eb.lista.find(o => (o.id || o.pasta) === b.dataset.excluir); if (!e) return;
-      excluirEstilo({ nome: e.nome, estilo: e.id, pasta: e.pasta, fabrica: e.origem === 'fabrica' });
+      excluirEstilo({ nome: e.nome, estilo: e.id, pasta: e.pasta, fabrica: e.origem === 'fabrica', pacote: e.origem === 'pacote' });
     }
     else if (b.dataset.usar) { irPara('animado'); AN.usarEstilo(b.dataset.usar); }
     else if (b.dataset.ajustar) abrirAjuste(x);
@@ -5110,6 +5379,52 @@ const EB = (() => {
   });
   $$('#eb-filtro .chip').forEach(c => c.onclick = () => { escolherUnico($('#eb-filtro'), c.dataset.v); reiniciarEntrada($('#eb-grade')); eb.carregar(); });
   $('#eb-importar').onclick = () => irPara('biblioteca');
+  // janela "Importar estilo pronto (.zip)" (motor\estilos.mjs)
+  const ep = { arquivo: null, envio: null };
+  const escolherZip = (f) => {
+    ep.arquivo = f && /\.zip$/i.test(f.name) ? f : null;
+    $('#ep-nome').textContent = ep.arquivo ? ep.arquivo.name : 'Clique ou arraste o .zip aqui';
+    $('#ep-erro').textContent = f && !ep.arquivo ? 'Escolha o arquivo .zip do estilo (sem extrair).' : '';
+    $('#ep-enviar').disabled = !ep.arquivo;
+  };
+  const fecharPacote = () => { ep.envio?.abort(); $('#m-estilo-pacote').classList.add('escondido'); };
+  $('#eb-pacote').onclick = () => { escolherZip(null); $('#ep-arquivo').value = ''; $('#ep-barra').classList.add('escondido'); $('#m-estilo-pacote').classList.remove('escondido'); };
+  $('#ep-soltar').onclick = () => $('#ep-arquivo').click();
+  $('#ep-soltar').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#ep-arquivo').click(); } };
+  $('#ep-arquivo').onchange = e => { if (e.target.files[0]) escolherZip(e.target.files[0]); };
+  for (const n of ['dragenter', 'dragover']) $('#ep-soltar').addEventListener(n, e => { e.preventDefault(); $('#ep-soltar').classList.add('por-cima'); });
+  for (const n of ['dragleave', 'drop']) $('#ep-soltar').addEventListener(n, e => { e.preventDefault(); $('#ep-soltar').classList.remove('por-cima'); });
+  $('#ep-soltar').addEventListener('drop', e => escolherZip(e.dataTransfer?.files?.[0]));
+  $('#ep-cancelar').onclick = fecharPacote;
+  document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !ep.envio && !$('#m-estilo-pacote').classList.contains('escondido')) fecharPacote(); });
+  const mandarZip = (trocar) => new Promise((ok, falha) => {
+    const x = ep.envio = new XMLHttpRequest(), barra = $('#ep-barra');
+    x.open('POST', '/api/estilos/importar-pacote' + (trocar ? '?trocar=1' : ''));
+    x.upload.onprogress = e => { if (e.lengthComputable) { barra.classList.remove('escondido'); barra.firstElementChild.style.width = (e.loaded / e.total * 100) + '%'; } };
+    x.onload = () => { let d = {}; try { d = JSON.parse(x.responseText); } catch {} ok({ status: x.status, d }); };
+    x.onerror = () => falha(new Error('Sem conexão com o VolktraEditor. Feche esta janela, espere uns 30 segundos e abra de novo pelo atalho.'));
+    x.onabort = () => ok(null);
+    x.send(ep.arquivo);
+  });
+  $('#ep-enviar').onclick = async () => {
+    const btn = $('#ep-enviar'); btn.disabled = true; btn.textContent = 'Importando…'; $('#ep-erro').textContent = '';
+    try {
+      let r = await mandarZip(false);
+      if (r?.status === 409 && r.d.existe) {
+        const e = r.d.existe;
+        if (!await confirmar(`O estilo "${e.nome}" já está instalado. Trocar pelo do arquivo?\n\nInstalado: versão ${e.antes || '?'}. No arquivo: versão ${e.versao}. O de agora vai para a Lixeira.`, { ok: 'Trocar' })) return;
+        r = await mandarZip(true);
+      }
+      if (!r) return;
+      if (r.status === 404 && !r.d.erro) throw new Error('O programa aberto é de uma versão anterior. Feche a janela, espere uns 30 segundos e abra de novo pelo atalho; depois tente de novo.');
+      if (r.status >= 300) throw new Error(r.d.erro || 'Não consegui importar esse estilo.');
+      $('#m-estilo-pacote').classList.add('escondido');
+      escolherUnico($('#eb-filtro'), 'meus');
+      await Promise.all([eb.carregar(), AN.atualizarEstilos?.()]);
+      avisar(`Estilo "${r.d.nome}" importado. Ele já aparece aqui e na escolha de estilo do Vídeo animado.`);
+    } catch (e) { $('#ep-erro').textContent = e.message; }
+    finally { ep.envio = null; btn.textContent = 'Importar'; btn.disabled = !ep.arquivo; $('#ep-barra').classList.add('escondido'); }
+  };
   // janela "Criar estilo novo" (só pela descrição)
   $('#eb-novo').onclick = () => {
     $('#en-erro').textContent = '';
@@ -5234,9 +5549,9 @@ function desenharLista() {
       else if (p.status === 'revisar') acoes.push(`<button class="botao" onclick="RV.abrir('${p.id}')">✂ Revisar cortes (${p.revisao.sugeridos - p.revisao.gerados})</button>`);
       if (ocupado) {}
       else if (p.editado && temPecas(p)) acoes.push(`<button class="botao" onclick="abrirPecas('${p.id}')">${p.tipo === 'cortes' ? '▶ Ver cortes' : '🖼 Ver slides'} (${p.pecas.length})</button>`,
-        ...(p.tipo === 'cortes' && p.revisao && p.status !== 'revisar' ? [`<button class="botao fantasma" onclick="RV.abrir('${p.id}')" title="Ajustar começo e fim dos cortes e gerar de novo (sem o Claude)">✂ Revisar</button>`] : []),
+        ...(p.tipo === 'cortes' && p.revisao && p.status !== 'revisar' ? [`<button class="botao fantasma" onclick="RV.abrir('${p.id}')" title="Ajustar começo e fim dos cortes e gerar de novo (sem o ${nomeIA()})">✂ Revisar</button>`] : []),
         `<button class="botao fantasma" onclick="abrirEdicao('${p.id}')" title="Pedir um ajuste ou só conferir se está ok">Editar / ajustar</button>`);
-      else if (p.editado) acoes.push(`<button class="botao" onclick="assistir('${p.id}', '${p.orientacao}')">▶ Assistir</button>`, ...(p.formato === 'animado' || p.tipo === 'animado' ? [`<button class="botao fantasma" onclick="CE.abrir('${p.id}')" title="Linha do tempo das cenas: mudar textos, tempos e ordem, ver antes de gerar; só o que mudou é desenhado de novo">🎬 Editor de cenas</button>`] : []), ...(['somente-video', 'video-narracao'].includes(p.formato) ? [`<button class="botao fantasma" onclick="ED.abrir('${p.id}')" title="Cortar, mover textos, trocar palavra da legenda, zoom: prévia na hora, sem o Claude">🎬 Editor</button>`] : []), `<button class="botao fantasma" onclick="abrirEdicao('${p.id}')" title="Pedir um ajuste ou só conferir se está ok">Editar / ajustar</button>`, `<button class="botao fantasma" onclick="irPara('thumb'); TH.abrir('${p.id}')" title="Fazer a thumbnail com um quadro deste vídeo">🖼 ${p.thumb ? 'Thumb ✔' : 'Thumbnail'}</button>`);
+      else if (p.editado) acoes.push(`<button class="botao" onclick="assistir('${p.id}', '${p.orientacao}')">▶ Assistir</button>`, ...(p.formato === 'animado' || p.tipo === 'animado' ? [`<button class="botao fantasma" onclick="CE.abrir('${p.id}')" title="Linha do tempo das cenas: mudar textos, tempos e ordem, ver antes de gerar; só o que mudou é desenhado de novo">🎬 Editor de cenas</button>`] : []), ...(['somente-video', 'video-narracao'].includes(p.formato) ? [`<button class="botao fantasma" onclick="ED.abrir('${p.id}')" title="Cortar, mover textos, trocar palavra da legenda, zoom: prévia na hora, sem o ${nomeIA()}">🎬 Editor</button>`] : []), `<button class="botao fantasma" onclick="abrirEdicao('${p.id}')" title="Pedir um ajuste ou só conferir se está ok">Editar / ajustar</button>`, `<button class="botao fantasma" onclick="irPara('thumb'); TH.abrir('${p.id}')" title="Fazer a thumbnail com um quadro deste vídeo">🖼 ${p.thumb ? 'Thumb ✔' : 'Thumbnail'}</button>`);
       else if (p.status === 'erro') acoes.push(`<button class="botao" onclick="abrirEdicao('${p.id}')">Ver o que houve</button>`);
       else if (p.temPedido && !['enviando', 'revisar'].includes(p.status)) acoes.push(`<button class="botao" onclick="editarAgora('${p.id}')">✨ Editar agora</button>`);
       // grade de 2 colunas: botão principal (verde) ocupa a linha toda; sobrou um secundário sozinho = ele também
@@ -5249,9 +5564,9 @@ function desenharLista() {
         <div class="cartao-mini"><span>${ICONE_FORMATO[p.formato] || '🎬'}</span>${p.miniatura ? `<img src="${esc(p.miniatura)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</div>
         <span class="status ${p.enviandoAgora ? 'editando' : p.status}">${p.enviandoAgora ? 'Enviando agora' : p.status === 'na-fila' && p.posicaoFila ? `Na fila (${p.posicaoFila}º)` : NOME_STATUS[p.status] || p.status}</span>
         <h3>${esc(p.titulo)}</h3>
-        <div class="meta">${p.pasta}<br>${p.formato ? NOME_FORMATO[p.formato] + ' · ' : ''}${p.tipo === 'carrossel' ? '' : p.orientacao === 'horizontal' ? 'Horizontal 16:9 · ' : 'Vertical 9:16 · '}${p.tipo === 'cortes' ? (p.pecas.length ? p.pecas.length + ' corte(s)' : p.videos.length + ' vídeo(s) longo(s)') : p.tipo === 'carrossel' ? (p.pecas.length ? p.pecas.length + ' slide(s)' : 'post em imagens') : p.formato === 'animado' ? (p.materiais ? p.materiais + ' material(is)' : 'feito do zero') : p.videos.length + ' vídeo(s)'} · ${new Date(p.criadoEm).toLocaleDateString('pt-BR')}${p.perfilNome ? ` · ⭐ ${esc(p.perfilNome)}` : ''}</div>
+        <div class="meta">${p.pasta}<br>${p.formato ? NOME_FORMATO[p.formato] + ' · ' : ''}${p.tipo === 'carrossel' ? '' : p.orientacao === 'horizontal' ? 'Horizontal 16:9 · ' : 'Vertical 9:16 · '}${p.tipo === 'cortes' ? (p.pecas.length ? qtd(p.pecas.length, 'corte') : qtd(p.videos.length, 'vídeo longo', 'vídeos longos')) : p.tipo === 'carrossel' ? (p.pecas.length ? qtd(p.pecas.length, 'slide') : 'post em imagens') : p.formato === 'animado' ? (p.materiais ? qtd(p.materiais, 'material', 'materiais') : 'feito do zero') : qtd(p.videos.length, 'vídeo')} · ${new Date(p.criadoEm).toLocaleDateString('pt-BR')}${p.perfilNome ? ` · ⭐ ${esc(p.perfilNome)}` : ''}</div>
         ${p.aovivo ? `<div class="av-linha ${p.aovivo.status}"><span class="ponto-vivo"></span>${AV.resumo(p.aovivo)}</div>` : ''}
-        ${ocupado ? `<div class="andamento"><div class="girando"></div><span>${esc(resumirEtapa(p.ultimaEtapa || 'Começando…'))}</span></div>` : ''}
+        ${ocupado ? `<div class="andamento"><div class="girando"></div><span>${esc(textoMedido(p.andamento?.medido) || resumirEtapa(p.ultimaEtapa || 'Começando…'))}</span>${p.andamento?.geral != null ? `<b title="Estimativa da edição inteira">~${p.andamento.geral}%</b>` : ''}</div>` : ''}
         <div class="cartao-fim"><div class="botoes">${acoes.join('')}</div><div class="cartao-rodape">${rodape.join('')}</div></div>
       </div>`;
     }).join(''));
@@ -5305,15 +5620,15 @@ function excluirProjeto(id) {
 }
 // excluir um estilo (Estilos de vídeo / Importar biblioteca): some das listas e do Vídeo animado; a pasta projetos\estilo-* dele vai para a Lixeira.
 // Os vídeos já feitos com ele não mudam (o código do estilo fica no programa) e dá para trazer de volta no fim de Estilos de vídeo.
-function excluirEstilo({ nome, estilo, pasta, fabrica }) {
+function excluirEstilo({ nome, estilo, pasta, fabrica, pacote }) {
   const m = $('#m-excluir'), btn = $('#ex-confirmar');
   $('#ex-titulo').textContent = nome || estilo || pasta;
   $('#ex-opcoes').innerHTML = estilo ? `
     <p style="margin:0">O estilo some de <b>Estilos de vídeo</b> e da escolha de estilo do <b>Vídeo animado</b>.
       Os vídeos que você já fez com ele <b>não mudam</b>.</p>
-    ${pasta ? `<p class="dica" style="margin:4px 0 0">A pasta <code>projetos\\estilo-${esc(pasta)}</code> (vídeos de exemplo e a análise do Claude) vai para a <b>Lixeira do Windows</b>.</p>` : ''}
-    <p class="dica" style="margin:4px 0 0">Mudou de ideia? No fim de <b>Estilos de vídeo</b> aparece o botão para trazer ${fabrica ? 'ele' : 'o estilo'} de volta.</p>`
-    : `<p style="margin:0">Apaga a pasta <code>projetos\\estilo-${esc(pasta)}</code>: os vídeos enviados e o que o Claude já fez com eles.</p>
+    ${pasta ? `<p class="dica" style="margin:4px 0 0">A pasta <code>projetos\\estilo-${esc(pasta)}</code> (vídeos de exemplo e a análise do ${nomeIA()}) vai para a <b>Lixeira do Windows</b>.</p>` : ''}
+    ${pacote ? `<p class="dica" style="margin:4px 0 0">Refazer um vídeo desses só vai funcionar com o estilo instalado. Ele vai para a <b>Lixeira do Windows</b>; para voltar, importe o .zip de novo.</p>` : `<p class="dica" style="margin:4px 0 0">Mudou de ideia? No fim de <b>Estilos de vídeo</b> aparece o botão para trazer ${fabrica ? 'ele' : 'o estilo'} de volta.</p>`}`
+    : `<p style="margin:0">Apaga a pasta <code>projetos\\estilo-${esc(pasta)}</code>: os vídeos enviados e o que o ${nomeIA()} já fez com eles.</p>
     <p class="dica" style="margin:4px 0 0">Vai para a <b>Lixeira do Windows</b>: dá para recuperar de lá.</p>`;
   $('#ex-erro').textContent = '';
   btn.disabled = false; btn.textContent = 'Excluir';
@@ -5382,7 +5697,7 @@ async function abrirLimpeza() {
   const lista = plano.projetos.slice(0, 8).map(p => `<li><b>${esc(p.nome)}</b>${p.origem === 'exemplos' ? ' <small>(exemplo)</small>' : ''} — ${tamanho(p.bytes)}</li>`).join('')
     + (plano.projetos.length > 8 ? `<li>…e mais ${plano.projetos.length - 8}</li>` : '');
   corpo.innerHTML = `
-    <p style="margin:0;font-size:1.15em">Dá para liberar <b>${tamanho(plano.bytes)}</b> em ${plano.projetos.length} ${plano.projetos.length === 1 ? 'pasta' : 'pastas'}.</p>
+    <p style="margin:0;font-size:var(--letra-m)">Dá para liberar <b>${tamanho(plano.bytes)}</b> em ${plano.projetos.length} ${plano.projetos.length === 1 ? 'pasta' : 'pastas'}.</p>
     <ul style="margin:8px 0 0;padding-left:20px">${lista}</ul>
     <p class="dica" style="margin:8px 0 0">Apaga só o que o programa <b>refaz sozinho</b> (pasta <code>trabalho</code>: quadros da gravação, prévias, folhas de conferência, áudios e vídeos intermediários).
       <b>Não apaga</b> os vídeos prontos, os originais, as narrações, os cortes, as legendas nem as configurações.</p>
@@ -5394,7 +5709,7 @@ async function abrirLimpeza() {
     try {
       const d = await tarefa('limpar', 'Limpando…');
       btn.textContent = 'Pronto';
-      corpo.innerHTML = `<p style="margin:0;font-size:1.15em">✅ Liberou <b>${tamanho(d.liberados)}</b>.</p>`
+      corpo.innerHTML = `<p style="margin:0;font-size:var(--letra-m)">✅ Liberou <b>${tamanho(d.liberados)}</b>.</p>`
         + (d.falhas.length ? `<p class="dica" style="margin:6px 0 0">${d.falhas.length} ${d.falhas.length === 1 ? 'arquivo estava aberto' : 'arquivos estavam abertos'} em outro programa e ${d.falhas.length === 1 ? 'ficou' : 'ficaram'}: ${d.falhas.slice(0, 5).map(esc).join(', ')}${d.falhas.length > 5 ? '…' : ''}</p>` : '')
         + pulados(d.pulados);
       $('#lp-cancelar').textContent = 'Fechar';
@@ -5413,6 +5728,7 @@ const resumirEtapa = t => String(t).split('\n')[0].slice(0, 120);
 let INFO_CLAUDE = null; // GET /api/claude: a IA escolhida (Claude Code, Codex, Antigravity, Gemini CLI), as instaladas, modelos e esforços
 const textoSemIA = (I) => {
   const x = I?.ias?.[I.ia] || { nome: 'Claude Code', conta: 'conta Claude' };
+  if (x.soDesktop) return '⚠ Você tem o app Claude, mas o VolktraEditor usa o Claude Code, que é outro programa (a conta é a mesma). Abra o menu "Assistentes de IA" e clique em "Instalar" no Claude Code.';
   return `⚠ Não encontrei o ${x.nome} neste computador. Abra o menu "Assistentes de IA" para instalar e entrar com a sua ${x.conta}`
     + ' (ou escolha outra IA no menu lateral, em "Assistente de IA").';
 };
@@ -5457,7 +5773,8 @@ async function montarModelos() {
   } catch {}
   if (!(MODELO in lista)) MODELO = '';
   if (!(ESFORCO in esforcos)) ESFORCO = '';
-  const curto = INFO_CLAUDE?.curto || 'Claude';
+  const curto = INFO_CLAUDE?.curto || NOME_IA;
+  porNomeIA(curto);
   // seletor da IA (menu lateral): troca = o servidor devolve os modelos e esforços da IA nova e tudo é montado de novo
   $$('.sel-ia').forEach(s => {
     const ias = INFO_CLAUDE?.ias || { claude: { nome: 'Claude Code', empresa: 'Anthropic', instalado: true } };
@@ -5607,8 +5924,16 @@ async function atualizarEdicao() {
     + (e.tokens ? ` · ${fmtTokens(e.tokens)} tokens${ocupado ? ' até agora' : ''}` : '');
   if (PE.ocupadoAntes && !ocupado) montarUso(); // acabou: o mostrador do menu lateral já conta esta tarefa
   PE.ocupadoAntes = ocupado;
-  $('.pe-barra').className = 'pe-barra' + (ocupado ? '' : status === 'erro' ? ' falhou' : ' parada');
-  $('.pe-barra').style.display = e.status ? '' : 'none';
+  // etapas, porcentagem medida (o que roda no computador) e a geral estimada; sem nenhuma das duas, a barra fica só correndo
+  const an = ocupado ? e.andamento : null, cheia = an ? an.geral ?? an.medido?.pct ?? null : null, barra = $('#pe-barra');
+  barra.className = 'pe-barra' + (ocupado ? (cheia === null ? '' : ' certa') : status === 'erro' ? ' falhou' : ' parada');
+  barra.firstElementChild.style.width = cheia === null ? '' : cheia + '%';
+  barra.style.display = e.status ? '' : 'none';
+  $('#pe-andamento').classList.toggle('escondido', !an);
+  if (an) {
+    trocarHtml($('#pe-passos'), (an.etapas || []).map(x => `<li class="${x.estado}"${x.estado === 'agora' ? ' aria-current="step"' : ''}><b>${esc(x.nome)}</b></li>`).join(''));
+    $('#pe-medido').textContent = textoMedido(an.medido); $('#pe-geral').textContent = an.geral === null ? '' : `~${an.geral}%`;
+  }
   $('#pe-avisar').classList.toggle('escondido', !ocupado);
 
   // etapas novas (só acrescenta, para não pular a rolagem)
@@ -5640,9 +5965,9 @@ async function atualizarEdicao() {
   if (ocupado) acoes.push('<button class="botao fantasma" id="pe-cancelar">Cancelar edição</button>');
   else {
     if (temVideo && ehPerfil) acoes.push(...(proj?.video?.piloto ? [`<button class="botao fantasma" onclick="assistirUrl('/api/perfis/${id}/midia/piloto.mp4?v=${Date.now()}','${proj?.video?.orientacao === 'horizontal' ? 'horizontal' : 'vertical'}')">▶ Ver vídeo piloto</button>`] : []), `<button class="botao fantasma" onclick="fecharEdicao(); irPara('perfis'); PF.abrir('${id}')">✔ Conferir e salvar o perfil</button>`, '<button class="botao" id="pe-enviar-ajuste">Fazer o ajuste</button>');
-    else if (temVideo && ehEstilo) acoes.push(`<a class="botao fantasma" href="/estilos-importados/${id}/exemplo.mp4?baixar">Baixar exemplo</a>`, `<button class="botao fantasma" id="pe-assistir">▶ Ver exemplo</button>`, '<button class="botao fantasma" id="pe-conferir" title="O Claude confere se o estilo está completo e funcionando (não refaz)">✔ Conferir se está ok</button>', '<button class="botao" id="pe-enviar-ajuste">Fazer o ajuste</button>');
-    else if (temVideo && proj && temPecas(proj)) acoes.push(`<button class="botao fantasma" onclick="abrirPecas('${id}')">${proj.tipo === 'cortes' ? '▶ Ver cortes' : '🖼 Ver slides'}</button>`, '<button class="botao fantasma" id="pe-conferir" title="O Claude confere o resultado e o pedido. Só refaz se achar problema.">✔ Conferir se está ok</button>', '<button class="botao" id="pe-enviar-ajuste">Fazer o ajuste</button>');
-    else if (temVideo) acoes.push(`<a class="botao fantasma" href="/projetos/${id}/legenda.srt?baixar">Baixar legenda .srt</a>`, `<a class="botao fantasma" href="/projetos/${id}/video_editado.mp4?baixar">Baixar vídeo</a>`, `<button class="botao fantasma" id="pe-assistir">▶ Assistir</button>`, '<button class="botao fantasma" id="pe-conferir" title="O Claude confere formato, volume, legenda e o pedido. Só refaz se achar problema.">✔ Conferir se está ok</button>', '<button class="botao" id="pe-enviar-ajuste">Fazer o ajuste</button>');
+    else if (temVideo && ehEstilo) acoes.push(`<a class="botao fantasma" href="/estilos-importados/${id}/exemplo.mp4?baixar">Baixar exemplo</a>`, `<button class="botao fantasma" id="pe-assistir">▶ Ver exemplo</button>`, `<button class="botao fantasma" id="pe-conferir" title="O ${nomeIA()} confere se o estilo está completo e funcionando (não refaz)">✔ Conferir se está ok</button>`, '<button class="botao" id="pe-enviar-ajuste">Fazer o ajuste</button>');
+    else if (temVideo && proj && temPecas(proj)) acoes.push(`<button class="botao fantasma" onclick="abrirPecas('${id}')">${proj.tipo === 'cortes' ? '▶ Ver cortes' : '🖼 Ver slides'}</button>`, `<button class="botao fantasma" id="pe-conferir" title="O ${nomeIA()} confere o resultado e o pedido. Só refaz se achar problema.">✔ Conferir se está ok</button>`, '<button class="botao" id="pe-enviar-ajuste">Fazer o ajuste</button>');
+    else if (temVideo) acoes.push(`<a class="botao fantasma" href="/projetos/${id}/legenda.srt?baixar">Baixar legenda .srt</a>`, `<a class="botao fantasma" href="/projetos/${id}/video_editado.mp4?baixar">Baixar vídeo</a>`, `<button class="botao fantasma" id="pe-assistir">▶ Assistir</button>`, `<button class="botao fantasma" id="pe-conferir" title="O ${nomeIA()} confere formato, volume, legenda e o pedido. Só refaz se achar problema.">✔ Conferir se está ok</button>`, '<button class="botao" id="pe-enviar-ajuste">Fazer o ajuste</button>');
     // parou no meio (limite de uso da conta, programa fechado): continuar de onde parou, sem começar do zero
     if (status === 'erro' && e.podeRetomar) acoes.push('<button class="botao fantasma" id="pe-de-novo" title="Começa a tarefa inteira de novo, sem aproveitar o que já foi feito">Começar do zero</button>', '<button class="botao" id="pe-retomar" title="A IA continua do ponto em que parou (não refaz o que já foi feito)">↻ Continuar de onde parou</button>');
     else if (status === 'erro' || (!temVideo && status === 'aguardando')) acoes.push(`<button class="botao" id="pe-de-novo">${status === 'erro' ? 'Tentar de novo' : ehEstilo ? '✨ Criar estilo agora' : ehPerfil ? '✨ Criar perfil agora' : '✨ Editar agora'}</button>`);
@@ -5670,6 +5995,7 @@ async function atualizarEdicao() {
 async function atualizarContador() {
   try { $('#contador').textContent = (await (await fetch('/api/projetos')).json()).length; } catch {}
 }
+const textoMedido = (m) => !m ? '' : m.texto + (m.pct === null ? '…' : `: ${m.pct}%`) + (m.restante > 0 && m.pct < 100 ? ` · falta ~${minutos(m.restante)}` : '');
 const minutos = (s) => s >= 90 ? `${Math.round(s / 60)} min` : `${Math.max(10, Math.round(s / 10) * 10)} s`;
 function assistir(id, orientacao) {
   const v = PROJETOS.find(p => p.id === id)?.versao || Date.now(); // muda depois de um ajuste (não pega o vídeo velho do cache)
@@ -5693,6 +6019,9 @@ fetch('/api/info').then(r => r.json()).then(d => {
 </script>
 <script src="/envio.js"></script>
 <script src="/ferramentas.js"></script>
+<script src="/thumb-ia.js"></script>
+<script src="/thumb-opcoes.js"></script>
+<script src="/gerar-voz.js"></script>
 <script src="/editor.js"></script>
 <script src="/cenas.js"></script>
 <script src="/midia.js"></script>
@@ -5700,6 +6029,7 @@ fetch('/api/info').then(r => r.json()).then(d => {
 <script src="/perfis.js"></script>
 <script src="/oficina.js"></script>
 <script src="/programa.js"></script>
+<script src="/inicio.js"></script>
 <script src="/tema.js"></script>
 <script src="/rascunho.js"></script>
 </body>

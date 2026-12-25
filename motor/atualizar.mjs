@@ -73,7 +73,7 @@ export const hashArquivo = (f) => crypto.createHash('sha256').update(fs.readFile
 /** o que nunca é tocado pela atualização (é do usuário ou é gerado neste computador) */
 export function protegido(r) {
   const p = r.split('/');
-  if (['projetos', 'sons', 'cenas', 'modelos-voz', 'node_modules', 'pacote', 'examples-libs', '.git', '.github', 'premium'].includes(p[0])) return true; // premium = Kit Premium (tem o instalador dele); .github = prints do README
+  if (['projetos', 'sons', 'cenas', 'estilos', 'modelos-voz', 'node_modules', 'pacote', 'examples-libs', '.git', '.github', 'premium'].includes(p[0])) return true; // premium = Kit Premium (tem o instalador dele); .github = prints do README
   if (p.includes('trabalho')) return true;
   if (/^(motor\/instalacao\.json|interface\/icone\.(ico|png)|CLAUDE\.local\.md)$/i.test(r)) return true;
   if (p[0] === '.claude' && p.length > 1 && !['skills', 'docs'].includes(p[1])) return true; // settings do Claude Code do usuário
@@ -108,11 +108,11 @@ export function lerZip(arquivo) {
     entradas.push({ nome, metodo, tamComp, tam, off });
     pos += 46 + n + x + c;
   }
-  const dados = (e) => {
+  const dados = (e, maximo = 0) => { // maximo = trava para .zip que "incha" demais ao abrir (estilos de terceiros)
     const n = buf.readUInt16LE(e.off + 26), x = buf.readUInt16LE(e.off + 28);
     const corpo = buf.subarray(e.off + 30 + n + x, e.off + 30 + n + x + e.tamComp);
     if (e.metodo === 0) return Buffer.from(corpo);
-    if (e.metodo === 8) return zlib.inflateRawSync(corpo);
+    if (e.metodo === 8) return zlib.inflateRawSync(corpo, maximo ? { maxOutputLength: maximo } : {});
     throw new Error(`O .zip usa uma compressão que o atualizador não lê (${e.nome}).`);
   };
   return { entradas, dados };

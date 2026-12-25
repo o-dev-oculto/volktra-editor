@@ -1365,6 +1365,8 @@ CENAS.blocos = (c, t) => window.BLOCOS.desenhar(g, c, t, W, H, CFG);
 // opcional, preparar(api). A api dá o canvas, a área segura, a paleta e as mesmas funções de texto/animação das cenas do motor.
 // 3D: um WebGLRenderer só para todas (api.webgl / api.desenhar3d), com o three.js do programa (node_modules\three).
 // =====================================================================================
+const SONS_CENAS = [];
+window.sonsDasCenas = () => SONS_CENAS.flatMap((f) => f() || []);
 async function prepararCenasUsuario() {
   const THREE = CFG.cenasUsuario3d ? await import('three') : null;
   let gl = null;
@@ -1389,6 +1391,7 @@ async function prepararCenasUsuario() {
     };
     if (typeof mod.preparar === 'function') await mod.preparar(api);
     CENAS[id] = (c, t) => mod.desenhar(api, c, t);
+    if (typeof mod.sons === 'function') SONS_CENAS.push(() => mod.sons(api)); // opcional: [{ t, som, vol }] do vídeo todo
   }
 }
 function desenharFundo3d(t, atual) {
@@ -1483,7 +1486,7 @@ async function desenharQuadro(t) {
     window.MOTION?.hud(t, atual);
   }
   // flash do final (e de cenas com "flash": true)
-  for (const c of CFG.cenas) if ((c.tipo === 'final' || c.flash) && t >= c.ini && t < c.ini + 0.35) {
+  for (const c of CFG.cenas) if (((c.tipo === 'final' && c.transicao !== 'objeto') || c.flash) && t >= c.ini && t < c.ini + 0.35) {
     g.fillStyle = `rgba(255,255,255,${0.75 * (1 - (t - c.ini) / 0.35)})`; g.fillRect(0, 0, W, H);
   }
 }

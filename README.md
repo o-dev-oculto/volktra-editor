@@ -191,6 +191,13 @@ Vídeos em pé dentro de um vídeo deitado entram inteiros no meio, com fundo bo
 
 > Clique em cada item para abrir o print. Os prints são da **versão grátis**, a não ser onde está escrito "Kit Premium".
 
+<details open>
+<summary><b>Início</b> — escolha o que quer fazer e continue os últimos vídeos</summary>
+<br>
+
+<img src=".github/readme/telas/inicio.jpg" alt="Tela Início">
+</details>
+
 ### Edição
 
 <details open>
@@ -331,6 +338,16 @@ Escolha um quadro do seu vídeo (ou uma foto), escreva o texto (`*palavra*` = co
 </details>
 
 <details>
+<summary><b>Gerar voz</b> — escreva o texto e o programa narra, no seu computador</summary>
+<br>
+
+<img src=".github/readme/telas/gerarvoz.jpg" alt="Tela Gerar voz">
+
+São 12 vozes em português, e numa história cada personagem pode ter a sua. Dá para refazer só uma frase, ensinar a pronúncia de uma palavra
+e mandar a narração direto para o vídeo animado. Roda sem internet depois do primeiro download (~400 MB). Ao postar, avise que a voz foi gerada por IA.
+</details>
+
+<details>
 <summary><b>Sons e músicas</b> — ouça e importe os seus efeitos e músicas <i>(print com o Kit Premium)</i></summary>
 <br>
 
@@ -375,6 +392,7 @@ Adicione fontes do seu computador ou direto do Google Fonts (grátis para vídeo
 <img src=".github/readme/telas/estilos.jpg" alt="Tela Estilos de vídeo">
 
 Cada estilo é um molde: **Fazer vídeo**, **Prévia**, **Pedir ajuste** (a IA muda o próprio estilo) ou criar uma variação.
+Recebeu um estilo pronto em `.zip`? Use **Importar estilo pronto**.
 </details>
 
 <details>
@@ -604,10 +622,22 @@ Prévias reais, geradas pelo motor (cada estilo também sai deitado, em 16:9):
 <td align="center"><img src=".github/readme/estilos/jornada.webp" width="130" alt="Jornada por dentro"><br><sub><b>Jornada por dentro</b></sub></td>
 <td align="center"><img src=".github/readme/estilos/explicador.webp" width="130" alt="Explicador"><br><sub><b>Explicador</b></sub></td>
 </tr>
+<tr>
+<td align="center"><img src=".github/readme/estilos/saga.webp" width="130" alt="Saga 3D"><br><sub><b>Saga 3D</b></sub></td>
+<td align="center"><img src=".github/readme/estilos/cubinhos.webp" width="130" alt="Cubinhos"><br><sub><b>Cubinhos</b></sub></td>
+<td align="center"><img src=".github/readme/estilos/mundoaberto.webp" width="130" alt="Mundo Aberto"><br><sub><b>Mundo Aberto</b></sub></td>
+<td align="center"><img src=".github/readme/estilos/bichos.webp" width="130" alt="Bichos"><br><sub><b>Bichos</b></sub></td>
+<td align="center"><img src=".github/readme/estilos/brasa.webp" width="130" alt="Brasa"><br><sub><b>Brasa</b></sub></td>
+<td align="center"><img src=".github/readme/estilos/colagem.webp" width="130" alt="Colagem"><br><sub><b>Colagem</b></sub></td>
+</tr>
+<tr>
+<td align="center"><img src=".github/readme/estilos/vidro.webp" width="130" alt="Vidro"><br><sub><b>Vidro</b></sub></td>
+<td align="center"><img src=".github/readme/estilos/dossie.webp" width="130" alt="Dossiê"><br><sub><b>Dossiê</b></sub></td>
+</tr>
 </table>
 </div>
 
-### Algumas das 25 transições
+### Algumas das 26 transições
 
 <div align="center">
 <table>

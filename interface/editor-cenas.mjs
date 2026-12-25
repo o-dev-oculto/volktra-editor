@@ -18,6 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { avisarWindows, tituloDo } from './avisos-windows.mjs';
+import { nomeIA } from './ias.mjs';
 import { prenderNasFalas } from '../motor/personagens.mjs';
 import { guardar, marcar, voltar, descartar, encerrar } from './reserva.mjs';
 
@@ -104,7 +105,7 @@ export function criarEditorCenas({ RAIZ, pastaDoProjeto, ffmpeg, enviarArquivo, 
 
   function travar(id) {
     if (jobs.get(id)?.rodando) throw new Error('Já estou gerando esse vídeo (ou uma prévia dele). Espere terminar.');
-    if (ocupadoPeloClaude(id)) throw new Error('O Claude está editando esse vídeo agora. Espere terminar.');
+    if (ocupadoPeloClaude(id)) throw new Error(`O ${nomeIA()} está editando esse vídeo agora. Espere terminar.`);
   }
   function novoJob(id, tipo) {
     const j = { tipo, rodando: true, etapa: 'Começando…', erro: null, pronto: false, arquivo: null, proc: null, cancelado: false, inicio: Date.now() };
@@ -159,7 +160,7 @@ export function criarEditorCenas({ RAIZ, pastaDoProjeto, ffmpeg, enviarArquivo, 
       }
       if (!fs.existsSync(final)) fs.copyFileSync(mudo, final);
       j.rodando = false; j.pronto = true; j.etapa = 'Prévia pronta'; j.arquivo = 'previa-10s.mp4';
-    })();
+    })().catch((e) => { j.rodando = false; j.proc = null; j.erro = 'Não deu para montar a prévia: ' + e.message; });
     return estadoJob(id);
   }
 
@@ -178,7 +179,7 @@ export function criarEditorCenas({ RAIZ, pastaDoProjeto, ffmpeg, enviarArquivo, 
       j.proc = null;
       if (r.codigo !== 0) { voltar(P); j.erro = j.cancelado ? 'Cancelado' : erroDe(r.saida); j.rodando = false; if (!j.cancelado) avisarWindows(`Não deu para gerar: ${tituloDo(P)}`, j.erro); log(`Editor de cenas ${id}: ${j.cancelado ? 'cancelado' : 'falhou'}`); return; }
       descartar(P); j.cancelado = false; j.rodando = false; j.pronto = true; j.etapa = `Pronto em ${Math.round((Date.now() - j.inicio) / 1000)} s`; avisarWindows(`Vídeo pronto: ${tituloDo(P)}`, 'As mudanças do Editor de cenas foram aplicadas.'); log(`Editor de cenas ${id}: vídeo gerado`);
-    })();
+    })().catch((e) => { try { voltar(P); } catch {} j.rodando = false; j.proc = null; j.erro = 'Não deu para gerar o vídeo: ' + e.message; });
     return estadoJob(id);
   }
   function cancelar(id) {

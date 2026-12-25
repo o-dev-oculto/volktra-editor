@@ -13,6 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lerBiblioteca, lerAudioEfeito } from './sons.mjs';
 import { carregarPremium } from './premium.mjs';
+import { sonsDosPacotes } from './estilos.mjs';
 
 // descrição de cada efeito do programa (a tela "Sons e músicas" e o 🎬 Editor usam esta lista)
 // descrição de cada efeito do programa (a tela "Sons e músicas" e o 🎬 Editor usam esta lista).
@@ -40,7 +41,7 @@ export function criarMesa({ dur, sr = 48000, volume = 0.55, variar = true } = {}
   Object.assign(SONS, SONS_DO_PROGRAMA({ por, ruido, sinoFn, SONS, SR }));
 
   // efeitos importados pelo usuário (biblioteca sons\efeitos): WAV já normalizado na importação; começa exatamente em t0
-  const BIB = lerBiblioteca();
+  const BIB = [...lerBiblioteca(), ...sonsDosPacotes()]; // + os que vêm com os estilos importados
   const cacheAudio = new Map();
   for (const s of BIB.filter((x) => x.tipo === 'efeito')) {
     if (SONS[s.id]) continue;

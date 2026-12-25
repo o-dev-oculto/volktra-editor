@@ -78,6 +78,7 @@ import { gerarMusica as gerarMusicaMotor, sementeDe, gravarWav, MUSICAS, MUSICA_
 import { criarMesa, gerarAmbiente, aplicarEco, AMBIENTES } from './efeitos.mjs';
 import { somDoUsuario, caminhoSom } from './sons.mjs';
 import { carregarPremium, PASTA_PREMIUM } from './premium.mjs';
+import { andar, ffmpegAndando } from './andamento.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FFMPEG = exigirFfmpeg();
@@ -87,6 +88,7 @@ const PASTA = resolverPasta(arg('pasta', '.'));
 const CFG = JSON.parse(fs.readFileSync(path.resolve(PASTA, arg('config', 'edicao.json')), 'utf8').replace(/^﻿/, ''));
 const TRAB = path.join(PASTA, 'trabalho'); // arquivos intermediários do vídeo
 fs.mkdirSync(TRAB, { recursive: true });
+andar('Preparando a legenda e os sons', null, { pasta: PASTA }); // porcentagem para a tela (motor/andamento.mjs)
 
 // ------------------------------------------------------------------ PADRÃO GLOBAL (aprovado em 08/11/2026)
 // orientacao: "vertical" (padrão, 9:16 1080x1920 — Shorts/Reels/TikTok/Kwai)
@@ -495,7 +497,10 @@ IMAGENS.forEach((im, k) => {
 // compressor (opcional, "compressor": true): segura os picos do bumbo quando o áudio é só música + efeitos,
 // senão o loudnorm não consegue chegar a -14 LUFS sem estourar o pico (usado pelo animado.mjs sem narração)
 const COMP = CFG.compressor ? 'acompressor=threshold=0.08:ratio=4:attack=3:release=120:makeup=2,alimiter=limit=0.7:level=false,' : '';
-filtro.push(`${mix.join('')}amix=inputs=${mix.length}:normalize=0:duration=longest,atrim=0:${DUR.toFixed(3)},${COMP}loudnorm=I=-14:TP=-1.5:LRA=11${COMP ? ',aresample=48000,alimiter=limit=0.7:attack=1:release=60:level=false' : ''}[a]`);
+// nenhum som no vídeo (sem áudio, narração, música e com os efeitos vazios): não há volume para ajustar, e em menos de 3 s o
+// loudnorm devolveria "NaN" e nada gravaria
+const SEM_SOM = !TEM_AUDIO && !NARR && !MUSICA && !AMBIENTE && fs.readFileSync(path.join(TRAB, 'efeitos.wav')).subarray(44).every((x) => x === 0);
+filtro.push(`${mix.join('')}amix=inputs=${mix.length}:normalize=0:duration=longest,atrim=0:${DUR.toFixed(3)},${COMP}${SEM_SOM ? 'anull' : 'loudnorm=I=-14:TP=-1.5:LRA=11'}${COMP ? ',aresample=48000,alimiter=limit=0.7:attack=1:release=60:level=false' : ''}[a]`);
 const filtroTxt = filtro.join(';');
 fs.writeFileSync(path.join(TRAB, 'filtro.txt'), filtroTxt);
 
@@ -506,9 +511,10 @@ const codecs = [['h264_nvenc', '-preset', 'p6', '-rc', 'vbr', '-cq', '19', '-b:v
 const PARCIAL = path.join(TRAB, 'saida-parcial.mp4');
 for (const [cod, ...op] of codecs) {
   console.log('Gravando com', cod, '...');
-  const r = spawnSync(FFMPEG, ['-hide_banner', '-loglevel', 'error', '-y', '-i', path.join(PASTA, VIDEO), '-i', 'efeitos.wav', ...entradasAudio, '-filter_complex_script', 'filtro.txt',
-    '-map', '[v]', '-map', '[a]', '-c:v', cod, ...op, '-pix_fmt', 'yuv420p', '-r', String(FPS), '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', PARCIAL], { cwd: TRAB, stdio: ['ignore', 'inherit', 'inherit'] });
-  if (r.status === 0) {
+  const status = await ffmpegAndando(FFMPEG, ['-y', '-i', path.join(PASTA, VIDEO), '-i', 'efeitos.wav', ...entradasAudio, '-filter_complex_script', 'filtro.txt',
+    '-map', '[v]', '-map', '[a]', '-c:v', cod, ...op, '-pix_fmt', 'yuv420p', '-r', String(FPS), '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', PARCIAL],
+    { cwd: TRAB, dur: DUR, aoAndar: (pct, restante) => andar('Gravando com som e legenda', pct, { pasta: PASTA, restante }) });
+  if (status === 0) {
     if (VINHETAS[0] || VINHETAS[1]) colocarVinhetas(PARCIAL, cod, op);
     try { fs.renameSync(PARCIAL, path.join(PASTA, SAIDA)); }
     catch { // o vídeo antigo está aberto em algum programa
@@ -598,6 +604,7 @@ function colocarVinhetas(arq, cod, op) {
   fil.push(`${cat.join('')}concat=n=${partes.length}:v=1:a=1[v][a]`);
   const saida = arq.replace(/\.mp4$/, '-vinhetas.mp4');
   console.log('Colocando a abertura/encerramento da marca...');
+  andar('Colocando a abertura e o encerramento da marca', null, { pasta: PASTA });
   const r = spawnSync(FFMPEG, ['-hide_banner', '-loglevel', 'error', '-y', ...ent, '-filter_complex', fil.join(';'), '-map', '[v]', '-map', '[a]',
     '-c:v', cod, ...op, '-pix_fmt', 'yuv420p', '-r', String(FPS), '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', saida], { stdio: ['ignore', 'inherit', 'inherit'], windowsHide: true });
   if (r.status !== 0) { console.log('Aviso: não consegui colocar as vinhetas da marca; o vídeo sai sem elas.'); return; }

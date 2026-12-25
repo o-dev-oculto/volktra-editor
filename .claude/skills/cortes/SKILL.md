@@ -18,7 +18,7 @@ Regras gerais no CLAUDE.md; detalhes técnicos (live, chat, revisão, layout, ro
 - Vídeo veio por **link** (`pedido.link`, `pedido.origem`): já está em `original.mp4` (se `pedido.trecho` existe, é só aquele pedaço da
   live: os tempos começam do zero). Se a origem não for do próprio usuário, avise sobre direitos para repostar.
 - **Layout de live** (`pedido.layout`): copie para `"layout"` no edicao.json como veio (o cortes.mjs já monta cam + jogo e põe a
-  legenda/textos na altura certa). Não use `focoX` junto: o enquadramento vem das áreas marcadas.
+  legenda/textos na altura certa). Pediram webcam redonda, quadrada, sem borda ou de outra cor → `formatoCam`, `borda`, `corBorda` no `layout`. Não use `focoX` junto: o enquadramento vem das áreas marcadas.
 
 - **Live ao vivo** (`pedido.aovivo`): o vídeo é `ao-vivo.mp4` (cresce a cada rodada) e a fala vem em blocos do `motor\aovivo.mjs`.
   Cada rodada pede cortes só de um TRECHO (o pedido de ajuste diz de quanto a quanto): olhe só esse trecho no `--texto`, mantenha os

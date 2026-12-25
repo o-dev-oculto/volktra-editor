@@ -26,6 +26,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { exigirFfmpeg, resolverPasta, RAIZ } from './dependencias.mjs';
 import { MODELO_ROSTO } from './rosto.mjs';
+import { andar } from './andamento.mjs';
 
 const FFMPEG = exigirFfmpeg();
 const req = createRequire(path.join(RAIZ, 'package.json'));
@@ -78,7 +79,10 @@ const ENQ = `${crop}fps=${FPS},scale=${W}:${H}:force_original_aspect_ratio=incre
 const SW = HORIZ ? 640 : 360, SH = HORIZ ? 360 : 640;
 const MW = HORIZ ? 384 : 224, MH = HORIZ ? 224 : 384;
 const t0 = Date.now(), seg = () => Math.round((Date.now() - t0) / 1000);
-const progresso = (d) => console.log('PROGRESSO ' + JSON.stringify({ ...d, segundos: seg() }));
+const progresso = (d) => {
+  console.log('PROGRESSO ' + JSON.stringify({ ...d, segundos: seg() }));
+  andar(d.etapa === 'analise' ? 'Recortando a pessoa' : 'Montando o fundo novo', d.pct, { pasta: PASTA, restante: d.restante, depois: d.etapa === 'analise' ? null : 0, tipo: 'preparo' });
+};
 
 // ------------------------------------------------------------------ não refaz o que já está pronto
 const CHAVE = JSON.stringify({ v: 3, ENTRADA, crop, W, H, TIPO, ROSTO, MARCA, limpeza: +OPC.limpeza || 0, margem: OPC.margem ?? 1.5, bloco: OPC.bloco || 0, tam: fs.statSync(ARQ).size, mt: Math.round(fs.statSync(ARQ).mtimeMs) });

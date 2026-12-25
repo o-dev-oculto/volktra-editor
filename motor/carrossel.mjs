@@ -35,6 +35,7 @@ import { pathToFileURL } from 'node:url';
 import { RAIZ, exigirFfmpeg, playwright, resolverPasta } from './dependencias.mjs';
 import { resolverPaleta, ICONES, ehArquivoIcone, ehNomeIcone } from './visuais.mjs';
 import { aplicarMarca } from './marca.mjs';
+import { andar } from './andamento.mjs';
 
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d; };
 const PASTA = resolverPasta(arg('pasta', '.'));
@@ -199,6 +200,7 @@ try {
     const nome = String(i + 1).padStart(2, '0') + '.png';
     arquivos.push(`carrossel/${nome}`);
     if (so && so !== i + 1) continue;
+    andar(`Desenhando o slide ${i + 1} de ${SLIDES.length}`, i / SLIDES.length * 100, { pasta: PASTA });
     await page.locator('#s' + i).screenshot({ path: path.join(SAIDA, nome) });
     if (ks[i] < 0.7) console.log(`  Aviso: o texto do slide ${i + 1} ficou pequeno para caber (${Math.round(ks[i] * 100)}%). Encurte o texto ou divida em 2 slides.`);
   }

@@ -2,6 +2,8 @@
 
 > Parte do CLAUDE.md do VolktraEditor (as regras gerais continuam lá). Ler antes de mexer nesta área.
 
+> Criar a voz a partir de um texto = menu Gerar voz (`.claude\docs\gerar-voz.md`); o resultado abre aqui pelo botão "Abrir no Aprimorar voz".
+
 ## APRIMORADOR DE VOZ
 Menu **Aprimorar voz** (seção "Áudio"): o usuário envia a narração (.mp3/.wav/.m4a…) e o servidor processa
 na hora (não precisa do Claude). Código: `motor\voz.mjs` (só ffmpeg + o modelo local RNNoise `motor\modelos\voz-std.rnnn`).

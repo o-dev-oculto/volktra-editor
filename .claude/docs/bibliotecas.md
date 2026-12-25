@@ -60,3 +60,20 @@ importados pelo usuário. Filtro Tudo/Meus/Do programa, busca, e cada cartão mo
 - Tela: `interface\cenas-usuario.mjs` (rotas `/api/cenas-usuario[/<id>/previa|teste|testar|apagar]`; apagar = rota própria com
   `confirmado: true`) + `interface\publico\cenas-usuario.js` (módulo `CU`, CSS no `ferramentas.css`). Contador no menu.
 - O atualizador nunca toca em `cenas\` (`protegido()`); o empacotar não leva (não está na lista do pacote).
+
+## ESTILOS IMPORTADOS PRONTOS (.zip → estilos\<id>\, motor\estilos.mjs)
+- Estilos de vídeo → **📦 Importar estilo pronto (.zip)**: um pacote com a ficha **estilo.json** (na raiz do .zip ou dentro de uma pasta), as cenas, os
+  sons, o guia e as prévias. Campos da ficha: topo do motor\estilos.mjs. O mesmo .zip pode ser também uma skill (SKILL.md + motor próprio): o que
+  é da skill (.mjs) não entra no programa.
+- Fica em estilos\<id>\ (do usuário: fora do git e do pacote; o atualizador não toca). O motor\visuais.mjs soma os pacotes no ESTILOS/PALETAS com
+  "pacote": true; estilo do programa ou do kit com o mesmo id vale primeiro e o pacote é recusado.
+- Cenas do pacote = o mesmo formato de cenas\ (cena.json + cena.js). A mais: "continua": true no cena.json (a cena depende das outras do mesmo
+  tipo: mudou uma, todos os pedaços do vídeo com elas são refeitos), "export function sons(api)" (devolve [{ t, som, vol }] do vídeo todo) e
+  "narra": "<personagem>" na cena → c.vozes = quando a narração fala. Tudo isso vale também para as cenas do usuário.
+- Sons do pacote: o nome do arquivo é o nome do som; não aparecem em Sons e músicas.
+- **Segurança**: só extensões conhecidas (EXT_OK), sem caminho para fora, com limite de tamanho; o código da cena roda só na página do vídeo, com a internet
+  bloqueada (rota + CSP no animado.mjs). Nunca rodar em Node nada que veio de um pacote. O GUIA.md só ensina a montar as cenas.
+- Pedido com um estilo desses: regrasDoPacote() põe no pedido à IA o guia e os tipos de cena. "Pedir ajuste" muda os arquivos de estilos\<id>\.
+- Rota: POST /api/estilos/importar-pacote (corpo = o .zip); já existe → 409 com "existe" e a tela pergunta (?trocar=1; a versão antiga vai para a
+  Lixeira). Excluir = a mesma rota dos outros estilos, mas a pasta vai para a Lixeira. Terminal: node motor\estilos.mjs [--importar x.zip [--trocar]].
+- Teste: interface\testes\estilos-pacote.test.mjs.

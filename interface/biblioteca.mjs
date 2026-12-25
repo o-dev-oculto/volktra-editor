@@ -11,6 +11,7 @@
 
 // pasta do modelo de exemplo de cada estilo (o Explicativo = exemplos\animado)
 import { pastaExemploRel } from '../motor/premium.mjs';
+import { pacoteDoEstilo } from '../motor/estilos.mjs';
 // (os estilos do Kit Premium ficam em premium\exemplos\animado-<id>; os criados pelo usuário, em exemplos\animado-<id>)
 export const modeloDoEstilo = (estiloId) => pastaExemploRel(estiloId === 'padrao' ? 'animado' : `animado-${estiloId}`);
 
@@ -36,7 +37,14 @@ export function promptEstilo(id, ajuste, temSaida, info = {}) {
     `"Gerar exemplo <nome>.bat" igual aos outros exemplos (CRLF). Se o visual mudou, atualize a miniatura interface\\publico\\estilos\\${estiloId || '<id>'}.jpg`,
     '(um quadro bonito do exemplo, com folha.mjs --t <seg> ou ffmpeg via node).',
   ];
-  const ondeMudar = [
+  const noPacote = (id) => (id && pacoteDoEstilo(id) ? `estilos${String.fromCharCode(92)}${id}` : null); // estilo importado pronto (.zip)
+  const ondeMudar = noPacote(estiloId) ? [
+    `Este estilo foi IMPORTADO PRONTO: tudo dele fica em ${noPacote(estiloId)}. Mude só lá (nunca no motor):`,
+    '- aparência e movimento: a pasta da cena (cena.js e os arquivos ao lado; roda só na página do vídeo, sem internet) e "cores"/"estilo" do estilo.json;',
+    '- jeito de montar os vídeos e campos novos: o GUIA.md de lá; se mudou como ele é, o "desc" do estilo.json. Não troque o "id" nem os nomes das cenas;',
+    '- a miniatura e as prévias ficam na pasta "previas" dele (capa.jpg, vertical.mp4, horizontal.mp4): copie as novas para lá.',
+    'Avise na última mensagem: se ele importar de novo o .zip deste estilo, a mudança se perde (a versão de antes vai para a Lixeira).',
+  ] : [
     'Faça o ajuste NO PRÓPRIO ESTILO, para valer em todos os vídeos futuros com ele:',
     '- aparência, cores, fontes, movimento, tempos, transição, música padrão: a entrada do estilo no ESTILOS/PALETAS do motor\\visuais.mjs e o código',
     '  do estilo em motor\\animado.html, motor\\cenas-motion.js ou motor\\tres.js. Código que outros estilos também usam: a mudança só vale para este',
@@ -64,6 +72,8 @@ export function promptEstilo(id, ajuste, temSaida, info = {}) {
       '   (paleta nova no PALETAS se as cores mudarem). Código que o estilo base usa em motor\\animado.html, cenas-motion.js ou tres.js: faça o estilo novo',
       `   funcionar igual (ex.: aceite os dois ids onde o código testa "${pedido.baseDe}") e só então mude o que o usuário pediu, só para o id novo.`,
       `   O "${pedido.baseDe}" não pode mudar em nada.`,
+      ...(noPacote(pedido.baseDe) ? [`   ATENÇÃO: o "${pedido.baseDe}" foi importado pronto. Em vez de mexer no motor, copie ${noPacote(pedido.baseDe)} para estilos${String.fromCharCode(92)}<id novo>, troque no estilo.json o "id", o "nome" e o nome das cenas (precisam ser diferentes), e mude lá.`,
+        '   As regras ficam no GUIA.md da cópia e o modelo no estilo.json dela: pule os passos 2, 3 e 5 que não servirem.'] : []),
       `2. Copie as regras do "${pedido.baseDe}" na skill .claude\\skills\\video-animado\\SKILL.md para o estilo novo, já com as mudanças.`,
       `3. Copie o modelo ${modeloDoEstilo(pedido.baseDe)} para exemplos\\animado-<id novo> (só edicao.json, materiais\\ e o .bat renomeado, CRLF),`,
       '   com "estilo": "<id novo>", gere com node motor\\animado.mjs --pasta exemplos\\animado-<id novo> (use --previa antes) e confira com conferir.mjs e folha.mjs --de final.',

@@ -222,7 +222,7 @@ const ED = (() => {
   }
   function rodape() {
     const n = hist.length;
-    $e('#ed-status').textContent = n ? `${n} alteração(ões) não aplicada(s)${S.cortes.length ? ` · ${S.cortes.length} corte(s)` : ''}` : 'Sem alterações';
+    $e('#ed-status').textContent = n ? `${qtd(n, 'alteração não aplicada', 'alterações não aplicadas')}${S.cortes.length ? ` · ${qtd(S.cortes.length, 'corte')}` : ''}` : 'Sem alterações';
     $e('#ed-aplicar').disabled = !n || gerando(); $e('#ed-descartar').disabled = !n || gerando(); $e('#ed-cancelar').classList.toggle('escondido', !gerando());
     document.querySelector('#m-editor .ed-janela').classList.toggle('gerando', gerando());
     $e('#ed-aplicar').title = E.job?.rodando ? 'Espere terminar o que está rodando.' : n ? '' : 'Faça alguma alteração primeiro.';
@@ -257,7 +257,7 @@ const ED = (() => {
   }
   async function aplicar() {
     const tempo = S.cortes.reduce((s, [a, b]) => s + b - a, 0);
-    if (!await confirmar(`Aplicar as alterações e gerar o vídeo de novo?\n\nRoda no seu computador, sem o Claude${S.cortes.length ? ` · ${S.cortes.length} trecho(s) cortado(s) (${tempo.toFixed(1)} s)` : ''}.\nO vídeo pronto atual só é trocado no fim.`)) return;
+    if (!await confirmar(`Aplicar as alterações e gerar o vídeo de novo?\n\nRoda no seu computador, sem o ${nomeIA()}${S.cortes.length ? ` · ${qtd(S.cortes.length, 'trecho cortado', 'trechos cortados')} (${tempo.toFixed(1)} s)` : ''}.\nO vídeo pronto atual só é trocado no fim.`)) return;
     const correcoes = {}; for (const [i, w] of Object.entries(S.correcoes)) correcoes[i] = w;
     const corpo = { carimbos: S.carimbos, sons: S.sons, correcoes, zoomInicio: S.zoomInicio, legenda: { y: S.legY, tamanho: S.legTam }, cortar: S.cortes };
     // solta o vídeo da prévia: o Windows não deixa trocar um arquivo aberto (o vídeo-fonte pode ser refeito)

@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 
-const PASTAS_REFAZ = new Set(['render-animado', 'render', 'quadros', 'previa', 'cortes', 'folha-quadros']);
+const PASTAS_REFAZ = new Set(['render-animado', 'render', 'quadros', 'previa', 'cortes', 'folha-quadros', 'falas']);
 const EXT_REFAZ = new Set(['.mp4', '.mov', '.mkv', '.webm', '.avi', '.ts', '.wav', '.mp3', '.m4a', '.aac', '.ogg', '.flac',
   '.jpg', '.jpeg', '.png', '.webp', '.ass', '.log', '.f32', '.raw', '.parcial', '.html']);
 const RECENTE_MS = 20 * 60_000;

@@ -22,25 +22,32 @@
   corpo.append(dica);
   const nomeDo = (b) => { const c = b.cloneNode(true); c.querySelectorAll('.novo, .contador, .selo, svg').forEach((x) => x.remove()); return c.textContent.replace(/\s+/g, ' ').trim(); };
   const itens = $$('.menu-item[data-tela]').map((b) => {
-    let grupo = '', el = b.previousElementSibling;
-    while (el && !el.classList.contains('menu-titulo')) el = el.previousElementSibling;
-    if (el) grupo = el.textContent.trim();
-    const it = { botao: b, tela: b.dataset.tela, nome: nomeDo(b), grupo, icone: b.querySelector('svg')?.outerHTML || '' };
-    b.setAttribute('aria-label', it.nome);
+    const pai = b.closest('.menu-sub')?.previousElementSibling, grupo = pai ? nomeDo(pai) : '';
+    return { botao: b, tela: b.dataset.tela, nome: nomeDo(b), grupo, icone: b.querySelector('svg')?.outerHTML || '' };
+  });
+  for (const b of $$('#lateral-nav .menu-item')) {
+    const nome = nomeDo(b);
+    b.setAttribute('aria-label', nome);
     b.addEventListener('mouseenter', () => {
       if (!ehMini()) return;
       const r = b.getBoundingClientRect();
-      dica.textContent = it.nome; dica.style.top = `${r.top + r.height / 2}px`; dica.style.left = `${r.right + 12}px`;
+      dica.textContent = nome; dica.style.top = `${r.top + r.height / 2}px`; dica.style.left = `${r.right + 12}px`;
       dica.classList.remove('escondido');
     });
     b.addEventListener('mouseleave', () => dica.classList.add('escondido'));
-    return it;
-  });
+  }
+
+  /* ---------- grupos do menu: só um aberto por vez; a tela atual abre o grupo dela ---------- */
+  const grupos = $$('.menu-grupo');
+  const abrirGrupo = (qual) => grupos.forEach((g) => g.setAttribute('aria-expanded', g === qual));
+  grupos.forEach((g) => { g.onclick = () => abrirGrupo(g.getAttribute('aria-expanded') === 'true' ? null : g); });
 
   /* ---------- ao trocar de tela, o item ativo fica visível no menu ---------- */
   const irOriginal = irPara;
   irPara = function (tela) { // eslint-disable-line no-global-assign
     irOriginal(tela);
+    const dela = $(`.menu-item[data-tela="${tela}"]`);
+    if (dela) abrirGrupo(dela.closest('.menu-sub')?.previousElementSibling || null); // tela sem item no menu (Pedido salvo): fica como está
     // rola só o menu (scrollIntoView rolaria também a página, que não tem rolagem própria)
     const nav = $('#lateral-nav'), it = $('.menu-item.ativo');
     if (nav && it) { const t = it.offsetTop - nav.offsetTop, b = t + it.offsetHeight; if (t < nav.scrollTop) nav.scrollTo({ top: t - 30, behavior: 'smooth' }); else if (b > nav.scrollTop + nav.clientHeight) nav.scrollTo({ top: b - nav.clientHeight + 30, behavior: 'smooth' }); }
@@ -80,8 +87,9 @@
 
   /* ---------- paleta "Ir para…" (Ctrl+K) ---------- */
   const APELIDOS = {
+    inicio: 'comeco principal home ultimos videos o que fazer',
     novo: 'editar video legenda cortar', cortes: 'clipes shorts podcast live longo', cortesanim: 'cortes animado em pe vertical shorts horizontal blocos desenhar de novo', tutorial: 'gravacao de tela passo a passo',
-    lista: 'meus projetos pastas prontos', voz: 'audio narracao ruido limpar', gravar: 'teleprompter microfone gravar voz',
+    lista: 'meus projetos pastas prontos', voz: 'audio narracao ruido limpar', gravar: 'teleprompter microfone gravar voz', gerarvoz: 'texto em fala tts narrador ia locutor sintetica falar gerar narracao',
     fontes: 'letras tipografia', sons: 'audio musica musicas efeitos sonoros trilha biblioteca de audio importar som whoosh', transicoes: 'efeitos troca de cena', biblioteca: 'estilo importar exemplo', estilos: 'biblioteca de estilos molde ajustar ajuste variacao modelo',
     roteiro: 'texto ideia script', animado: 'do zero motion explicativo 3d', carrossel: 'instagram post slides imagens feed stories',
     thumb: 'thumbnail capa miniatura youtube imagem', marca: 'brand kit logo cores identidade vinheta abertura encerramento', youtube: 'canal metricas upload seo comentarios',
@@ -95,7 +103,7 @@
   const iconeYt = itens.find((i) => i.tela === 'youtube')?.icone || '';
   const destinos = [
     ...itens.map((i) => ({ ...i, busca: sem(`${i.nome} ${i.grupo} ${APELIDOS[i.tela] || ''}`), ir: () => irPara(i.tela) })),
-    ...ABAS_YT.map(([aba, nome]) => ({ nome: `YouTube › ${nome}`, grupo: 'Canais', icone: iconeYt, busca: sem(`youtube ${nome} ${aba}`), ir: () => { irPara('youtube'); setTimeout(() => YT.irAba(aba), 50); } })),
+    ...ABAS_YT.map(([aba, nome]) => ({ nome: `YouTube › ${nome}`, grupo: 'Meu canal', icone: iconeYt, busca: sem(`youtube ${nome} ${aba}`), ir: () => { irPara('youtube'); setTimeout(() => YT.irAba(aba), 50); } })),
     { nome: 'Recolher / abrir o menu', grupo: 'Tela', icone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h16"/></svg>', busca: 'menu recolher abrir lateral', ir: () => botaoRecolher.click() },
   ];
   const caixa = $('#paleta-cmd'), txt = $('#paleta-txt'), lista = $('#paleta-lista');

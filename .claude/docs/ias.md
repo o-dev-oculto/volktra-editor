@@ -70,6 +70,7 @@ A escolha vale para tudo que o app pede à IA: Editar agora, ajustes, cortes (e 
 - As outras IAs **não leem o CLAUDE.md nem têm a ferramenta Skill**: no modo agente o pedido começa com um preâmbulo
   (`PREAMBULO_OUTRAS`) mandando ler o CLAUDE.md e tratar "use a skill X" como "leia `.claude\skills\X\SKILL.md`".
 - Opção que depende da versão do programa só entra se o `--help` dele mostrar (`temOpcao`): opção desconhecida = erro e nada roda.
+- Modo **imagem** (Claude por código, Antigravity e Codex; "Criar com IA" da Thumbnail, `interface\imagem-ia.mjs`): ver `.claude\docs\thumbnail-gravar.md`.
 - Modelos do Codex e do Antigravity vêm do próprio programa (`codex debug models`, `agy models`); sem eles, só "Padrão da conta".
 - Gemini CLI não escolhe esforço (o seletor fica desligado).
 

@@ -25,7 +25,7 @@ módulo `AT` no `ferramentas.js`). Dados em `%APPDATA%\VolktraEditor\atualizacao
   separa os dados; `VOLKTRA_REPO_ATUALIZACAO` / `VOLKTRA_GIT_ATUALIZACAO` trocam o repositório.
 
 ## Como o cliente atualiza
-- **Pela tela**: o servidor confere 1x por dia (15 s depois de abrir) o GitHub; atualização = ponto vermelho no menu. "Atualizar agora" →
+- **Pela tela**: o servidor confere 1x por dia (15 s depois de abrir) o GitHub; atualização = ponto laranja no menu (em Atualizações; com o grupo fechado, em Configurações). "Atualizar agora" →
   **prepara** (git: busca os commits; .zip: baixa, extrai em `atualizacao\novo\` e compara; nada muda ainda).
   "Tenho o arquivo .zip" = o mesmo com um pacote `VolktraEditor-x.y.z.zip`. **"Atualizar agora"** é um clique só: baixa, prepara e aplica (recusa se tem trabalho rodando). Grava
   `aplicar.json`, chama a oficina (`motor\oficina.mjs --fazer atualizar`, ver `instalacao.md`) e o servidor fecha; as etapas aparecem na mesma
@@ -42,7 +42,7 @@ módulo `AT` no `ferramentas.js`). Dados em `%APPDATA%\VolktraEditor\atualizacao
 - Atualização que falhou não tenta de novo sozinha a cada abertura (o `aplicar.json` é apagado): fica o botão.
 
 ## O que não pode estragar
-- Nunca toca em (`protegido()`): `projetos\`, `sons\`, `modelos-voz\`, `node_modules\`, pastas `trabalho\`, `motor\instalacao.json`,
+- Nunca toca em (`protegido()`): `projetos\`, `sons\`, `cenas\`, `estilos\`, `modelos-voz\`, `node_modules\`, pastas `trabalho\`, `motor\instalacao.json`,
   `interface\icone.*`, `CLAUDE.local.md` e o que estiver em `.claude\` fora de `skills\` e `docs\`.
 - Cada pacote leva `motor\arquivos.json` (sha256 de cada arquivo + versão + novidades) e `motor\versoes-anteriores.json` (o das versões
   já vendidas, lido dos `.zip` em `pacote\`). Arquivo local igual ao original da versão instalada → troca; **mudado neste computador**

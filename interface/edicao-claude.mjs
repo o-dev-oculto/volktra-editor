@@ -17,8 +17,11 @@ import { spawn, spawnSync } from 'node:child_process';
 const MAX_ETAPAS = 300;
 import { resolver, adaptador, iaInstalada, infoIA, rodarIA, pararIA, traduzirErroIA, nomeModelo, nomeEsforco, escolha as escolhaIA } from './ias.mjs';
 import { PASTA_PREMIUM } from '../motor/premium.mjs';
+import { regrasDoPacote } from '../motor/estilos.mjs';
 import { lerPerfil, blocoVideoDoPerfil } from './perfis.mjs';
 import { avisarWindows, tituloDo } from './avisos-windows.mjs';
+import { lerAndamento } from '../motor/andamento.mjs';
+import { etapasDaEdicao, porcentagemGeral } from './andamento.mjs';
 
 // opcoes (para usar o mesmo motor em outras tarefas, ex.: "Importar biblioteca" = criar um estilo novo):
 //   prefixo  pasta de cada trabalho em projetos\ (video-<id>, estilo-<id>)
@@ -68,6 +71,24 @@ export function criarEditor(RAIZ, PROJETOS = path.join(RAIZ, 'projetos'), opcoes
     const med = (k) => { const v = mesmos.map((x) => x[k]).filter((x) => typeof x === 'number').sort((a, b) => a - b); return v.length ? v[Math.floor(v.length / 2)] : null; };
     return { tipo, n: mesmos.length, segundos: med('segundos'), turnos: med('turnos'), custo: med('custo'), tokens: med('tokens') };
   }
+  // ANDAMENTO para a tela (interface\andamento.mjs): etapas, porcentagem medida do que roda no computador e a geral estimada
+  const NOME_PREPARO = { fala: 'Reconhecendo a fala', imagem: 'Procurando os momentos fortes na imagem', analise: 'Recortando a pessoa', fundo: 'Montando o fundo novo' };
+  function andamento(id, e) {
+    if (e.status !== 'editando') return null;
+    const P = pasta(id), ehVideo = PREFIXO === 'video-', chamouIA = !!e.iaEm;
+    const m = chamouIA ? lerAndamento(P, e.inicio) : null, pr = !chamouIA && e.progresso;
+    const medido = pr ? { texto: NOME_PREPARO[pr.etapa] || 'Preparando', pct: pr.pct ?? null, restante: pr.restante ?? null } : m ? { texto: m.texto, pct: m.pct, restante: m.restante } : null;
+    let saida = 0; try { saida = fs.statSync(path.join(P, SAIDA(id))).mtimeMs; } catch {}
+    const tarefa = e.ajuste ? 'ajuste' : (chamouIA ? e.saidaAntes : saida) > 0 ? 'conferencia' : SAIDA(id) === 'edicao.json' ? 'revisao' : 'edicao';
+    const gerando = m?.tipo === 'gerar';
+    const fase = !chamouIA ? 'preparar' : gerando ? 'gerar' : tarefa === 'conferencia' || (tarefa !== 'revisao' && saida > (e.saidaAntes || 0)) ? 'conferir' : 'ia';
+    // conferência é bem mais curta que uma edição: não dá para comparar com o histórico
+    const costuma = tarefa === 'conferencia' ? null : (e.costuma ??= previsto(id, !!e.ajuste).segundos || 0);
+    const falta = pr ? pr.restante ?? null : gerando ? m.total : null;
+    const geral = porcentagemGeral({ gasto: (Date.now() - e.inicio) / 1000 + (e.gastoAntes || 0), costuma, fase, falta, antes: e.pctGeral });
+    if (geral !== null) e.pctGeral = geral; // nunca volta para trás
+    return { etapas: ehVideo ? etapasDaEdicao(fase, tarefa, tipoDe(id)) : null, medido, geral };
+  }
   const gravar = (id) => {
     const e = trabalhos.get(id); if (!e) return;
     try { fs.mkdirSync(path.dirname(arqEstado(id)), { recursive: true }); fs.writeFileSync(arqEstado(id), JSON.stringify(e, null, 1)); } catch {}
@@ -109,6 +130,7 @@ export function criarEditor(RAIZ, PROJETOS = path.join(RAIZ, 'projetos'), opcoes
         `trabalho\\vozes\\*.json. Escreva dialogo.txt na pasta do vídeo (uma fala por linha, "NOME: fala", na ordem da história, sem mudar o que foi falado) e rode ${cmd}.`])];
   }
 
+  const semSom = (id) => { try { return JSON.parse(fs.readFileSync(path.join(pasta(id), 'palavras.json'), 'utf8')).semSom === true; } catch { return false; } };
   function montarPrompt(id, ajuste, temSaida, est = {}) {
     const variasVozes = (() => { try { return !!JSON.parse(fs.readFileSync(path.join(pasta(id), 'pedido.json'), 'utf8')).personagens?.lista?.length; } catch { return false; } })();
     const base = [
@@ -131,6 +153,8 @@ export function criarEditor(RAIZ, PROJETOS = path.join(RAIZ, 'projetos'), opcoes
       ...(variasVozes ? promptVozes(id) : fs.existsSync(path.join(pasta(id), 'palavras.json')) ? [
         'A FALA JÁ FOI RECONHECIDA pelo app antes de te chamar: o palavras.json está pronto (trabalho\\transcricao.json diz de qual arquivo).',
         'NÃO rode transcrever.mjs de novo (a não ser que você troque o arquivo de onde sai a fala). Vá direto para conferir/corrigir o texto.',
+        ...(semSom(id) ? ['ATENÇÃO: o vídeo NÃO TEM SOM (palavras.json vazio). Não há fala nem legenda: monte com os textos que pulam a partir do roteiro, NÃO use "enxugar"',
+          'e avise na última mensagem que o vídeo veio sem som.'] : []),
       ] : []),
       ...(fs.existsSync(path.join(pasta(id), 'trabalho', 'fundo.mp4')) && fs.existsSync(path.join(pasta(id), 'trabalho', 'fundo', 'chave.json')) ? [
         'PESSOA NA CÂMERA JÁ PREPARADA pelo app (fundo trocado e/ou rosto escondido, com o recorte do pedido): trabalho\\fundo.mp4.',
@@ -144,6 +168,7 @@ export function criarEditor(RAIZ, PROJETOS = path.join(RAIZ, 'projetos'), opcoes
     ];
     const ped = (() => { try { return JSON.parse(fs.readFileSync(path.join(pasta(id), 'pedido.json'), 'utf8')); } catch { return {}; } })();
     const ehCortes = ped.tipo === 'cortes';
+    if (ped.estilo && ped.estilo !== 'livre') base.push(...regrasDoPacote(ped.estilo)); // estilo importado pronto (.zip)
     // ESTILO LIVRE: o usuário é o diretor. Executar exatamente o que ele descreveu e provar isso no livre-checklist.md
     if (ped.estilo === 'livre') base.push(
       'ESTILO LIVRE (pedido.estilo = "livre"): o usuário é o DIRETOR e o roteiro é a planta do vídeo. Execute EXATAMENTE o que ele descreveu',
@@ -285,8 +310,9 @@ export function criarEditor(RAIZ, PROJETOS = path.join(RAIZ, 'projetos'), opcoes
     rodando = { id, proc: null };
     // a parte pesada e sem IA (juntar vídeos + reconhecer a fala) roda ANTES, pelo próprio app:
     // o Claude não fica esperando (e gastando) enquanto o Whisper trabalha
-    prepararFala(id, e).then((ok) => (ok && !e.cancelado ? prepararFundo(id, e) : ok)).then((ok) => {
-      if (ok && !e.cancelado) return chamarClaude(id, e);
+    const parou = (err) => { e.erro = 'A edição parou por um erro no computador: ' + String(err?.message || err).slice(0, 300) + '. Tente de novo.'; return false; };
+    prepararFala(id, e).then((ok) => (ok && !e.cancelado ? prepararFundo(id, e) : ok)).catch(parou).then((ok) => {
+      if (ok && !e.cancelado) { try { return chamarClaude(id, e); } catch (err) { parou(err); } }
       rodando = null;
       e.fim = Date.now();
       if (e.cancelado) Object.assign(e, { status: 'erro', erro: 'Edição cancelada. O reconhecimento da fala continua de onde parou na próxima vez.' });
@@ -339,7 +365,7 @@ export function criarEditor(RAIZ, PROJETOS = path.join(RAIZ, 'projetos'), opcoes
     if (r.codigo === 1 || r.codigo === -1) { e.erro = 'Não consegui montar as vozes dos personagens: ' + r.ultimas.slice(-3).join(' ').slice(0, 400); return false; }
     if (r.codigo !== 0) { etapa(e, 'sistema', r.codigo === 3 ? 'O roteiro não diz quem fala cada parte: a IA vai organizar as falas.' : r.codigo === 2 ? 'Faltam áudios dos personagens.' : 'As falas não bateram com o roteiro: a IA vai organizar.'); gravar(id); return true; }
     let f = null; try { f = JSON.parse(fs.readFileSync(path.join(P, 'falas.json'), 'utf8')); } catch {}
-    if (f) etapa(e, 'sistema', `Vozes montadas: ${f.falas.length} falas de ${new Set(f.falas.map((x) => x.quem)).size} vozes.${f.faltando.length ? ` Falta o áudio de ${f.faltando.length} fala(s).` : ''} Agora a IA monta as cenas.`);
+    if (f) etapa(e, 'sistema', `Vozes montadas: ${f.falas.length} falas de ${new Set(f.falas.map((x) => x.quem)).size} vozes.${f.faltando.length ? ` Falta o áudio de ${f.faltando.length} ${f.faltando.length === 1 ? 'fala' : 'falas'}.` : ''} Agora a IA monta as cenas.`);
     for (const a of f?.avisos || []) etapa(e, 'sistema', a);
     gravar(id); return true;
   }
@@ -391,7 +417,7 @@ export function criarEditor(RAIZ, PROJETOS = path.join(RAIZ, 'projetos'), opcoes
     delete e.progresso;
     if (e.cancelado) return false;
     if (r.codigo !== 0) { e.erro = 'O reconhecimento da fala parou: ' + r.ultimas.slice(-3).join(' ').slice(0, 400); return false; }
-    etapa(e, 'sistema', formato === 'cortes' ? 'Fala reconhecida.' : 'Fala reconhecida. Agora a IA escolhe e monta.'); gravar(id);
+    etapa(e, 'sistema', semSom(id) ? 'Este vídeo não tem som: vai sair sem legenda. Agora a IA monta.' : formato === 'cortes' ? 'Fala reconhecida.' : 'Fala reconhecida. Agora a IA escolhe e monta.'); gravar(id);
     return formato === 'cortes' ? prepararImagem(id, e, P, fonte) : true;
   }
 
@@ -410,7 +436,7 @@ export function criarEditor(RAIZ, PROJETOS = path.join(RAIZ, 'projetos'), opcoes
     const r = await rodarMotor(id, e, 'fundo.mjs', ['--pasta', P, '--de', fonte], (l) => {
       const m = l.match(/^PROGRESSO ({.*})$/); if (!m) { if (/^Já pronto/.test(l)) etapa(e, 'sistema', 'O fundo já estava pronto (nada mudou).'); return; }
       let d; try { d = JSON.parse(m[1]); } catch { return; }
-      e.progresso = { etapa: 'fundo', ...d };
+      e.progresso = { ...d, etapa: d.etapa === 'analise' ? 'analise' : 'fundo' };
       const marco = `${d.etapa}${Math.floor(d.pct / 25)}`;
       if (marco !== ultimo) { ultimo = marco; etapa(e, 'sistema', `${d.etapa === 'analise' ? 'Recortando a pessoa e achando o rosto' : 'Montando o vídeo'}: ${d.pct}%${d.restante ? ` · falta ~${d.restante} s` : ''}`); }
       gravar(id);
@@ -443,6 +469,7 @@ export function criarEditor(RAIZ, PROJETOS = path.join(RAIZ, 'projetos'), opcoes
 
   function chamarClaude(id, e) {
     const ia = e.ia || escolhaIA().ia, A = adaptador(ia);
+    e.iaEm ??= Date.now();
     etapa(e, 'sistema', `Chamando o ${A.nome}...`);
     gravar(id);
 
@@ -516,7 +543,7 @@ export function criarEditor(RAIZ, PROJETOS = path.join(RAIZ, 'projetos'), opcoes
     // estado para a tela (com a posição na fila)
     estado(id) {
       const e = ler(id); if (!e) return null;
-      return { ...e, posicaoFila: e.status === 'na-fila' ? fila.indexOf(id) + 1 + (rodando ? 1 : 0) : 0, previsto: ['editando', 'na-fila'].includes(e.status) ? previsto(id, !!e.ajuste) : null };
+      return { ...e, posicaoFila: e.status === 'na-fila' ? fila.indexOf(id) + 1 + (rodando ? 1 : 0) : 0, previsto: ['editando', 'na-fila'].includes(e.status) ? previsto(id, !!e.ajuste) : null, andamento: andamento(id, e) };
     },
     previsto,
     /** o texto que a IA receberia agora (para conferir/testar o pedido sem chamar a IA) */
@@ -547,7 +574,9 @@ export function criarEditor(RAIZ, PROJETOS = path.join(RAIZ, 'projetos'), opcoes
         // (parou antes de chamar a IA: o arquivo ainda é o de antes)
         saidaAntes: atual.saidaAntes ?? (() => { try { return fs.statSync(path.join(pasta(id), SAIDA(id))).mtimeMs; } catch { return 0; } })(),
       } : null;
-      const e = { status: 'na-fila', pedidoEm: Date.now(), ...(retomada ? { retomada } : {}), ajuste: String(ajuste || '').trim().slice(0, 2000) || null, ...((extra.guardarNoPerfil || (retomar && atual.guardarNoPerfil)) && String(ajuste || '').trim() ? { guardarNoPerfil: true } : {}), ia, modelo: modelo || null, esforco: esforco || null, etapas: [], historico: historico.slice(-20) };
+      // continuando: o tempo já gasto conta na porcentagem geral (senão ela voltaria ao zero)
+      const gastoAntes = retomar && atual.inicio ? Math.round((atual.gastoAntes || 0) + Math.max(0, (atual.fim || atual.etapas?.at(-1)?.t || atual.inicio) - atual.inicio) / 1000) : 0;
+      const e = { status: 'na-fila', pedidoEm: Date.now(), ...(retomada ? { retomada, gastoAntes, pctGeral: atual.pctGeral || 0 } : {}), ajuste: String(ajuste || '').trim().slice(0, 2000) || null, ...((extra.guardarNoPerfil || (retomar && atual.guardarNoPerfil)) && String(ajuste || '').trim() ? { guardarNoPerfil: true } : {}), ia, modelo: modelo || null, esforco: esforco || null, etapas: [], historico: historico.slice(-20) };
       trabalhos.set(id, e);
       if (retomar) { e.etapas.push(...(atual.etapas || []).slice(-150)); etapa(e, 'sistema', MARCA_RETOMAR); }
       etapa(e, 'sistema', (e.ajuste ? `Ajuste pedido: ${e.ajuste}` : 'Edição pedida') + ` · IA: ${adaptador(ia).nome}`

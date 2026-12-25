@@ -421,7 +421,8 @@ export function criarPerfis({ RAIZ: raiz = RAIZ, PROJETOS, criarEditor, baixarLi
     saida: (id) => (lerPedido(id).piloto ? 'piloto.mp4' : 'proposta.json'),
     prompt: (id, ajuste, temSaida) => promptPerfil(id, ajuste, temSaida, { perfil: lerPerfil(id), pedido: lerPedido(id) }),
   });
-  const baixando = new Map(); // id → { pct, erro? }
+  const baixando = new Map(); // id → { pct, erro? }  (com erro = o download já parou: não conta como trabalho rodando)
+  const emDownload = (id) => baixando.has(id) && !baixando.get(id).erro;
 
   function completo(id) {
     const p = lerPerfil(id); if (!p) return null;
@@ -433,8 +434,8 @@ export function criarPerfis({ RAIZ: raiz = RAIZ, PROJETOS, criarEditor, baixarLi
       piloto: fs.existsSync(piloto) ? Math.round(fs.statSync(piloto).mtimeMs) : 0,
       pilotoVideo: fs.existsSync(path.join(PROJETOS, `video-piloto-${id}`)) ? `piloto-${id}` : null,
       pedido: lerPedido(id),
-      tarefa: e ? { status: e.status, resumo: e.resumo || null, erro: e.erro || null } : null,
-      baixando: baixando.get(id) || null,
+      tarefa: baixando.get(id)?.erro ? { status: 'erro', resumo: null, erro: `Não consegui baixar o vídeo do link: ${baixando.get(id).erro}` } : e ? { status: e.status, resumo: e.resumo || null, erro: e.erro || null } : null,
+      baixando: emDownload(id) ? baixando.get(id) : null,
       modeloArquivo: fs.existsSync(path.join(P, 'modelo-edicao.json')),
       // a legenda do modelo aprovado: os formulários aplicam ela ao escolher o perfil (senão o pedido vai com a legenda padrão da tela)
       modeloLegenda: (({ ativa, fonte, tamanho, tema, maiusculas, y } = {}) => ({ ativa, fonte, tamanho, tema, maiusculas, y }))(lerJson(path.join(P, 'modelo-edicao.json'))?.legenda || undefined),
@@ -468,6 +469,7 @@ export function criarPerfis({ RAIZ: raiz = RAIZ, PROJETOS, criarEditor, baixarLi
   // retomar = continuar uma criação que parou no meio (limite de uso da conta, programa fechado): não prepara o piloto de novo
   function iniciar(id, { ajuste = '', modelo = '', retomar = false } = {}) {
     const ped = lerPedido(id);
+    if (!emDownload(id)) baixando.delete(id); // começou de outro jeito: o erro do link antigo não vale mais
     if (ped.piloto && !ajuste && !retomar) prepararPiloto(id);
     return criador.iniciar(id, ajuste, modelo, '', { retomar });
   }
@@ -477,7 +479,7 @@ export function criarPerfis({ RAIZ: raiz = RAIZ, PROJETOS, criarEditor, baixarLi
     const corpo = async (lim = 2_000_000) => JSON.parse((await lerCorpo(req, lim)) || '{}');
     try {
       if ((rota === '/api/perfis' || rota === '/api/roteiro/perfis') && req.method === 'GET')
-        return json(res, 200, listarPerfis().map((p) => ({ ...p, criando: ['editando', 'na-fila'].includes(criador.status(p.id)) || baixando.has(p.id) }))), true;
+        return json(res, 200, listarPerfis().map((p) => ({ ...p, criando: ['editando', 'na-fila'].includes(criador.status(p.id)) || emDownload(p.id) }))), true;
       if ((rota === '/api/perfis' || rota === '/api/roteiro/perfis') && req.method === 'POST') return json(res, 200, salvarPerfil(await corpo())), true;
 
       // criar com a IA: a pasta + o pedido (os arquivos chegam depois por /arquivo; /gerar começa)
@@ -539,8 +541,8 @@ export function criarPerfis({ RAIZ: raiz = RAIZ, PROJETOS, criarEditor, baixarLi
         // link do YouTube: baixa primeiro (só o começo de vídeo longo) e depois começa
         const refLink = 'referencia-link.mp4';
         if (ped.link && !ajuste && !fs.existsSync(path.join(P, 'referencias', refLink))) {
-          if (baixando.has(id) && !baixando.get(id).erro) return json(res, 200, { status: 'baixando' }), true;
-          const job = { pct: 0 }; baixando.set(id, job);
+          if (emDownload(id)) return json(res, 200, { status: 'baixando' }), true;
+          const job = { pct: 0, em: Date.now() }; baixando.set(id, job);
           const tmp = path.join(P, 'trabalho', 'baixar');
           fs.mkdirSync(tmp, { recursive: true });
           baixarLink({ pasta: tmp, link: ped.link, de: 0, ate: 300, aoProgresso: (x) => { job.pct = x.pct ?? job.pct; } })
@@ -558,11 +560,16 @@ export function criarPerfis({ RAIZ: raiz = RAIZ, PROJETOS, criarEditor, baixarLi
         gravarJson(path.join(P, 'pedido.json'), pedido);
         return json(res, 200, iniciar(id, { ajuste, modelo: String(d.modelo || ''), retomar: d.retomar === true })), true;
       }
-      if (acao === '/edicao' && req.method === 'GET') return json(res, 200, criador.estado(id) || { status: baixando.has(id) ? 'na-fila' : null, etapas: baixando.has(id) ? [{ t: Date.now(), tipo: 'sistema', texto: baixando.get(id).erro ? `Não consegui baixar o vídeo: ${baixando.get(id).erro}` : `Baixando o vídeo de referência: ${baixando.get(id).pct || 0}%` }] : [] }), true;
+      if (acao === '/edicao' && req.method === 'GET') {
+        const b = baixando.get(id), est = criador.estado(id);
+        if (!b || ['editando', 'na-fila'].includes(est?.status)) return json(res, 200, est || { status: null, etapas: [] }), true;
+        const texto = b.erro ? `Não consegui baixar o vídeo do link: ${b.erro}` : `Baixando o vídeo de referência: ${b.pct || 0}%`;
+        return json(res, 200, { status: b.erro ? 'erro' : 'na-fila', ...(b.erro ? { erro: texto } : {}), etapas: [{ t: b.em, tipo: 'sistema', texto }] }), true;
+      }
       if (acao === '/cancelar' && req.method === 'POST') return json(res, 200, { ok: criador.cancelar(id) }), true;
       return false;
     } catch (e) { return json(res, 400, { erro: e.message }), true; }
   }
 
-  return { rotas, criador, ocupado: () => criador.ocupado() || baixando.size > 0 };
+  return { rotas, criador, ocupado: () => criador.ocupado() || [...baixando.keys()].some(emDownload) };
 }

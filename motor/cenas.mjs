@@ -22,6 +22,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { ffmpeg as caminhoFfmpeg } from './dependencias.mjs';
+import { cenaDePacote } from './estilos.mjs';
 
 const MOTOR = path.dirname(fileURLToPath(import.meta.url));
 export const RAIZ = path.resolve(MOTOR, '..');
@@ -38,14 +39,15 @@ export function tiposDoMotor() {
   } catch { return []; }
 }
 
-/** uma cena do usuário (null se não existe ou está incompleta) */
+/** uma cena do usuário ou de um estilo importado, motor\estilos.mjs (null se não existe ou está incompleta); a do usuário vale primeiro */
 export function lerCena(id) {
   if (!ID_OK.test(String(id))) return null;
-  const dir = path.join(PASTA_CENAS, id), info = lerJson(path.join(dir, 'cena.json')), js = path.join(dir, 'cena.js');
+  const minha = path.join(PASTA_CENAS, id), pac = fs.existsSync(path.join(minha, 'cena.js')) ? null : cenaDePacote(id);
+  const dir = pac?.dir || minha, info = lerJson(path.join(dir, 'cena.json')), js = path.join(dir, 'cena.js');
   if (!info || !fs.existsSync(js)) return null;
   const st = fs.statSync(js);
   return {
-    id, nome: info.nome || id, descricao: info.descricao || '', campos: info.campos || {}, usa3d: !!info.usa3d,
+    id, nome: info.nome || id, descricao: info.descricao || '', campos: info.campos || {}, usa3d: !!info.usa3d, continua: !!info.continua, pacote: pac?.pacote || null,
     durMin: Number(info.durMin) || null, exemplo: info.exemplo || null, criadaEm: info.criadaEm || null, atualizadaEm: new Date(st.mtimeMs).toISOString(),
     dir, arquivoJs: js, temPrevia: fs.existsSync(path.join(dir, 'previa.jpg')), temTeste: fs.existsSync(path.join(dir, 'teste', 'video_editado.mp4')),
   };

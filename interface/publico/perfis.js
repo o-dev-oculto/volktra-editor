@@ -53,7 +53,7 @@ const PF = (() => {
     if (!p) { r.textContent = perfis.length ? 'Escolha um perfil e o formulário se ajusta ao padrão do canal.' : 'Crie um perfil e cada vídeo do canal já sai no padrão dele.'; return; }
     const v = p.video || {};
     r.textContent = [FORMATOS[v.formato] && v.formato ? FORMATOS[v.formato] : '', v.orientacao === 'horizontal' ? '16:9' : v.orientacao === 'vertical' ? '9:16' : '',
-      v.regras ? `${v.regras} regra(s)` : '', v.webcam ? 'webcam do canal entra sozinha' : '', v.arquivos ? `${v.arquivos} arquivo(s) fixo(s)` : '', v.modelo ? 'modelo aprovado' : ''].filter(Boolean).join(' · ');
+      v.regras ? qtd(v.regras, 'regra') : '', v.webcam ? 'webcam do canal entra sozinha' : '', v.arquivos ? qtd(v.arquivos, 'arquivo fixo', 'arquivos fixos') : '', v.modelo ? 'modelo aprovado' : ''].filter(Boolean).join(' · ');
   }
   // Escolher um perfil = base nova do formulário: o que o perfil define entra; o que o perfil ANTERIOR tinha posto e este não define
   // volta ao padrão da tela (não fica "herança" do outro perfil). "Nenhum" desfaz o que o último perfil pôs.
@@ -78,7 +78,7 @@ const PF = (() => {
     const sm = form.querySelector('.sel-marca');
     if (sm && n.marca && [...sm.options].some((o) => o.value === n.marca)) { sm.value = n.marca; sm.dataset.mexeu = '1'; }
     else if (sm && a.marca && sm.value === a.marca) { sm.value = [...sm.options].find((o) => / \(padrão\)$/.test(o.textContent))?.value || ''; delete sm.dataset.mexeu; }
-    const lg = form.querySelector('.leg-config')?.parentElement?._leg; // legenda: a do modelo aprovado do perfil
+    const lg = form.querySelector('.leg-resumo')?.parentElement?._leg; // legenda: a do modelo aprovado do perfil
     if (lg && legModelo) lg.aplicar(legModelo); else if (lg && form._legDoPerfil) lg.limpar();
     form._legDoPerfil = !!legModelo;
     form._doPerfil = v;
@@ -218,7 +218,7 @@ const PF = (() => {
     $('#pf-ritmo').value = val('ritmo', null) ?? '';
     $('#pf-analise').value = val('analise');
     $('#pf-regras-roteiro').value = prop?.regrasRoteiro || atual.regras || '';
-    $('#pf-roteiro-info').innerHTML = `${(atual.modelos || []).length} roteiro(s)-modelo. Para anexar roteiros que são a cara do canal, use o menu <a class="ver-tr" onclick="irPara('roteiro')">Roteiro</a> (✎ Editar perfil).`;
+    $('#pf-roteiro-info').innerHTML = `${qtd((atual.modelos || []).length, 'roteiro-modelo', 'roteiros-modelo')}. Para anexar roteiros que são a cara do canal, use o menu <a class="ver-tr" onclick="irPara('roteiro')">Roteiro</a> (✎ Editar perfil).`;
     atual._regrasPropostas = prop && Array.isArray(pv.regras) ? pv.regras.map((r) => (typeof r === 'string' ? r : r?.texto)).filter(Boolean).filter((t) => !(v.regras || []).some((x) => x.texto === t)) : [];
     atual._webcamProposta = prop && pv.webcam ? pv.webcam : null;
     desenharRegras(); desenharArquivos(); desenharModelo(); desenharRefs(); desenharProposta(p);
@@ -231,9 +231,11 @@ const PF = (() => {
   function desenharProposta(p) {
     const caixa = $('#pf-proposta');
     const rodando = ['editando', 'na-fila'].includes(p?.tarefa?.status) || p?.baixando;
-    if (!p || (!p.proposta && !rodando && !p.piloto)) { caixa.classList.add('escondido'); return; }
+    const falhou = !rodando && p?.tarefa?.status === 'erro' && !p.proposta;
+    if (!p || (!p.proposta && !rodando && !p.piloto && !falhou)) { caixa.classList.add('escondido'); return; }
     caixa.classList.remove('escondido');
-    caixa.innerHTML = rodando
+    caixa.innerHTML = falhou ? `<b>⚠ A criação deste perfil parou.</b> <p class="pf-resumo-ia">${esc(p.tarefa.erro || '')}</p><button class="botao fantasma" id="pf-acompanhar">Ver e tentar de novo</button>`
+      : rodando
       ? `<b>⏳ A IA está montando este perfil.</b> <button class="botao fantasma" id="pf-acompanhar">Acompanhar</button>`
       : `${p.proposta ? '<b>🟡 A IA preparou este perfil.</b> Confira os campos abaixo (as regras sugeridas estão marcadas) e clique em <b>Salvar perfil</b>.' : '<b>Vídeo piloto do perfil.</b>'}
          ${p.tarefa?.resumo ? `<p class="pf-resumo-ia">${esc(p.tarefa.resumo.replace(/\*\*/g, ''))}</p>` : ''}

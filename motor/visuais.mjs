@@ -11,6 +11,7 @@
 // =====================================================================================
 import { fileURLToPath } from 'node:url';
 import { carregarPremium } from './premium.mjs';
+import { somarEstilos } from './estilos.mjs';
 
 // O PROGRAMA traz só o básico: a paleta Volktra, o estilo Explicativo e o corte seco.
 // Estilos, paletas e transições prontos vêm do KIT PREMIUM (premium\visuais.mjs) ou são criados pelo usuário
@@ -52,6 +53,8 @@ if (KIT) {
   Object.assign(TRANSICOES, KIT.TRANSICOES || {});
   if (KIT.TRANSICOES_MISTURA) TRANSICOES_MISTURA = KIT.TRANSICOES_MISTURA;
 }
+// ---------- estilos importados prontos (.zip → estilos\<id>\, motor\estilos.mjs)
+somarEstilos(ESTILOS, PALETAS);
 // transição padrão: a do estilo; sem o kit, o corte seco
 export const TRANSICAO_PADRAO = TRANSICOES.deslizar ? 'deslizar' : 'corte';
 

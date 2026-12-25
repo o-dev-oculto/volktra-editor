@@ -19,6 +19,7 @@ import { resolverTema } from '../motor/temas.mjs';
 import { lerMarca } from '../motor/marca.mjs';
 import { tamanhoVisto } from '../motor/dependencias.mjs';
 import { avisarWindows, tituloDo } from './avisos-windows.mjs';
+import { nomeIA } from './ias.mjs';
 import { guardar, marcar, voltar, descartar, encerrar } from './reserva.mjs';
 
 const lerJson = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^﻿/, '')); } catch { return null; } };
@@ -86,7 +87,7 @@ export function criarEditorTela({ RAIZ, pastaDoProjeto, ffmpeg, enviarArquivo, e
 
   function aplicar(id, d) {
     if (jobs.get(id)?.rodando) throw new Error('Já estou gerando esse vídeo.');
-    if (editorClaude.status(id) === 'editando' || editorClaude.status(id) === 'na-fila') throw new Error('O Claude está editando esse vídeo agora. Espere terminar.');
+    if (editorClaude.status(id) === 'editando' || editorClaude.status(id) === 'na-fila') throw new Error(`O ${nomeIA()} está editando esse vídeo agora. Espere terminar.`);
     const { P, cfg } = abrir(id);
     const arq = path.join(P, 'edicao.json');
     // textos que pulam, sons e ajustes simples

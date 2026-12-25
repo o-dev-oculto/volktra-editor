@@ -4,6 +4,8 @@
 // ATENÇÃO (videos.update): o snippet enviado SUBSTITUI o atual. Campo que não for reenviado é apagado. Por isso o
 // snippet é relido do Google na hora de salvar e as mudanças são aplicadas por cima (montarUpdate).
 
+import { nomeIA } from '../ias.mjs';
+
 export const LIMITES = { titulo: 100, descricao: 5000, tags: 500 };
 // campos do snippet que o YouTube aceita no update (o resto é só leitura)
 const GRAVAVEIS = ['title', 'description', 'tags', 'categoryId', 'defaultLanguage', 'defaultAudioLanguage'];
@@ -147,8 +149,8 @@ export function promptSeo(ctx) {
 /** lê a resposta do Claude (aceita JSON dentro de ```json ... ```) */
 export function lerSugestoes(texto) {
   const m = String(texto).match(/\{[\s\S]*\}/);
-  if (!m) throw new Error('O Claude não respondeu no formato esperado. Tente de novo.');
-  let j; try { j = JSON.parse(m[0]); } catch { throw new Error('O Claude não respondeu no formato esperado. Tente de novo.'); }
+  if (!m) throw new Error(`O ${nomeIA()} não respondeu no formato esperado. Tente de novo.`);
+  let j; try { j = JSON.parse(m[0]); } catch { throw new Error(`O ${nomeIA()} não respondeu no formato esperado. Tente de novo.`); }
   return (j.opcoes || []).slice(0, 3).map((o) => ({
     titulo: String(o.titulo || '').replace(/[<>]/g, '').slice(0, 100), descricao: String(o.descricao || '').replace(/[<>]/g, '').slice(0, 5000), tags: limparTags(o.tags || []),
   })).filter((o) => o.titulo);

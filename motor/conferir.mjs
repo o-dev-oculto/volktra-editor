@@ -7,7 +7,7 @@
 //   node motor\conferir.mjs --pasta video-NOME --de ARQUIVO    confere outro arquivo (original, narração...)
 //   node motor\conferir.mjs --pasta video-NOME --palavras      lista as palavras do palavras.json com o número
 //                                                              (o número é o usado em "correcoes" do edicao.json)
-//   node motor\conferir.mjs --pasta voz-NOME                   confere a voz aprimorada (voz_aprimorada.wav)
+//   node motor\conferir.mjs --pasta voz-NOME                   confere a voz aprimorada (voz_aprimorada.wav) ou, sem ela, a gerada (voz_gerada.wav)
 //
 // Mede: resolução, proporção, fps, codecs, duração, volume (LUFS integrado), pico (dBTP), silêncios longos e o RITMO
 // (trechos parados e planos longos: motor\ritmo.mjs; --sem-ritmo pula essa parte).
@@ -47,7 +47,7 @@ if (tem('palavras')) {
 
 // ------------------------------------------------------------------ qual arquivo conferir
 const ehVoz = path.basename(PASTA).startsWith('voz-');
-const padrao = ehVoz ? 'voz_aprimorada.wav' : (CFG.saida || 'video_editado.mp4');
+const padrao = ehVoz ? (!fs.existsSync(path.join(PASTA, 'voz_aprimorada.wav')) && fs.existsSync(path.join(PASTA, 'voz_gerada.wav')) ? 'voz_gerada.wav' : 'voz_aprimorada.wav') : (CFG.saida || 'video_editado.mp4');
 const ARQ = path.resolve(PASTA, arg('de', padrao));
 if (!fs.existsSync(ARQ)) { console.log('Não achei', ARQ); process.exit(1); }
 const conferindoSaida = !arg('de') && !ehVoz;

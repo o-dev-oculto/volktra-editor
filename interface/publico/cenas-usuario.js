@@ -35,7 +35,7 @@ const CU = (() => {
     const n = d.cenas.length;
     $('#contador-cenas') && ($('#contador-cenas').textContent = n);
     grade.innerHTML = n ? d.cenas.map((c) => cartao(c, d.testando)).join('')
-      : '<div class="vazio" style="padding:30px">Nenhuma cena criada ainda. Quando você pedir num vídeo animado algo que o programa ainda não tem (ex.: <i>um sistema solar em 3D com a câmera girando</i>), o Claude cria a cena e ela aparece aqui.</div>';
+      : `<div class="vazio" style="padding:30px">Nenhuma cena criada ainda. Quando você pedir num vídeo animado algo que o programa ainda não tem (ex.: <i>um sistema solar em 3D com a câmera girando</i>), o ${nomeIA()} cria a cena e ela aparece aqui.</div>`;
     if (d.testando && !d.testando.erro) timer = setTimeout(carregar, 2500); // acompanha o teste
   }
 

@@ -8,6 +8,10 @@ description: Áudio do VolktraEditor — aprimorar a narração (voz.mjs), efeit
 > **Kit Premium:** as músicas e os efeitos/ambientes prontos citados aqui vêm do Kit Premium (pasta `premium\`). Sem ela, só existem os que o usuário
 > importou (`node motor\sons.mjs`, `node motor\efeitos.mjs`); com ela, veja os pacotes novos em `premium\docs\kit.md`.
 
+## Narração gerada pelo texto (só quando o usuário pedir)
+`node motor\gerar-voz.mjs --texto roteiro.txt --nome "Nome" --voz F1` → `projetos\voz-nome\voz_gerada.wav` (já limpa: não precisa do Aprimorar voz). Vozes, personagens,
+pausas e pronúncia: `.claude\docs\gerar-voz.md`. `"vozGerada": true` no pedido → a legenda do post avisa que a voz é de IA.
+
 ## Narração do usuário → aprimorar antes de usar
 > Várias vozes (um áudio por personagem): `motor\personagens.mjs` corta, monta e iguala o volume (-18 LUFS cada voz). Ver a skill **video-animado**.
 

@@ -65,7 +65,7 @@ Todo conteúdo gerado é **mobile-first, vertical, proporção 9:16**.
 
 ### VERSÃO GRÁTIS × KIT PREMIUM
 - O programa (motor + todos os menus) é grátis e vem com as **bibliotecas vazias**: só o estilo `padrao` (Explicativo), a transição
-  `corte`, a paleta `volktra`, o tema de legenda `classico` e as fontes do programa. O usuário cria o resto: estilos (Importar biblioteca),
+  `corte`, a paleta `volktra`, o tema de legenda `classico` e as fontes do programa. O usuário cria o resto: estilos (Importar biblioteca) ou importa um pronto (.zip, Estilos de vídeo),
   sons e músicas (Sons e músicas), fontes (Fontes).
 - O **Kit Premium** é a pasta **`premium\`** na pasta principal (`premium\kit.json` = instalado). O motor soma o que tem lá sozinho
   (`motor\premium.mjs`): estilos, paletas e transições, as músicas e os efeitos gerados por código, temas e jeitos de legenda, filtros de cor,
@@ -87,8 +87,10 @@ Todo conteúdo gerado é **mobile-first, vertical, proporção 9:16**.
   O usuário pode trocar a IA que o programa chama (Codex, Antigravity, Gemini CLI: `interface\ias.mjs`, ver `.claude\docs\ias.md`);
   elas seguem este CLAUDE.md e as skills igual. Este arquivo e `.claude\skills\` continuam sendo a fonte; o `AGENTS.md` (o que as
   outras IAs leem) é gerado por `node motor\agentes.mjs`: **skill nova ou descrição de skill mudada → rodar ele**.
-- **Proibido usar IA paga externa (APIs)**: nada de gerar voz, imagem ou vídeo por IA.
-  **A voz é gravada pelo próprio usuário.**
+- **Proibido usar IA paga externa (APIs)** e gerar imagem ou vídeo por IA. Exceção: **"Criar com IA" do menu Thumbnail**, que
+  desenha pela conta que o usuário já tem (Claude por código, Antigravity ou Codex; sem API), só quando ele pede; nunca usar em vídeo por conta própria.
+- **A voz é gravada pelo usuário ou gerada por ele no menu Gerar voz** (modelo local Supertonic 3, `motor\gerar-voz.mjs`, sem API; ver `.claude\docs\gerar-voz.md`).
+  O Claude só gera voz quando o usuário pede; pedido sem narração continua sem voz. Nunca imitar a voz de uma pessoa real.
 
 ### Áudio
 - Efeitos sonoros e música **gerados por código em Node** (efeitos no **`motor\efeitos.mjs`**; música no **`motor\musica.mjs`**)
@@ -156,6 +158,8 @@ O usuário diz qual formato quer ANTES de pedir a edição. **Se ele não disser
 - Webcam por cima (`pedido.webcam`) e o recorte o `editar.mjs` já lê do pedido. Pessoa na câmera (`pedido.fundoNovo`): o app já gerou
   `trabalho\fundo.mp4` → `"video": "trabalho/fundo.mp4"` e `"recorte": false`. Detalhes: `.claude\skills\editar-video\referencia.md`.
 - "Chamada no final" vazia no pedido → o Claude escolhe uma que combine com o assunto.
+- `"vozGerada": true` no pedido (narração do menu Gerar voz) → a legenda do post termina com "Narração com voz gerada por IA." (regra da licença da voz)
+  e a última mensagem lembra o usuário de marcar isso na plataforma.
 - Avisar o usuário: vídeo de baixa resolução, conteúdo de terceiros (direitos), e-mail/senha/dado pessoal na tela,
   números/leis/prazos que o Claude completou sozinho.
 - **Rodando pelo botão "Editar agora" não há ninguém para responder:** nunca perguntar; decidir, anotar e listar as dúvidas na
@@ -196,7 +200,7 @@ O que é GLOBAL fica fora, na pasta principal; o que é de UM vídeo fica na pas
 pasta principal. A pasta principal fica só com:
 ```
 Abrir VolktraEditor.bat · Instalar VolktraEditor.bat · Atualizar VolktraEditor.bat · LEIA-ME.txt · README.md · LICENSE · CLAUDE.md · AGENTS.md · package.json · package-lock.json
-.claude\  cenas\  exemplos\  fontes\  interface\  licencas\  modelos-voz\  motor\  node_modules\  premium\ (só com o Kit Premium)  projetos\  sons\
+.claude\  cenas\  estilos\  exemplos\  fontes\  interface\  licencas\  modelos-voz\  motor\  node_modules\  premium\ (só com o Kit Premium)  projetos\  sons\
 ```
 - **`exemplos\`** — os MODELOS de `edicao.json` (é daqui que se copia ao montar um vídeo novo):
   `somente-video`, `video-narracao`, `tutorial` (só o edicao.json, sem vídeo), `animado` (estilo Explicativo, com `Gerar exemplo animado.bat`),
@@ -211,12 +215,14 @@ Abrir VolktraEditor.bat · Instalar VolktraEditor.bat · Atualizar VolktraEditor
 - `motor\` — scripts que servem para todos os vídeos (`transcrever.mjs`, `editar.mjs`, `tutorial.mjs`,
   `tutorial.html`, `animado.mjs`, `animado.html`, `visuais.mjs` (paletas, ícones, estilos de edição e transições),
   `premium.mjs` (carrega o Kit Premium), `amostras-transicoes.mjs`, `previas-estilos.mjs` (prévias em pé/deitada de cada estilo), `folha.mjs`, `fontes.mjs`, `temas.mjs`,
-  `voz.mjs`, `conferir.mjs`, `juntar.mjs`, `ritmo.mjs` (trechos parados), `cortes-animado.mjs` (cortes em pé de animado), `personagens.mjs` (história com várias vozes: junta o áudio de cada personagem na ordem do roteiro), `enxugar.mjs` (corta pausas/vícios), `fala.mjs` (tira [Música] e laços do Whisper), `aovivo.mjs` (grava live ao vivo), `chat.mjs` (chat da live), `marca.mjs` (Brand Kit), `cortes.mjs` (vídeo longo → curtos),
+  `voz.mjs`, `gerar-voz.mjs` (texto → narração), `falado.mjs` (número, preço, data e sigla por extenso), `conferir.mjs`, `juntar.mjs`, `ritmo.mjs` (trechos parados), `andamento.mjs` (porcentagem para a tela), `cortes-animado.mjs` (cortes em pé de animado), `personagens.mjs` (história com várias vozes: junta o áudio de cada personagem na ordem do roteiro), `recorte.mjs` (recorta a pessoa de uma foto, para a thumbnail), `enxugar.mjs` (corta pausas/vícios), `fala.mjs` (tira [Música] e laços do Whisper), `aovivo.mjs` (grava live ao vivo), `chat.mjs` (chat da live), `marca.mjs` (Brand Kit), `cortes.mjs` (vídeo longo → curtos),
   `carrossel.mjs` (slides em imagem), `midia.mjs` (banco de mídia livre), `cenas.mjs` (cenas do usuário), `efeitos.mjs` (efeitos sonoros), `musica.mjs` (músicas), `sons.mjs` (biblioteca de sons do
   usuário), `dependencias.mjs`, `instalar.mjs`, `bibliotecas.mjs` (confere/reinstala o node_modules), `consertar.mjs`, `oficina.mjs` (atualizar/voltar/consertar com o programa fechado)) + `motor\modelos\` (modelo local de ruído).
 - `cenas\` — cenas de vídeo animado criadas pelo Claude para o usuário (`cenas\<id>\cena.js` + `cena.json`; menu Cenas). É do usuário:
   fora do git e do pacote, a atualização nunca mexe. Criada sozinha na 1ª cena.
-- `modelos-voz\` — modelos do Whisper (baixados pelo instalador). `node_modules\` — bibliotecas (o instalador refaz).
+- `estilos\` — estilos importados prontos (.zip; Estilos de vídeo → Importar estilo pronto; `motor\estilos.mjs`, `.claude\docs\bibliotecas.md`). Também é do
+  usuário. Vídeo com um deles: ler antes o `estilos\<id>\GUIA.md`.
+- `modelos-voz\` — modelos do Whisper (baixados pelo instalador) e as vozes do menu Gerar voz (~400 MB, só para quem usa). `node_modules\` — bibliotecas (o instalador refaz).
 - `projetos\voz-<nome>\` — uma pasta por narração aprimorada (ver "APRIMORADOR DE VOZ").
 - Uma pasta `video-*` com um arquivo `oculto.txt` não aparece em "Meus vídeos". Apagar o `oculto.txt` faz voltar.
 - `interface\` — a interface gráfica (servidor + tela).
@@ -246,7 +252,8 @@ Os detalhes de cada área ficam fora deste arquivo (para ele não pesar em todo 
 | Carrossel / post | `.claude\skills\carrossel\referencia.md` |
 | Kit Premium (só quando a pasta `premium\` existe): legenda gigante/emoji/colorida/tremer, elementos por cima, filtros de cor, modelos por área, ganchos, músicas e sons novos | `premium\docs\kit.md` |
 | Aprimorar voz | `.claude\docs\voz.md` |
-| Fontes, sons e músicas, temas da legenda | `.claude\docs\bibliotecas.md` |
+| Gerar voz (texto → narração no computador, uma voz ou uma por personagem) | `.claude\docs\gerar-voz.md` |
+| Fontes, sons e músicas, temas da legenda, cenas do usuário, estilos importados prontos (.zip) | `.claude\docs\bibliotecas.md` |
 | Minha marca (Brand Kit) | `.claude\docs\marca.md` |
 | Perfis de canal (o padrão de cada canal para roteiro e vídeo: regras, modelo aprovado, arquivos fixos, "⭐ Guardar no perfil") | `.claude\docs\perfis.md` |
 | Editor de linha do tempo (🎬 Editor) e Editor de cenas do vídeo animado | `.claude\docs\editor-tela.md` |

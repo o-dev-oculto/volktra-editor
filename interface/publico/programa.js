@@ -37,6 +37,7 @@ const CI = (() => {
     return `<div class="ci-topo"><b>${esc(x.nome)}</b><small>${esc(x.empresa)}${x.versao ? ` · ${esc(x.versao)}` : ''}</small></div>`
       + `<div class="ci-situacao ${cls}">${sit}${x.escolhida ? ' · em uso' : ''}</div>`
       + `<p class="ci-plano">${esc(x.plano)}${x.emTeste ? ' No VolktraEditor, ainda está em teste.' : ''}</p>`
+      + (x.soDesktop ? '<p class="ci-plano">Você tem o app Claude, mas aqui quem trabalha é o <b>Claude Code</b>, que é outro programa. A conta é a mesma: clique em Instalar e depois entre com ela.</p>' : '')
       + (t ? `<div class="ci-tarefa ${t.estado}">${esc(t.texto)}<span class="ci-linha">${esc(t.linha || '')}</span></div>` : '')
       + (rodando && t.url ? `<div class="ci-links">${l('abrir', 'Abrir a página de login de novo')}</div>` : '')
       + (rodando && t.pedeCodigo ? '<div class="ci-codigo"><input class="campo" data-campo="codigo" autocomplete="off" placeholder="Se a página mostrar um código, cole aqui"><button class="botao" data-acao="codigo">Enviar</button></div>' : '')
@@ -224,7 +225,7 @@ const BV = (() => {
         timer = setTimeout(olhar, 1200);
       };
       olhar();
-    } else moldura('Tudo pronto', 'Comece por "Editar vídeo" se já tem uma gravação, ou por "Vídeo animado" para criar um do zero. Se algo der errado, abra "Saúde do programa" no menu.',
+    } else moldura('Tudo pronto', 'Comece por "Editar um vídeo" se já tem uma gravação, ou por "Criar do zero" se só tem a ideia. Se algo der errado, abra Configurações → Saúde do programa.',
       '', '<button class="ci-link" data-ir="2">Voltar</button><button class="botao" data-ir="fim">Começar a usar</button>');
   }
   caixa.onclick = async (ev) => {

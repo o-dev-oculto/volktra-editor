@@ -223,7 +223,7 @@ const CE = (() => {
     $c('#ce-aplicar').disabled = !n || !!j?.rodando; $c('#ce-descartar').disabled = !n;
     $c('#ce-aplicar').title = j?.rodando ? 'Espere terminar o que está rodando.' : n ? '' : 'Mude alguma cena primeiro.';
     if (j?.rodando) return;
-    $c('#ce-status').textContent = n ? `${n} alteração(ões) não aplicada(s)` : 'Sem alterações';
+    $c('#ce-status').textContent = n ? qtd(n, 'alteração não aplicada', 'alterações não aplicadas') : 'Sem alterações';
     const e = $c('#ce-estimativa');
     if (!n) { e.textContent = ''; return; }
     if (!est) { e.textContent = 'calculando…'; return; }
@@ -273,7 +273,7 @@ const CE = (() => {
   }
   async function aplicar() {
     const tempo = est ? (est.segundos >= 90 ? `~${Math.round(est.segundos / 60)} min` : `~${est.segundos} s`) : '';
-    if (!await confirmar(`Aplicar as mudanças e gerar o vídeo de novo?\n\nRoda no seu computador, sem o Claude.${est ? `\nVai desenhar ${est.faltam} de ${est.pedacos} pedaços de 5 s (o resto é aproveitado) · ${tempo}.` : ''}\nO vídeo pronto atual só é trocado no fim.`)) return;
+    if (!await confirmar(`Aplicar as mudanças e gerar o vídeo de novo?\n\nRoda no seu computador, sem o ${nomeIA()}.${est ? `\nVai desenhar ${est.faltam} de ${est.pedacos} pedaços de 5 s (o resto é aproveitado) · ${tempo}.` : ''}\nO vídeo pronto atual só é trocado no fim.`)) return;
     voltarAoVideo(); v().pause(); v().removeAttribute('src'); delete v().dataset.src; v().load(); // o Windows não deixa trocar um arquivo aberto
     try { E.job = await postar('aplicar'); acompanhar(); } catch (e) { avisar(e.message); if (E.video) v().src = E.video; }
   }

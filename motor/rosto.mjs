@@ -61,6 +61,9 @@ async function detectar(S, rgb, dw, dh) {
   return finais.map((f) => ({ cx: (f.x0 + f.x1) / 2, cy: (f.y0 + f.y1) / 2, w: f.x1 - f.x0, h: f.y1 - f.y0, p: f.p })).filter((f) => f.h >= 0.03 && f.cx > 0 && f.cx < 1);
 }
 
+/** rostos de uma imagem parada (rgb de no máximo 640x480), para o recorte.mjs; sem o detector = nenhum */
+export async function detectarRostos(rgb, w, h) { const S = await carregar(); return S ? detectar(S, rgb, w, h) : []; }
+
 /** volume da voz em dB, 10 vezes por segundo (o mesmo trecho) */
 function envelopeVoz(ffmpeg, video, ini, dur) {
   return new Promise((ok) => {

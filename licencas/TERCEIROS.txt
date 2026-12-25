@@ -14,6 +14,12 @@ INCLUIDOS NESTE PACOTE
   Recorte de pessoa (baixado no 1o uso do "Pessoa na camera" para modelos-voz\Xenova\modnet)
     MODNet (ZHKKKe, github.com/ZHKKKe/MODNet), versao ONNX Xenova/modnet do Hugging Face - licenca Apache-2.0.
 
+  Vozes do menu Gerar voz (baixadas quando o usuario pede, para modelos-voz\Supertone\supertonic-3)
+    Supertonic 3 (Supertone Inc., huggingface.co/Supertone/supertonic-3) - licenca BigScience Open RAIL-M
+    (texto em licencas\supertonic-3.txt). Uso comercial liberado, com regras: quem usa precisa segui-las (Anexo A), entre elas
+    nao enganar nem prejudicar ninguem, nao imitar pessoa real sem autorizacao e avisar que o conteudo foi gerado por maquina.
+    As amostras em interface\publico\vozes-ia\ foram geradas com esse modelo.
+
 BAIXADOS PELO INSTALADOR (nao vem dentro do pacote)
   three.js 0.170.0 ............ MIT
   Playwright 1.48.2 ........... Apache License 2.0

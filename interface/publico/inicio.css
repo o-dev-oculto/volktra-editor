@@ -1,0 +1,70 @@
+/* VolktraEditor — Início, menu em grupos, "Mais opções", resumo/janela da legenda e o rodapé fixo dos formulários.
+   Cores: o verde é só do botão principal e do que está escolhido (ver tema.css). */
+
+/* ---------- menu em grupos ---------- */
+.menu-item > span:not(.contador) { flex: 1; }
+.menu-item .menu-seta { width: 15px; height: 15px; margin-left: auto; color: var(--texto-3); transition: transform .2s; }
+.menu-grupo[aria-expanded="true"] .menu-seta { transform: rotate(90deg); }
+.menu-sub { display: none; margin: 2px 0 8px 21px; padding-left: 10px; border-left: 1px solid rgba(255, 255, 255, .09); }
+.menu-grupo[aria-expanded="true"] + .menu-sub { display: block; }
+.menu-sub .menu-item { padding: 8px 10px; font-size: var(--letra-p); white-space: normal; line-height: 1.3; }
+.menu-sub .menu-item svg { display: none; }
+/* a tela aberta está num grupo fechado: o grupo fica marcado */
+.menu-grupo[aria-expanded="false"]:has(+ .menu-sub .ativo) { color: var(--texto); }
+/* ponto de aviso (versão nova, problema na Saúde): no item e, com o grupo fechado, no grupo */
+.menu-item.com-alerta::after, .menu-grupo[aria-expanded="false"]:has(+ .menu-sub .com-alerta) > span::after {
+  content: ''; display: inline-block; width: 8px; height: 8px; margin-left: 8px; border-radius: 50%; background: #ffb347; vertical-align: middle; }
+body.menu-mini .menu-sub { margin: 2px 0 8px; padding: 4px 0; border: 0; border-radius: var(--canto-m); background: rgba(255, 255, 255, .03); }
+body.menu-mini .menu-sub .menu-item { padding: 8px 0; font-size: 0; }
+body.menu-mini .menu-sub .menu-item svg { display: block; width: 18px; height: 18px; }
+body.menu-mini .menu-seta, body.menu-mini .menu-grupo > span { display: none; }
+body.menu-mini .menu-item.com-alerta::after { position: absolute; top: 4px; right: 4px; margin: 0; }
+
+/* ---------- Início ---------- */
+#tela-inicio h1 { margin: 10px 0 28px; }
+.ini-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 1240px; }
+.ini-cartao { display: grid; gap: 4px; justify-items: start; padding: 26px 24px; min-height: 164px; align-content: end; text-align: left; cursor: pointer;
+  border: 1px solid var(--borda-vidro, var(--linha)); border-radius: var(--canto-g); background: rgba(255, 255, 255, .025); transition: background .2s, border-color .2s, transform .2s; }
+.ini-cartao svg { width: 32px; height: 32px; margin-bottom: 14px; color: var(--texto-2); transition: color .2s; }
+.ini-cartao b { font-size: var(--letra-g); } .ini-cartao span { color: var(--texto-2); font-size: var(--letra-n); line-height: 1.4; }
+.ini-cartao:hover { background: rgba(255, 255, 255, .055); border-color: rgba(255, 255, 255, .2); transform: translateY(-2px); } .ini-cartao:hover svg { color: var(--texto); }
+.ini-topo { display: flex; align-items: baseline; justify-content: space-between; max-width: 1240px; margin: 40px 0 14px; } .ini-topo h2 { margin: 0; font-size: var(--letra-m); }
+.ini-topo .ver-tr { border: 0; background: none; padding: 0; }
+.ini-ultimos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; max-width: 1240px; }
+.ini-video { display: grid; gap: 3px; padding: 0 0 12px; text-align: left; border: 1px solid var(--borda-vidro, var(--linha)); border-radius: var(--canto-m); background: rgba(255, 255, 255, .025); cursor: pointer; overflow: hidden; transition: border-color .2s; }
+.ini-video:hover { border-color: rgba(255, 255, 255, .22); }
+.ini-video b, .ini-video small { padding: 0 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ini-video b { margin-top: 9px; font-size: var(--letra-n); }
+.ini-video small { color: var(--texto-3); font-size: var(--letra-p); } .ini-video small.erro, .ini-video small.enviando { color: var(--vermelho); } .ini-video small.aguardando, .ini-video small.revisar { color: var(--amarelo); }
+.ini-mini { position: relative; display: grid; place-items: center; height: 128px; background: #0a0c0a; font-size: var(--letra-gg); } .ini-mini i { font-style: normal; opacity: .45; }
+.ini-mini img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+@media (max-width: 1100px) { .ini-grade, .ini-ultimos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- "Mais opções" ---------- */
+.formulario:not(.mais) .so-mais { display: none; }
+.bloco > h2:not(:has(.num)) + .dica { margin-left: 0; } /* sem número, o texto alinha com o título */
+.mais-opcoes { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 16px 20px; border: 1px solid var(--linha); border-radius: var(--raio); background: none; cursor: pointer; }
+.mais-opcoes:hover { background: rgba(255, 255, 255, .04); } .mais-opcoes svg { width: 20px; height: 20px; flex: none; color: var(--texto-2); transition: transform .2s; }
+.mais .mais-opcoes svg { transform: rotate(90deg); } .mais-opcoes small { display: block; margin-top: 3px; color: var(--texto-2); font-size: var(--letra-p); line-height: 1.45; }
+
+/* ---------- legenda: resumo no formulário + janela ---------- */
+.leg-resumo { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.leg-amostra { position: relative; flex: none; width: 190px; height: 84px; border-radius: var(--canto-m); overflow: hidden; background: radial-gradient(100% 90% at 50% 20%, #343a35, #131613 75%); }
+.leg-amostra .leg-texto { top: 50%; text-shadow: 2px 2px 0 rgba(0, 0, 0, .45); } .leg-amostra.desligada .leg-texto { display: none; }
+.leg-resumo-txt { flex: 1; min-width: 170px; } .leg-resumo-txt b { display: block; font-size: var(--letra-n); } .leg-resumo-txt small { display: block; margin-top: 3px; color: var(--texto-2); font-size: var(--letra-p); }
+.leg-resumo .leg-abrir { padding: 11px 18px; font-size: var(--letra-n); }
+.leg-janela .painel-edicao { width: min(1080px, calc(100vw - 32px)); } .leg-janela h2 { margin: 0; font-size: var(--letra-g); }
+.leg-rolagem { overflow-y: auto; min-height: 0; padding-right: 6px; } .leg-fim { display: flex; justify-content: flex-end; }
+.leg-janela .leg-previa-col { position: sticky; top: 0; }
+
+/* ---------- rodapé fixo dos formulários: Enviar + o que falta ---------- */
+.tela:has(> .formulario > .acoes:last-child) { padding-bottom: 0; }
+.formulario > .acoes:has(> .enviar, > #r-gerar) { position: sticky; bottom: 0; z-index: 4; flex-wrap: wrap; margin: 8px -44px 0; padding: 14px 44px; background: #0a0c0b; border-top: 1px solid var(--linha); }
+.falta-item { margin-left: 6px; padding: 4px 11px; border: 1px solid rgba(255, 209, 102, .4); border-radius: 99px; background: none; color: #ffd166; font: inherit; font-size: var(--letra-p); cursor: pointer; }
+.falta-item:hover { background: rgba(255, 209, 102, .12); }
+.bloco.chamar-bloco { animation: chamar-bloco 1.4s ease; }
+@keyframes chamar-bloco { 0%, 60% { border-color: #ffd166; box-shadow: 0 0 0 1px #ffd166; } }
+@media (max-width: 760px) {
+  .ini-grade, .ini-ultimos { grid-template-columns: 1fr; }
+  .menu-sub { width: 100%; }
+  .formulario > .acoes:has(> .enviar, > #r-gerar) { margin: 8px -16px 0; padding: 12px 16px; }
+}

@@ -25,7 +25,7 @@
 //   --texto com pedido.modo "melhores" (ou --curtos) lista também os ⚡ pedaços curtos mais fortes do vídeo inteiro.
 //   Os tempos (inicio/fim/carimbos) são sempre os do vídeo longo: o script converte para o tempo de cada corte,
 //   inclusive depois de cortar as pausas.
-//   layout (live com webcam): { tipo, cam, jogo, proporcaoCam, legenda, canto, focoX } — ver motor\layout.mjs.
+//   layout (live com webcam): { tipo, cam, jogo, proporcaoCam, legenda, canto, focoX, formatoCam, borda, corBorda } — ver motor\layout.mjs.
 //     Sem "layout" no edicao.json, usa o do pedido.json (marcado na tela). Monta cam + jogo em 9:16 no mesmo passo do recorte.
 //   --texto também marca os trechos de ÁUDIO ALTO (🔊: gritos, risadas, empolgação) — bom sinal de momento forte em live —
 //   e os MOMENTOS DE IMAGEM (🎬TELA: morte, vitória, susto, explosão na tela; motor\visual.mjs; --sem-imagem pula).
@@ -44,6 +44,7 @@ import { filtroLayout } from './layout.mjs';
 import { medirVisual, momentosVisuais, TIPOS_VISUAL } from './visual.mjs';
 import { caminhoRosto, comandosCrop } from './rosto.mjs';
 import { origemAnimada, preparar as prepararAnimado, trechoVertical } from './cortes-animado.mjs';
+import { andar, passarAdiante } from './andamento.mjs';
 
 const MOTOR = path.dirname(fileURLToPath(import.meta.url));
 const FFMPEG = exigirFfmpeg();
@@ -206,11 +207,19 @@ if (LAY) console.log(`Layout de live: ${LAY.layout.tipo} (legenda ${LAY.layout.l
 const codecs = [['h264_nvenc', '-preset', 'p5', '-rc', 'vbr', '-cq', '17', '-b:v', '0'], ['h264_qsv', '-global_quality', '18'], ['h264_amf', '-quality', 'quality'], ['libx264', '-preset', 'veryfast', '-crf', '16']];
 const rodarNode = (script, pasta) => spawnSync(process.execPath, [path.join(MOTOR, script), '--pasta', pasta], { stdio: 'inherit' }).status === 0;
 const falhas = [];
+// para a tela: "Corte 2 de 5 · Gravando..." e quanto os outros devem levar (pela média dos que já saíram; no 1º ainda não dá para saber)
+const aFazer = CORTES.filter((c, i) => !c.descartado && (!so || so.has(i + 1))).length, tCortes = Date.now(); let nCorte = 0;
 
 for (const [k, c] of CORTES.entries()) {
   const n = k + 1;
   if (so && !so.has(n)) continue;
   const nn = String(n).padStart(2, '0');
+  if (!c.descartado) {
+    const prefixo = aFazer > 1 ? `Corte ${nCorte + 1} de ${aFazer}` : '', faltamCortes = aFazer - nCorte - 1;
+    andar([prefixo, 'Separando o trecho'].filter(Boolean).join(' · '), null, { pasta: PASTA });
+    passarAdiante({ pasta: PASTA, prefixo, depois: !faltamCortes ? 0 : nCorte ? (Date.now() - tCortes) / 1000 / nCorte * faltamCortes : null });
+    nCorte++;
+  }
   // descartado na revisão (tela): some da pasta cortes e da lista (o item fica no edicao.json, para os números não mudarem)
   if (c.descartado) {
     if (fs.existsSync(DIR_SAIDA)) for (const f of fs.readdirSync(DIR_SAIDA)) if (f.startsWith(nn + '-')) fs.rmSync(path.join(DIR_SAIDA, f), { force: true });

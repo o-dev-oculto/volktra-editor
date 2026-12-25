@@ -114,7 +114,7 @@ export function criarRevisao({ RAIZ, pastaDoProjeto, ffmpeg, log = () => {} }) {
       j.rodando = false; j.atual = null; j.proc = null;
       const falhas = saida.match(/falhou[^\n]*/g);
       if (c !== 0 || falhas) j.erro = (falhas?.join(' · ') || saida.trim().split('\n').slice(-2).join(' ')).slice(0, 400);
-      avisarWindows(j.erro ? `Cortes com problema: ${tituloDo(P)}` : `Cortes prontos: ${tituloDo(P)}`, j.erro || `${j.feitos} corte(s) gerado(s).`);
+      avisarWindows(j.erro ? `Cortes com problema: ${tituloDo(P)}` : `Cortes prontos: ${tituloDo(P)}`, j.erro || `${j.feitos} ${j.feitos === 1 ? 'corte gerado' : 'cortes gerados'}.`);
       log(`Revisão ${id}: gerou ${j.feitos} de ${j.total}${j.erro ? ' · ' + j.erro : ''}`);
     });
     return estadoJob(id);

@@ -61,7 +61,7 @@ export function lerBiblioteca() {
   return lista;
 }
 export const somDoUsuario = (id) => lerBiblioteca().find((s) => s.id === id) || null;
-export const caminhoSom = (s) => path.join(PASTA_SONS, s.arquivo);
+export const caminhoSom = (s) => s.caminho || path.join(PASTA_SONS, s.arquivo); // caminho = som de um estilo importado
 
 // duração (s) e se tem áudio, pelo ffmpeg
 function sondar(arq) {

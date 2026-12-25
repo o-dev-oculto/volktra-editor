@@ -1,29 +1,29 @@
 /* VolktraEditor — banco de mídia livre (midia.js) */
 .bm-busca { display: grid; grid-template-columns: minmax(0, 1fr) 130px 170px auto; gap: 8px; align-items: center; }
-.bm-destino { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 10px; font-size: 13px; color: var(--texto-2); }
+.bm-destino { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 10px; font-size: var(--letra-p); color: var(--texto-2); }
 .bm-destino label { display: flex; gap: 8px; align-items: center; }
 .bm-destino select { max-width: 340px; }
 .bm-avisos { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; } .bm-avisos:empty { display: none; }
 .bm-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin-top: 14px; }
 .bm-grade > .dica { grid-column: 1 / -1; margin: 0; }
-.bm-item { display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; background: var(--fundo); border: 1px solid var(--linha); }
+.bm-item { display: flex; flex-direction: column; border-radius: var(--canto-m); overflow: hidden; background: var(--fundo); border: 1px solid var(--linha); }
 .bm-img { position: relative; aspect-ratio: 4 / 3; background: #0a0a0a; }
 .bm-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.bm-banco, .bm-dur { position: absolute; top: 6px; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700; background: rgba(0, 0, 0, .7); color: #fff; }
+.bm-banco, .bm-dur { position: absolute; top: 6px; padding: 2px 7px; border-radius: var(--canto-p); font-size: var(--letra-pp); font-weight: 700; background: rgba(0, 0, 0, .7); color: #fff; }
 .bm-banco { left: 6px; } .bm-dur { right: 6px; color: var(--verde); }
-.bm-info { display: flex; flex-direction: column; gap: 2px; padding: 8px 9px 4px; font-size: 13px; color: var(--texto-2); min-width: 0; }
+.bm-info { display: flex; flex-direction: column; gap: 2px; padding: 8px 9px 4px; font-size: var(--letra-p); color: var(--texto-2); min-width: 0; }
 .bm-info span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bm-info small { color: var(--texto-3); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bm-info small { color: var(--texto-3); font-size: var(--letra-pp); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bm-acoes { display: flex; gap: 6px; align-items: center; padding: 6px 9px 9px; margin-top: auto; }
-.bm-acoes .botao { flex: 1; padding: 6px 10px; font-size: 13px; }
+.bm-acoes .botao { flex: 1; padding: 6px 10px; font-size: var(--letra-p); }
 .bm-acoes a { color: var(--texto-3); text-decoration: none; padding: 4px 6px; }
 .bm-chaves { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
-.bm-chave { padding: 12px 14px; border-radius: 10px; background: var(--fundo); border: 1px solid var(--linha); display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.bm-chave { padding: 12px 14px; border-radius: var(--canto-m); background: var(--fundo); border: 1px solid var(--linha); display: flex; flex-direction: column; gap: 4px; font-size: var(--letra-p); }
 .bm-chave.ligado { border-color: color-mix(in srgb, var(--verde) 45%, var(--linha)); }
 .bm-chave-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .bm-chave small { color: var(--texto-3); }
-.bm-chave-linha { display: flex; gap: 6px; } .bm-chave-linha .campo { flex: 1; min-width: 0; } .bm-chave-linha .botao { padding: 7px 12px; font-size: 13px; white-space: nowrap; }
-.bm-chave a { color: var(--verde); font-size: 13px; }
+.bm-chave-linha { display: flex; gap: 6px; } .bm-chave-linha .campo { flex: 1; min-width: 0; } .bm-chave-linha .botao { padding: 7px 12px; font-size: var(--letra-p); white-space: nowrap; }
+.bm-chave a { color: var(--verde); font-size: var(--letra-p); }
 .painel-edicao.bm-janela { width: min(1200px, calc(100vw - 40px)); height: calc(100vh - 60px); max-height: none; display: flex; flex-direction: column; gap: 10px; }
 .bm-janela .bm-corpo { overflow-y: auto; min-height: 0; padding-right: 4px; }
 @media (max-width: 900px) { .bm-busca { grid-template-columns: 1fr 1fr; } }

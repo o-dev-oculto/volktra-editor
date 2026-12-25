@@ -41,27 +41,42 @@
   Lixeira nem avisos; `apoio.mjs`) e confere envio, exclusão, limpeza, Editor, Editor de cenas e todas as telas.
 - `interface\servidor.mjs` (servidor/API) e `interface\publico\index.html` (tela). Cores da logo:
   verde **#22F23C** e preto; a logo é o `interface\logo.jpg` (o servidor aceita `logo.png/.jpg/.jpeg/.webp` em `interface\` ou na raiz).
-- Visual: **`interface\publico\tema.css`** (carregado por último; só refina as classes que já existem: vidro, brilho, rolagem
+- **Tamanhos (obrigatório)**: letra só `--letra-pp/p/n/m/g/gg` (12, 13, 15, 17, 20, 34 px) e canto só `--canto-p/m/g` (8, 12, 18 px), pílula 99px ou 50%. Ficam no
+  `programa.css` (a página da oficina só tem ele). Só prévia de vídeo tem tamanho próprio. O `interface\testes\aparencia.test.mjs` acusa número solto.
+- **Nome da IA**: nunca escrever "o Claude faz" na tela; usar `{IA}` no HTML fixo, `${nomeIA()}` no script e `nomeIA()` do `ias.mjs` no servidor (importar!).
+  "Claude" fixo só quando for do Claude mesmo (planos, instalação). **Plural**: `qtd(n, 'vídeo')`, nunca "vídeo(s)".
+- Botão apagado precisa dar para ler (contraste ≥ 4,5).
+- Visual: **`interface\publico\tema.css`** (carregado por último; só refina as classes que já existem: vidro, rolagem
   personalizada, animações leves que desligam com "reduzir movimento") + **`tema.js`** (menu recolhível em ícones, lembrado no
   navegador; dica dos ícones; item ativo visível; paleta **Ctrl+K** "Ir para…" com todas as telas e abas do YouTube).
+  **O verde é só do botão principal e do que está escolhido** (`.sel`, `.ativo`, `.ativa`). Título, borda, número, ícone, link e passar o
+  mouse ficam em cinza e sem brilho: no tema.css `--verde-borda` e `--verde-fundo` são neutros de propósito; escolhido usa `--escolhido`.
   Menu lateral: logo e "Ir para…" fixos em cima, `#lateral-nav` com rolagem própria, bloco da IA embaixo (`#lateral-ia`: fechado mostra IA, modelo e uso da conta;
   aberto, os seletores e o mostrador; lembrado).
-  **Nunca pôr etiqueta "NOVO"/"novo"** em itens do menu, cartões ou botões. Item novo do menu vai dentro do `#lateral-nav` (e um apelido de busca em `APELIDOS` no tema.js). A lateral usa `overflow: clip`
+  **Nunca pôr etiqueta "NOVO"/"novo"** em itens do menu, cartões ou botões. O menu tem **7 itens**: Início, Criar, Meus vídeos, Áudio, Biblioteca, Meu canal e Configurações; cinco são grupos (`.menu-grupo` + `.menu-sub`, um
+  aberto por vez, a tela atual abre o dela; `com-alerta` num item fechado aparece como ponto no grupo). Tela nova entra no `.menu-sub` do grupo dela, nunca como item solto (e um apelido de busca em `APELIDOS` no tema.js). A lateral usa `overflow: clip`
   (com `hidden`, `scrollIntoView` rolava a lateral inteira e escondia a logo).
 - **Botão que ainda não pode ser usado diz o que falta**: `travarBotao(botao, 'O que falta.')` (index.html) deixa ele com cara de
   desabilitado, mostra o aviso ao lado (`.falta-dica`) e faz o aviso tremer no clique; `travarBotao(botao, null)` libera. Formulário
-  de pedido: `prepararBotao(form, faltando)` já faz isso e confere quando a tela abre. **Nunca deixar `disabled` sem explicar**:
+  de pedido: `prepararBotao(form, pendencias)` já faz isso e confere quando a tela abre; `pendencias()` devolve `[[texto, '#campo', 'nome curto'], ...]` e o
+  rodapé fixo (`.formulario > .acoes`, sempre à vista) lista todas: o clique leva até o campo (`irAoCampo`). **Nunca deixar `disabled` sem explicar**:
   `disabled` só para "ocupado" (enviando, processando) ou com `title`/texto ao lado dizendo o motivo.
+- **Início** (`inicio.js` + `inicio.css`, módulo `IN`): primeira tela, "O que você quer fazer?" com 6 cartões e os 4 últimos vídeos.
+- **Formulário mostra só o essencial**: o resto leva a classe `so-mais` e abre no botão **Mais opções** (`.mais-opcoes` na `.form-grade`; lembrado por
+  tela; fechado, resume o que está escolhido = `RESUMOS` no inicio.js). Vale em Editar, Vídeo animado, Cortes, Tutorial e Carrossel. Campo novo opcional
+  nasce `so-mais` e entra no resumo; campo obrigatório nunca fica lá.
+- **Legenda** (`criarLegenda`): no formulário só o resumo (`.leg-resumo`: amostra, fonte, tema, posição); "Mudar legenda" abre a janela `.leg-janela`, que fica
+  no body. O módulo se acha por `$('.leg-resumo', form).parentElement._leg`.
 - Layout: as telas ocupam a largura toda da área principal (sem largura máxima nem centralização). Os blocos dos formulários
   ficam dentro de `<div class="form-grade">`: a partir de 1440 px os passos andam em LINHAS na ordem (1 | 2, 3 | 4…), e os
   dois cards de cada linha ficam com a mesma altura; abaixo disso, 1 por linha. Bloco grande (legenda, estilo, roteiro
   longo) ou que ficaria sozinho na linha ganha `class="bloco largo"` (linha inteira). Grades de opções usam
   `repeat(auto-fill, minmax(...))` para render bem em qualquer largura.
-- Menu lateral: **Editar novo vídeo** (nome, formato, vídeos, narração, roteiro, música, plataformas, cortar pausas),
+- Telas do menu: **Editar novo vídeo** (nome, formato, vídeos, narração, roteiro, música, plataformas, cortar pausas),
   **Cortes para Shorts**, **Gerar cortes de vídeos horizontais animados** (animado deitado pronto → Shorts desenhados de novo em pé;
   `interface\animado-rotas.mjs` + tela `CA` no ferramentas.js; detalhes na skill cortes, "Cortes de vídeo animado"), **Vídeo tutorial**, **Gravar narração** (teleprompter), **Carrossel / post**, **Thumbnail**,
   **Vídeo animado** (roteiro, voz opcional, visual, materiais opcionais, duração, música, chamada final), **Roteiro** (gerador),
-  **Estilos de vídeo** (biblioteca de estilos: prévia em pé e deitada lado a lado, exemplo, usar, pedir ajuste, variação), **Importar biblioteca** (estilo novo a partir de vídeo de exemplo), Aprimorar voz, **Sons e músicas** (biblioteca de áudio: ouvir e importar), Fontes, Transições
+  **Estilos de vídeo** (biblioteca de estilos: prévia em pé e deitada lado a lado, exemplo, usar, pedir ajuste, variação, **📦 importar estilo pronto .zip**: `.claude\docs\bibliotecas.md`), **Importar biblioteca** (estilo novo a partir de vídeo de exemplo), Aprimorar voz, **Gerar voz** (texto → narração; `.claude\docs\gerar-voz.md`), **Sons e músicas** (biblioteca de áudio: ouvir e importar), Fontes, Transições
   , **Atualizações** (seção "Programa"; ver `.claude\docs\atualizacao.md`) e **Meus vídeos** (lista as pastas `projetos\video-*`, assiste o `video_editado.mp4`; busca, filtros por situação/tipo e ordem; cartão = miniatura
   (`interface\miniaturas.mjs`, guardada em `%APPDATA%\VolktraEditor\miniaturas`) + botão principal verde na linha toda +
   grade de 2 colunas + rodapé "📁 Abrir pasta" / "🗑 Excluir"). **Excluir** abre a janela `#m-excluir` → `DELETE /api/projetos/<id>`: a pasta
@@ -126,8 +141,7 @@
   dos cartões de Meus vídeos. Os formulários Editar novo vídeo, Cortes, Tutorial e Vídeo animado ganham a barra "⭐ Perfil do canal" no topo
   (`.sel-perfil` → `pedido.perfilCanal`; escolher ajusta proporção, formato, estilo, paleta, transição, música, chamada e marca). A janela de
   ajuste mostra a caixinha "⭐ Guardar no perfil" quando o vídeo tem perfil (`guardarNoPerfil` → `aoTerminar` do editor no servidor).
-  Vídeo animado com Livre: lista "Momentos do vídeo" (`pedido.momentos`). O formulário do Vídeo animado mostra só o essencial; transição,
-  cores, personagem, detalhes e webcam ficam em **Mais opções** (classe `so-mais`; fechado, o botão resume o que está escolhido).
+  Vídeo animado com Livre: lista "Momentos do vídeo" (`pedido.momentos`).
 - **Menu Importar biblioteca** (`interface\biblioteca.mjs`): o usuário anexa vídeo(s) de exemplo → `projetos\estilo-<nome>\`
   (vídeos + `pedido.json` com `tipo: "estilo"`, `observacoes`) → o mesmo motor do "Editar agora" (`criarEditor(..., { prefixo: 'estilo-',
   saida: 'exemplo.mp4', prompt: promptEstilo })`) manda o Claude estudar quadro a quadro (`folha.mjs --pasta estilo-X --de <vídeo>`),
@@ -150,6 +164,12 @@
 - Quando o usuário pedir "edite o vídeo video-<nome>": ler o `pedido.json`, montar o `edicao.json`
   a partir do roteiro (o formato já vem escolhido no pedido — não precisa perguntar) e seguir o "Como fazer".
   Se houver mais de um vídeo, juntar na ordem da lista `videos`.
+- **Andamento da edição** (janela "Acompanhar" e cartões de Meus vídeos; `interface\andamento.mjs` + `andamento()` no `edicao-claude.mjs`): etapas (Preparar →
+  IA montando → Gerar o vídeo → Conferir), a porcentagem **medida** do que roda no computador ("Desenhando o vídeo: 62% · falta ~3 min") e a **geral estimada**
+  ("~58%"), pelo tempo que as edições do mesmo tipo costumam levar. O trabalho da IA não dá para medir: a geral nunca volta para trás, para em 97 até
+  o vídeo ficar pronto e não aparece sem histórico (nem quando a IA só confere). A medida vem de `trabalho\andamento.json`, que os scripts do motor gravam com
+  `andar()` (`motor\andamento.mjs`; `passarAdiante()` = o script chamado continua no mesmo arquivo; ffmpeg com porcentagem = `ffmpegAndando()`).
+  **Script novo que demora: chamar `andar()`.** O arquivo some no fim; de um processo que já morreu, é ignorado. Teste: `interface\testes\andamento.test.mjs`.
 - **Previsão da edição do Claude** (`interface\edicao-claude.mjs`): cada "Editar agora" que termina anota tipo (formato/cortes/carrossel/
   estilo), se foi ajuste, tempo, passos (`num_turns`) e custo equivalente na API (`total_cost_usd`) em `projetos\historico-claude.json`
   (até 300; na 1ª vez começa com as edições guardadas nos `claude.json`). `GET /api/projetos/<id>/previsto[?ajuste=1]` = mediana das

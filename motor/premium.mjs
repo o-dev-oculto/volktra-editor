@@ -29,6 +29,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { pacoteDoEstilo } from './estilos.mjs';
 
 export const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const PASTA_PREMIUM = path.join(RAIZ, 'premium');
@@ -65,7 +66,9 @@ export function arquivoComKit(relProg, relKit = relProg) {
 /** pasta de um modelo de exemplos\ (ex.: "animado-quiz"): exemplos\<nome> ou premium\exemplos\<nome> */
 export function pastaExemplo(nome) {
   const a = path.join(RAIZ, 'exemplos', nome), b = path.join(PASTA_PREMIUM, 'exemplos', nome);
-  return fs.existsSync(a) || !fs.existsSync(b) ? a : b;
+  if (fs.existsSync(a)) return a;
+  if (fs.existsSync(b)) return b;
+  return (nome.startsWith('animado-') && pacoteDoEstilo(nome.slice(8))?.modelo) || a; // estilo importado (.zip): o modelo dele vem no pacote
 }
 /** o mesmo, como texto relativo à pasta principal (para mensagens e prompts: "exemplos\\x" ou "premium\\exemplos\\x") */
 export const pastaExemploRel = (nome) => path.relative(RAIZ, pastaExemplo(nome));

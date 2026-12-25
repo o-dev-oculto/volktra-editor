@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { IAS, adaptador, conferirIA, esquecerIA, somarPastasIA, escolha, pararIA, rodarIA, traduzirErroIA, usarChaveGemini, temChaveGemini } from './ias.mjs';
+import { IAS, adaptador, conferirIA, esquecerIA, somarPastasIA, escolha, pararIA, rodarIA, traduzirErroIA, usarChaveGemini, temChaveGemini, temClaudeDesktop } from './ias.mjs';
 import { criarCofre } from './youtube/cofre.mjs';
 import { PASTA_APP } from './janela.mjs';
 
@@ -47,7 +47,7 @@ export function criarContasIA({ lerCorpo, json, sessaoOk, trabalhoRodando, log =
     return { escolhida: atual, conferindo: !!conferindo, ias: IAS.map((id) => {
       const A = adaptador(id), s = situacao.get(id) || {};
       return { id, nome: A.nome, empresa: A.empresa, conta: A.conta, plano: PLANO[id], emTeste: !!A.emTeste, porChave: !!A.porChave, temChave: id === 'gemini' && temChaveGemini(),
-        podeSair: !!A.sair, temCodigo: !!A.entrarComCodigo, instalado: !!s.instalado, versao: s.versao || '', conectado: s.conectado ?? null, escolhida: id === atual, tarefa: publica(tarefas.get(id)) };
+        podeSair: !!A.sair, temCodigo: !!A.entrarComCodigo, instalado: !!s.instalado, soDesktop: id === 'claude' && !s.instalado && temClaudeDesktop(), versao: s.versao || '', conectado: s.conectado ?? null, escolhida: id === atual, tarefa: publica(tarefas.get(id)) };
     }) };
   }
   async function reconferir(id) { somarPastasIA(); esquecerIA(id); const s = await conferirIA(id); situacao.set(id, s); return s; }

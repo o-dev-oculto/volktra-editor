@@ -25,6 +25,7 @@ import readline from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { exigirFfmpeg, transformers, resolverPasta, carregarWhisper, temWhisper, apagarModelo, ERRO_MODELO_QUEBRADO } from './dependencias.mjs';
 import { limpar } from './fala.mjs';
+import { andar } from './andamento.mjs';
 
 const SR = 16000;
 const MODELO_PADRAO = 'Xenova/whisper-small';
@@ -84,6 +85,17 @@ async function principal() {
   const MODELO = arg('modelo', MODELO_PADRAO);
   const st = fs.statSync(VIDEO);
 
+  // vídeo sem faixa de som (gravação de tela muda, animação): não há fala. Grava o palavras.json vazio e segue: o vídeo sai sem legenda
+  const infoFonte = String(spawnSync(FFMPEG, ['-hide_banner', '-i', VIDEO], { windowsHide: true }).stderr);
+  if (/Stream #.*Video:/.test(infoFonte) && !/Stream #.*Audio:/.test(infoFonte)) {
+    const d = infoFonte.match(/Duration: (\d+):(\d+):([\d.]+)/), duracao = d ? +d[1] * 3600 + +d[2] * 60 + +d[3] : 0;
+    fs.writeFileSync(SAIDA || path.join(PASTA, 'palavras.json'), JSON.stringify({ duracao, semSom: true, texto: '', palavras: [] }, null, 1));
+    if (!SAIDA) fs.writeFileSync(path.join(TRAB, 'transcricao.json'), JSON.stringify({ chave: [path.basename(VIDEO), st.size, Math.round(st.mtimeMs), MODELO, 0].join('|'), fonte: fonteRel, modelo: MODELO, palavras: 0, duracao, em: new Date().toISOString() }, null, 1));
+    console.log('Este vídeo não tem som: não há fala para reconhecer. Ele sai sem legenda.');
+    console.log('FIM ' + JSON.stringify({ palavras: 0, duracao, semSom: true }));
+    process.exit(0);
+  }
+
   // ---- áudio 16 kHz mono float (guardado para retomar) ----
   const audioArq = path.join(TRAB, 'audio16k.f32'), audioInfo = path.join(TRAB, 'audio16k.json');
   const chaveAudio = [path.basename(VIDEO), st.size, Math.round(st.mtimeMs)].join('|');
@@ -133,6 +145,7 @@ async function principal() {
     const feitos = Object.keys(parcial.feitos).length, seg = (Date.now() - t0) / 1000;
     const restante = feitosAgora ? Math.round(seg / feitosAgora * (totalFila - feitosAgora)) : null;
     console.log('PROGRESSO ' + JSON.stringify({ feitos, total: inicios.length, segundosVideo: Math.min(DUR, feitos * JANELA), duracao: +DUR.toFixed(1), restante }));
+    andar('Reconhecendo a fala', feitos / Math.max(1, inicios.length) * 100, { pasta: PASTA, restante, tipo: 'preparo' });
   };
   progresso();
 

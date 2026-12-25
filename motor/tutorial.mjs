@@ -43,6 +43,7 @@ import crypto from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { exigirFfmpeg, playwright, resolverPasta } from './dependencias.mjs';
+import { andar, passarAdiante, ffmpegAndando, restanteDe } from './andamento.mjs';
 
 const MOTOR = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.resolve(MOTOR, '..');
@@ -72,9 +73,9 @@ function sondar(arq) {
 }
 // codificação: placa de vídeo primeiro, x264 se nenhuma funcionar
 const CODECS = [['h264_nvenc', '-preset', 'p5', '-rc', 'vbr', '-cq', '16', '-b:v', '0'], ['h264_qsv', '-global_quality', '17'], ['h264_amf', '-quality', 'quality', '-rc', 'cqp', '-qp_i', '16', '-qp_p', '17'], ['libx264', '-preset', 'veryfast', '-crf', '16']];
-function codificar(antes, depois, saida) {
+async function codificar(antes, depois, saida, dur, aoAndar) { // dur/aoAndar = porcentagem para a tela (motor/andamento.mjs)
   for (const [cod, ...op] of CODECS) {
-    if (ffmpeg([...antes, '-c:v', cod, ...op, '-pix_fmt', 'yuv420p', ...depois, saida])) return cod;
+    if (await ffmpegAndando(FFMPEG, ['-y', ...antes, '-c:v', cod, ...op, '-pix_fmt', 'yuv420p', ...depois, saida], { dur, aoAndar }) === 0) return cod;
   }
   throw new Error('não consegui codificar ' + saida);
 }
@@ -105,7 +106,9 @@ if (lerJson(path.join(TRAB, 'tela.json'))?.hash !== hTela || !fs.existsSync(ARQ_
   });
   filtro.push(`${pares.join('')}concat=n=${trechos.length}:v=1:a=1[v][a]`);
   fs.writeFileSync(path.join(TRAB, 'filtro-tela.txt'), filtro.join(';\n'));
-  codificar([...entradas, '-filter_complex_script', path.join(TRAB, 'filtro-tela.txt'), '-map', '[v]', '-map', '[a]'], ['-g', '30', '-c:a', 'aac', '-b:a', '192k', '-r', String(FPS)], ARQ_TELA);
+  const durTela = trechos.reduce((s, t) => s + (Math.min(t.ate ?? t.info.dur, t.info.dur) - (t.de ?? 0)) / (t.vel ?? 1), 0);
+  await codificar([...entradas, '-filter_complex_script', path.join(TRAB, 'filtro-tela.txt'), '-map', '[v]', '-map', '[a]'], ['-g', '30', '-c:a', 'aac', '-b:a', '192k', '-r', String(FPS)], ARQ_TELA,
+    durTela, (pct, restante) => andar('Juntando as gravações de tela', pct, { pasta: PASTA, restante, depois: null, tipo: 'preparo' }));
   fs.writeFileSync(path.join(TRAB, 'tela.json'), JSON.stringify({ hash: hTela }));
 }
 const TELA = sondar(ARQ_TELA);
@@ -126,6 +129,7 @@ if (arg('ate') === 'tela') { log(`Tela pronta: ${(N_TELA / FPS).toFixed(1)} s, $
 // ------------------------------------------------------------------ 3. fala reconhecida
 if (!fs.existsSync(path.join(PASTA, 'palavras.json'))) {
   log('3/6 Reconhecendo a fala (Whisper)...');
+  passarAdiante({ pasta: PASTA, depois: null });
   const r = spawnSync(process.execPath, [path.join(MOTOR, 'transcrever.mjs'), '--pasta', PASTA], { stdio: 'inherit' });
   if (r.status !== 0) { console.log('Falhou o reconhecimento da fala.'); process.exit(1); }
 }
@@ -161,8 +165,8 @@ if (faltam.length) {
   const pw = playwright();
   const browser = await abrirNavegador(pw);
   const fila = [...faltam];
-  let feitos = 0;
-  const t0 = Date.now();
+  let feitos = 0, desenhados = 0;
+  const t0 = Date.now(), aDesenhar = faltam.reduce((s, p) => s + p.fim - p.ini, 0);
   await Promise.all(Array.from({ length: Math.min(PARALELO, fila.length) }, async () => {
     const ctx = await browser.newContext({ viewport: { width: OW, height: OH }, deviceScaleFactor: 1 });
     const page = await ctx.newPage();
@@ -184,6 +188,8 @@ if (faltam.length) {
       for (let n = p.ini; n < p.fim; n++) {
         const url = await page.evaluate((n) => window.desenhar(n), n);
         fs.writeFileSync(path.join(DIR_R, String(n).padStart(6, '0') + '.jpg'), Buffer.from(url.slice(url.indexOf(',') + 1), 'base64'));
+        const pct = ++desenhados / aDesenhar * 100;
+        andar('Desenhando o vídeo', pct, { pasta: PASTA, restante: restanteDe(t0, pct), depois: 37 * DUR / 60 }); // depois: juntar os quadros + som e legenda
       }
       fs.writeFileSync(marca(p), `${hRender}:${p.ini}-${p.fim}`);
       feitos++;
@@ -201,9 +207,11 @@ const ARQ_BASE = path.join(TRAB, 'base.mp4');
 const hBase = hash({ hRender, N_FINAL });
 if (lerJson(path.join(TRAB, 'base.json'))?.hash !== hBase || !fs.existsSync(ARQ_BASE)) {
   log('5/6 Montando o vídeo base...');
-  const cod = codificar(['-framerate', String(FPS), '-i', path.join(DIR_R, '%06d.jpg'), '-i', ARQ_TELA,
+  andar('Juntando os quadros', null, { pasta: PASTA });
+  const cod = await codificar(['-framerate', String(FPS), '-i', path.join(DIR_R, '%06d.jpg'), '-i', ARQ_TELA,
     '-filter_complex', `[1:a]apad,atrim=0:${DUR.toFixed(3)}[a]`, '-map', '0:v', '-map', '[a]', '-frames:v', String(N_FINAL)],
-    ['-r', String(FPS), '-c:a', 'aac', '-b:a', '192k', '-t', DUR.toFixed(3)], ARQ_BASE);
+    ['-r', String(FPS), '-c:a', 'aac', '-b:a', '192k', '-t', DUR.toFixed(3)], ARQ_BASE,
+    DUR, (pct, restante) => andar('Juntando os quadros', pct, { pasta: PASTA, restante, depois: 25 * DUR / 60 }));
   log('   codificado com', cod);
   fs.writeFileSync(path.join(TRAB, 'base.json'), JSON.stringify({ hash: hBase }));
 }
@@ -246,6 +254,7 @@ final.webcam = (() => {
 })();
 fs.writeFileSync(path.join(TRAB, 'edicao-final.json'), JSON.stringify(final, null, 1));
 log('6/6 Legenda, narração, música e sons...');
+passarAdiante({ pasta: PASTA }); // o editar.mjs continua a porcentagem no mesmo arquivo
 const r = spawnSync(process.execPath, [path.join(MOTOR, 'editar.mjs'), '--pasta', PASTA, '--config', 'trabalho/edicao-final.json'], { stdio: 'inherit' });
 process.exit(r.status ?? 1);
 
