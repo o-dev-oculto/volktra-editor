@@ -8,6 +8,9 @@
 Você manda o vídeo (ou só o roteiro), o VolktraEditor devolve pronto para postar:
 legenda palavra a palavra, textos que pulam, zoom, efeitos sonoros, música, cortes e thumbnail.
 
+[![Entre no Discord](https://img.shields.io/badge/Discord-entre%20na%20comunidade-5865F2?style=for-the-badge&labelColor=000000&logo=discord&logoColor=white)](https://discord.gg/kF3W2JvgEz)<br>
+**💬 Dúvidas, ajuda e novidades: [discord.gg/kF3W2JvgEz](https://discord.gg/kF3W2JvgEz)**
+
 ![Versão](https://img.shields.io/badge/versão-3.0.0-22F23C?style=for-the-badge&labelColor=000000)
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-22F23C?style=for-the-badge&labelColor=000000&logo=windows&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-22.13%2B-22F23C?style=for-the-badge&labelColor=000000&logo=nodedotjs&logoColor=white)
