@@ -40,7 +40,7 @@ legenda palavra a palavra, textos que pulam, zoom, efeitos sonoros, música, cor
 ## Sumário
 
 - [O que é](#o-que-é)
-- [Novidades da 2.0.0](#novidades-da-200)
+- [Novidades da 3.0.0](#novidades-da-300)
 - [Veja funcionando](#veja-funcionando)
 - [O que ele faz](#o-que-ele-faz)
 - [Tour pelas telas](#tour-pelas-telas)
@@ -56,6 +56,7 @@ legenda palavra a palavra, textos que pulam, zoom, efeitos sonoros, música, cor
 - [Privacidade e segurança](#privacidade-e-segurança)
 - [Atualizações](#atualizações)
 - [Problemas comuns](#problemas-comuns)
+- [Licença](#licença)
 - [Licenças de terceiros](#licenças-de-terceiros)
 
 ---
@@ -77,9 +78,61 @@ por um **motor em Node.js** que roda localmente, usando a **placa de vídeo** qu
 
 ---
 
-## Novidades da 2.0.0
+## Novidades da 3.0.0
 
-### 🤖 Escolha a IA que monta os seus vídeos
+### 🗣️ Gerar voz: escreva e o programa narra
+- Menu novo **Gerar voz**: você escreve o texto e sai a narração, com **12 vozes em português**, direto no seu computador e sem pagar API.
+- Numa história, **cada personagem pode ter a sua voz**. Dá para refazer só uma frase e ensinar a pronúncia de uma palavra.
+- Um clique leva a narração pronta para o vídeo animado.
+
+### 🖼️ Thumbnail com IA e opções prontas
+- **✨ Criar com IA**: descreva a imagem e ela é criada pela conta que você já tem (Claude, Antigravity ou Codex), sem API paga.
+- **⚡ Gerar opções**: o programa monta várias thumbnails a partir do seu vídeo, para você escolher e ajustar.
+- **Recortar a pessoa** da foto com um clique, no seu computador, e **desfazer/refazer** em tudo.
+
+### 🧭 Tela nova, mais simples
+- Tela **Início** com o que você quer fazer e os últimos vídeos, menu em grupos e formulários só com o essencial.
+- **Porcentagem do andamento** de cada vídeo, na janela da edição e em Meus vídeos.
+
+### 📦 Importar estilo pronto e webcam do seu jeito
+- Recebeu um estilo em `.zip`? **Estilos de vídeo → Importar estilo pronto** e ele já aparece no Vídeo animado.
+- Nos **cortes**, a webcam pode ficar reta, com cantos redondos, quadrada ou redonda, com borda na cor que você quiser.
+
+### 🛠️ Correções
+- Vídeo sem som agora é editado (sem legenda), e um erro de arquivo não fecha mais o programa.
+- O Claude instalado que aparecia como "não instalado" passa a ser encontrado.
+
+### ⭐ Kit Premium 1.2.0
+O kit também cresceu. Quem já tem o kit instala o `.zip` novo do mesmo jeito ([como instalar](#como-instalar-o-kit-premium)):
+
+| | Antes (1.1.2) | Agora (1.2.0) |
+|---|---|---|
+| Estilos de vídeo | 17 | **25** |
+| Músicas | 24 | **36** |
+| Efeitos sonoros | 76 | **100** |
+| Temas de legenda | 18 | **28** |
+| Paletas de cor | 25 | **33** |
+
+- **8 estilos novos:** Saga 3D, Cubinhos, Mundo Aberto, Bichos (24 animais 3D), Brasa, Colagem, Vidro e Dossiê.
+- **12 músicas novas:** Montagem, Brega Funk, Pagode, Reggaeton, Amapiano, House, Drill, Boom Bap, Investigação, Aurora, Jazz de café e Rock.
+- **Câmera contínua** nos estilos de história em 3D (Avatares, Saga 3D, Cubinhos, Mundo Aberto e Bichos): a câmera não para entre um corte e outro.
+- Transição nova **Objeto na lente**: algo do cenário passa rente à câmera e, atrás dele, a cena já é outra.
+
+<details>
+<summary><b>O que entrou depois da 2.0.0, antes da 3.0.0</b></summary>
+
+- **Histórias com várias vozes** no vídeo animado: um áudio por personagem, montados na ordem do roteiro, com a legenda na cor de quem fala.
+- **Assistentes de IA** e **Saúde do programa**: instalar a IA, entrar na conta e consertar o programa pela tela, sem terminal.
+- **Atualizar com um clique** e **Voltar para a versão anterior**.
+- **↻ Continuar de onde parou** quando a IA chega no limite de uso da conta, com a hora em que o limite volta.
+- **Editor** com faixa de sons; **Meus vídeos** com miniaturas, busca e filtros; envio de arquivo que continua de onde parou.
+- **Live:** se a internet cair, a gravação tenta voltar por até 30 minutos.
+</details>
+
+<details>
+<summary><b>O que entrou na 2.0.0</b></summary>
+
+#### 🤖 Escolha a IA que monta os seus vídeos
 - O VolktraEditor deixou de depender só do Claude: agora você escolhe entre **Claude Code, Codex, Antigravity ou Gemini CLI**,
   no instalador ou no menu lateral (**Assistente de IA**).
 - Vale para tudo que o programa pede à IA: Editar agora, ajustes, cortes, estilos, cenas, roteiro e área YouTube.
@@ -89,7 +142,7 @@ por um **motor em Node.js** que roda localmente, usando a **placa de vídeo** qu
   O menu lateral avisa quando a IA está instalada mas sem conta conectada.
 - O `AGENTS.md` leva as regras do projeto para Codex, Antigravity e Gemini CLI: todas as IAs editam no mesmo padrão.
 
-### ⭐ Perfis de canal
+#### ⭐ Perfis de canal
 - Menu novo **Perfis de canal**: o padrão de cada canal num lugar só (formato, visual, música e volumes, webcam e arquivos fixos,
   regras de edição e o **vídeo modelo aprovado**).
 - **"Criar perfil com a IA"**: ela estuda a descrição, vídeos de referência, um link do YouTube ou um vídeo pronto e faz um vídeo piloto.
@@ -99,17 +152,18 @@ por um **motor em Node.js** que roda localmente, usando a **placa de vídeo** qu
 - O **Roteiro** usa os mesmos perfis (os perfis de roteiro antigos são copiados sozinhos).
 - Estilo **Livre** com **"Momentos do vídeo"** feitos à risca, na ordem e no tempo, com a lista de conferência no fim.
 
-### 📊 Mostrador de uso da IA
+#### 📊 Mostrador de uso da IA
 - O menu lateral mostra **quanto já foi usado da conta** (Claude: janela de 5 horas e semana; Antigravity: semana).
 
-### ⚡ Vídeo sem placa de vídeo até 10x mais rápido
+#### ⚡ Vídeo sem placa de vídeo até 10x mais rápido
 - Sem placa de vídeo, o vídeo animado e o tutorial passam a ser desenhados direto no processador e gravados num ajuste mais rápido.
   Num teste, um vídeo animado de 90 s caiu de **~30 min para 2 min 45 s**. Com placa de vídeo, nada muda.
 
-### Outras melhorias
+#### Outras melhorias
 - Botão que ainda não pode ser usado mostra ao lado **o que falta**, em vez de ficar apagado sem explicação.
 - A tela "Pedido salvo!" ficou mais limpa (saiu a previsão de tempo e custo).
 - Os textos da tela falam em "a IA" em vez de "o Claude", já que agora a IA é escolha sua.
+</details>
 
 ---
 
@@ -165,14 +219,14 @@ Os tipos de slide: capa, texto, lista, passos, número, citação, comparação,
 |---|---|---|
 | 🎬 | **Editar vídeo** | Seu vídeo com legenda animada, textos que pulam nos momentos-chave, zoom de impacto, efeitos sonoros e `legenda.srt` |
 | 🎙️ | **Vídeo + narração** | Vídeo de fundo + sua narração gravada; o som original abaixa quando você fala e entra música de fundo |
-| ✂️ | **Cortes para Shorts** | Um vídeo longo (live, podcast, aula) vira vários curtos 9:16 — com gancho, enquadramento no rosto e texto do post |
+| ✂️ | **Cortes para Shorts** | Um vídeo longo (live, podcast, aula) vira vários curtos 9:16 — com gancho, enquadramento no rosto, webcam no formato que você quiser e texto do post |
 | ⚡ | **Melhores momentos** | Vários trechos do vídeo inteiro juntos num Short só |
 | 🔄 | **Cortes de animados deitados** | Um vídeo animado horizontal vira Shorts **redesenhados** em pé (não é só um recorte) |
 | 🖥️ | **Vídeo tutorial** | Gravação de tela vira passo a passo: "PASSO N DE X", câmera com zoom, setas, cliques, destaques e borrão de dados pessoais |
 | ✨ | **Vídeo animado do zero** | Só com o roteiro: títulos, listas, números que contam, gráficos, tabelas, comparações, terminal, elementos 3D… |
 | 🎭 | **Histórias com várias vozes** | No vídeo animado: um áudio por personagem; o programa separa as falas, monta na ordem do roteiro e pinta a legenda na cor de cada um |
 | 🖼️ | **Carrossel / post** | Slides em imagem para o feed (1080×1350) ou Stories (1080×1920) + legenda do post com hashtags |
-| 🏷️ | **Thumbnail e capa** | Thumbnail do YouTube (1280×720) e capa de Reels/TikTok (1080×1920) |
+| 🏷️ | **Thumbnail e capa** | Thumbnail do YouTube (1280×720) e capa de Reels/TikTok (1080×1920): opções prontas a partir do vídeo, imagem criada por IA e recorte da pessoa |
 | 🧩 | **Editor de linha do tempo** | Ajuste fino depois que o vídeo ficou pronto: cortar trechos, mover textos, trocar palavra da legenda — sem gastar a IA |
 | 🎞️ | **Editor de cenas** | No vídeo animado: mude textos, tempos e a ordem das cenas; ao gerar, só os pedaços que mudaram são desenhados de novo |
 | ⭐ | **Perfis de canal** | O padrão de cada canal (formato, visual, música, webcam, regras e vídeo modelo aprovado): escolheu o perfil, o vídeo sai igual |
@@ -183,6 +237,8 @@ Os tipos de slide: capa, texto, lista, passos, número, citação, comparação,
 | 🔊 | **Aprimorar voz** | Tira ruído, equaliza e deixa a narração no volume certo |
 | 🖼️ | **Banco de mídia** | Fotos e vídeos **livres de direitos** (Pexels, Pixabay, Openverse, Wikimedia) com o crédito anotado sozinho |
 | ▶️ | **Área YouTube** | Ideias (vídeos em alta), Lives, Painel, Upload, SEO e Engajamento — só pelas APIs oficiais do Google |
+| 🧱 | **Estilos e cenas seus** | A IA cria um estilo a partir de um vídeo que você gosta, ou uma cena nova (2D ou 3D) que o programa ainda não tem; também importa estilo pronto em `.zip` |
+| 🩺 | **Saúde do programa** | Confere a instalação e conserta sozinho; se precisar de ajuda, gera um relatório sem os seus dados pessoais |
 | 🎨 | **Minha marca** | Brand Kit: logo, cores, fontes e vinhetas da sua marca aplicadas nos vídeos |
 
 Também dá para fazer **vídeo horizontal 16:9 (1920×1080) para YouTube longo**: é só escolher "Proporção do vídeo → horizontal".
@@ -219,7 +275,7 @@ de fala**, webcam por cima e **trocar o fundo da pessoa na câmera**. Depois é 
 
 <img src=".github/readme/telas/lista.jpg" alt="Tela Meus vídeos">
 
-Cada projeto mostra o status (na fila, editando, pronto), o tipo e as ações: **▶ Assistir**, **🎬 Editor** / **🎬 Editor de cenas**,
+Cada projeto mostra a miniatura, o status (na fila, editando com a **porcentagem do andamento**, pronto), o tipo e as ações: **▶ Assistir**, **🎬 Editor** / **🎬 Editor de cenas**,
 **Editar / ajustar** (pedir uma mudança à IA ou só conferir), **🖼 Thumbnail**, **⭐ Virar perfil** (o vídeo vira o padrão de um canal),
 abrir a pasta e excluir (vai para a Lixeira). O botão **🧹 Limpar arquivos temporários** apaga só o que o motor consegue refazer.
 </details>
@@ -242,7 +298,7 @@ ou tirar da legenda; `I` / `O` / `X` marcam e cortam um trecho; `T` cria um text
 <img src=".github/readme/telas/cortes.jpg" alt="Tela Cortes para Shorts">
 
 De um arquivo ou de um link; também **grava uma live ao vivo** e lê o chat para achar os melhores momentos. Escolha o layout
-(normal, câmera em cima + jogo, só o jogo…), revise os trechos sugeridos antes de gerar e receba cada corte com `.srt` e texto do post.
+(normal, câmera em cima + jogo, só o jogo…) e o **formato da webcam** (reto, cantos redondos, quadrado ou redondo, com borda), revise os trechos sugeridos antes de gerar e receba cada corte com `.srt` e texto do post.
 </details>
 
 <details>
@@ -272,6 +328,9 @@ Janela com "PASSO N DE X", câmera que dá zoom onde está a ação, setas, cliq
 Os botões embaixo do roteiro (`+ Título`, `+ Número grande`, `+ Lista`, `+ Comparação`, `+ Gráfico/tabela`, `+ 3D`,
 `+ Terminal/chat`…) ajudam a dizer o que aparece em cada parte — ou deixe a IA decidir. No estilo **Livre**, os
 **"Momentos do vídeo"** são feitos à risca, na ordem e no tempo que você marcar.
+
+É uma história com personagens? Em **Várias vozes**, o programa acha quem fala no roteiro (`MARIA: a fala dela`) e cada um recebe o seu
+áudio, gravado por você ou feito no **Gerar voz**. A legenda sai na cor de quem fala.
 </details>
 
 <details>
@@ -315,7 +374,8 @@ E o resultado, em Meus vídeos → **🖼 Ver slides**, com "Copiar legenda do p
 
 Escolha um quadro do seu vídeo (ou uma foto), ou descreva a imagem em **✨ Criar com IA** (dá para anexar imagens de apoio; usa a sua
 conta do Claude, do Antigravity ou do Codex), escreva o texto (`*palavra*` = cor de destaque) e use um estilo pronto
-(Explosivo, Mistério, Tech, Cinema, Choque…). A miniatura mostra como ela fica pequena na lista do YouTube.
+(Explosivo, Mistério, Tech, Cinema, Choque…). Sem ideia? **⚡ Gerar opções** monta várias a partir do seu vídeo. Também dá para
+**recortar a pessoa** da foto e desfazer qualquer passo. A miniatura mostra como ela fica pequena na lista do YouTube.
 </details>
 
 <details>
@@ -461,6 +521,14 @@ Se a IA estiver instalada mas sem conta conectada, o menu avisa. Na tela **Assis
 troca de conta, sem abrir o terminal.
 </details>
 
+<details>
+<summary><b>Saúde do programa</b> — confere tudo e conserta com um clique</summary>
+<br>
+
+Mostra o que está certo e o que falta na instalação. **Consertar o VolktraEditor** fecha o programa, reinstala o que for preciso e abre
+de novo. **Copiar relatório do problema** junta o que o suporte precisa, sem os seus dados pessoais.
+</details>
+
 ---
 
 ## Como funciona por dentro
@@ -584,17 +652,17 @@ para você montar as suas.
 | | Versão grátis | Com o Kit Premium |
 |---|---|---|
 | Motor, menus, legenda, cortes, tutorial, carrossel, thumbnail, editores, YouTube | ✅ | ✅ |
-| Estilos de vídeo animado | Explicativo + os que você criar | 25 estilos prontos com exemplos |
+| Estilos de vídeo animado | Explicativo + os que você criar ou importar | 25 estilos prontos com exemplos |
 | Transições | corte | 26 |
 | Paletas de cor | volktra | 33 |
 | Músicas geradas por código | as suas (importadas) | 36 receitas (lofi, funk, phonk, piseiro, sertanejo, gospel, terror, natal…) |
 | Efeitos sonoros | os seus (importados) | 100 efeitos + 20 ambientes |
 | Temas de legenda | clássico | 28 temas + jeitos gigante, emoji, colorida e tremer |
 | Fontes | as do programa | 65 fontes |
-| Extras | — | filtros de cor, elementos por cima do vídeo, modelos por área, modelos de carrossel e thumbnail, banco de ganchos, cenas de motion design e 3D |
+| Extras | — | 10 filtros de cor, 8 elementos por cima do vídeo, 10 modelos por área, 10 modelos de carrossel e thumbnail, 7 fundos de thumbnail, 32 ganchos + 16 chamadas finais, cenas de motion design e 3D |
 
 O kit é a pasta **`premium\`** dentro da pasta do programa: instalou, o motor reconhece sozinho.
-Na versão grátis, o que você criar (estilos pelo **Importar biblioteca**, sons e músicas, fontes) fica seu e não é apagado nas atualizações.
+Na versão grátis, o que você criar (estilos pelo **Importar biblioteca**, cenas, sons e músicas, fontes) fica seu e não é apagado nas atualizações.
 
 ### Os estilos do Kit Premium
 
@@ -730,6 +798,8 @@ VolktraEditor\
 ├─ exemplos\     modelos de edicao.json para cada tipo de vídeo
 ├─ fontes\       biblioteca de fontes
 ├─ sons\         seus efeitos e músicas importados
+├─ cenas\        cenas criadas pela IA para você (aparece na primeira)
+├─ estilos\      estilos prontos que você importou (.zip)
 ├─ licencas\     licenças de terceiros
 ├─ modelos-voz\  modelos do Whisper (baixados pelo instalador) e as vozes do Gerar voz
 ├─ premium\      Kit Premium (só se você tiver)
@@ -737,7 +807,7 @@ VolktraEditor\
    ├─ video-<nome>\   original · edicao.json · palavras.json · video_editado.mp4 · legenda.srt
    │                  cortes\ · carrossel\ · materiais\ · thumb.jpg · capa.jpg · trabalho\ (temporários)
    ├─ perfis\<id>\    perfis de canal (regras, arquivos fixos, vídeo modelo aprovado)
-   └─ voz-<nome>\     narrações aprimoradas
+   └─ voz-<nome>\     narrações aprimoradas ou geradas pelo texto
 ```
 
 O programa usa **caminhos relativos**: funciona em qualquer pasta e em qualquer PC.
@@ -828,7 +898,7 @@ As versões das bibliotecas são **fixas** de propósito: o motor é testado nel
 - **Pelo pacote:** extraia a versão nova em qualquer pasta, rode o `Atualizar VolktraEditor.bat` **dessa pasta nova** e
   escolha onde o VolktraEditor já está instalado.
 
-Nunca são tocados: `projetos\`, `sons\`, `modelos-voz\`, `premium\`, as suas fontes e marcas. Se você mudou um arquivo do programa
+Nunca são tocados: `projetos\`, `sons\`, `cenas\`, `estilos\`, `modelos-voz\`, `premium\`, as suas fontes e marcas. Se você mudou um arquivo do programa
 (ex.: criou um estilo), a sua versão é guardada em `projetos\atualizacao-<versão>\` e o botão
 **"Trazer minhas mudanças de volta"** pede à IA para juntar as duas.
 
@@ -886,6 +956,13 @@ O que faltar o motor pula com um aviso. Com o Kit Premium, confira se a pasta es
 
 No PowerShell use `npm.cmd` e `npx.cmd` em vez de `npm` e `npx`.
 </details>
+
+---
+
+## Licença
+
+O VolktraEditor é software livre sob a **AGPL-3.0** (texto completo em [`LICENSE`](LICENSE)). O Kit Premium é vendido à parte e não faz
+parte deste repositório.
 
 ---
 
