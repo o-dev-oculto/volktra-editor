@@ -680,7 +680,7 @@
     <select class="campo sel-modelo" title="Qual modelo da IA faz tudo que você pede no programa"></select>
     <div class="menu-titulo tit-esforco" style="padding:10px 0 6px">Esforço do Claude</div>
     <select class="campo sel-esforco" title="Quanto a IA pensa antes de fazer: mais esforço = mais caprichado, mais demorado e gasta mais"></select>
-    <div class="uso-ia" title="Quanto já foi usado da sua conta (quando a IA informa) e quantos tokens o VolktraEditor gastou"></div>
+    <div class="uso-ia" title="Quanto já foi usado da sua conta (quando a IA informa)"></div>
     </div>
   </div>
   <div class="lateral-rodape"><span class="ponto"></span> Motor local ligado · 9:16 e 16:9</div>
@@ -5834,9 +5834,8 @@ async function montarModelos() {
 montarModelos();
 
 /* ================= MOSTRADOR DE USO DA IA (menu lateral) =================
-   Quanto já foi usado da conta, ao vivo (Claude: janela de 5 horas e semana, pelo "claude -p /usage", que não gasta nada; Antigravity: semana)
-   e os tokens que o VolktraEditor gastou hoje e em 7 dias (todas as IAs). GET /api/ia/uso (interface\ias.mjs → usoIA). */
-const fmtTokens = (n) => { n = +n || 0; if (n < 1000) return String(n); if (n < 1e6) return (n / 1000).toFixed(n < 10000 ? 1 : 0).replace('.', ',').replace(/,0$/, '') + ' mil'; return (n / 1e6).toFixed(1).replace('.', ',').replace(/,0$/, '') + ' mi'; };
+   Quanto já foi usado da conta, ao vivo (Claude: janela de 5 horas e semana, pelo "claude -p /usage", que não gasta nada; Antigravity: semana).
+   GET /api/ia/uso (interface\ias.mjs → usoIA). */
 const quandoRenova = (t) => {
   if (!t) return '';
   const d = new Date(t), hoje = new Date(), hh = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
@@ -5860,10 +5859,7 @@ async function montarUso() {
   if (janelas.length && u.conta && !u.conta.agora) { const m = new Date(u.conta.em), hh = m.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
     partes.push(`<small>medido ${m.toDateString() === new Date().toDateString() ? 'hoje' : 'em ' + m.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })} às ${hh} (pode estar desatualizado)</small>`); }
   if (!janelas.length) partes.push(`<small>${u.informa ? `Aparece depois da primeira tarefa com o ${esc(u.nome)}.` : `O ${esc(u.nome)} não informa quanto sobra da conta: veja no site dele.`}</small>`);
-  const t = (x) => `${fmtTokens(x.tokens)} tokens${x.tarefas ? ` · ${x.tarefas} ${x.tarefas > 1 ? 'tarefas' : 'tarefa'}` : ''}`;
-  partes.push(`<div class="uso-linha"><span>Hoje</span><b>${t(u.hoje)}</b></div>`, `<div class="uso-linha"><span>7 dias</span><b>${t(u.semana)}</b></div>`);
   caixa.innerHTML = partes.join('');
-  caixa.title = `Tokens = tudo que o ${u.nome} leu e escreveu nas tarefas do VolktraEditor (inclui a releitura do que já estava no cache, que pesa pouco na cota).`;
 }
 setInterval(() => { if (!document.hidden) montarUso(); }, 60_000);
 // tipo: 'video' (Editar agora / ajustar / conferir) ou 'estilo' (Importar biblioteca: criar estilo novo)
@@ -5920,9 +5916,8 @@ async function atualizarEdicao() {
   const st = $('#pe-status'); st.className = 'status ' + status;
   st.textContent = status === 'na-fila' && e.posicaoFila > 1 ? `Na fila (${e.posicaoFila}º) — espera o vídeo da frente` : NOME_STATUS[status] || status;
   $('#pe-tempo').textContent = (e.inicio ? `Começou às ${hora(e.inicio)} · ${duracao((e.fim || Date.now()) - e.inicio)}${e.fim ? '' : ' até agora'}` : '')
-    + (ocupado && e.previsto?.segundos ? ` · costuma levar ~${minutos(e.previsto.segundos)}` : '')
-    + (e.tokens ? ` · ${fmtTokens(e.tokens)} tokens${ocupado ? ' até agora' : ''}` : '');
-  if (PE.ocupadoAntes && !ocupado) montarUso(); // acabou: o mostrador do menu lateral já conta esta tarefa
+    + (ocupado && e.previsto?.segundos ? ` · costuma levar ~${minutos(e.previsto.segundos)}` : '');
+  if (PE.ocupadoAntes && !ocupado) montarUso(); // acabou: atualiza o uso da conta no menu lateral
   PE.ocupadoAntes = ocupado;
   // etapas, porcentagem medida (o que roda no computador) e a geral estimada; sem nenhuma das duas, a barra fica só correndo
   const an = ocupado ? e.andamento : null, cheia = an ? an.geral ?? an.medido?.pct ?? null : null, barra = $('#pe-barra');

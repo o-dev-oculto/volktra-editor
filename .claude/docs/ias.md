@@ -27,18 +27,17 @@ A escolha vale para tudo que o app pede à IA: Editar agora, ajustes, cortes (e 
   (`irm ... | iex`) alguns antivírus barram e o cmd mostra só "Acesso negado.". Se falhar, tenta o winget (`Google.AntigravityCLI`,
   `Anthropic.ClaudeCode`); se nem assim, avisa que NÃO instalou e mostra o que fazer (nunca mandar entrar na conta sem o comando existir).
 
-## Mostrador de uso (tokens e cota)
-- Menu lateral, abaixo do esforço ("Uso da conta", `GET /api/ia/uso` → `usoIA()`): quanto já foi usado da conta e os tokens que o
-  VolktraEditor gastou hoje e em 7 dias com a IA escolhida. Atualiza ao abrir, ao trocar de IA, a cada 1 min e quando uma edição termina.
+## Mostrador de uso da conta
+- Menu lateral, abaixo do esforço ("Uso da conta", `GET /api/ia/uso` → `usoIA()`): quanto já foi usado da conta da IA
+  escolhida, em porcentagem. Atualiza ao abrir, ao trocar de IA, a cada 1 min e quando uma edição termina.
 - Quanto sobra da conta, **ao vivo** (o mesmo número do app do Claude, contando o gasto fora do VolktraEditor; cache de 2 min, uma busca
   por vez): **Claude** = `claude -p /usage` (o Claude Code responde sozinho, sem chamar o modelo: custo 0, 0 tokens; `lerUsoClaude()` lê
   o texto "Current session/week ... % used ... resets ..."). Só roda se o init listar o comando `usage` (Claude Code antigo mandaria
   "/usage" ao modelo e gastaria cota). O `rate_limit_event` do fim de cada tarefa também atualiza. `allowed_warning` (passou de 75%)
   não é limite atingido. **Antigravity** = `agy usage --json` (semana, não gasta cota). **Codex e Gemini CLI** não informam (o mostrador
   diz isso). Sem resposta ao vivo, a tela mostra o último número guardado com a data e a hora da medição.
-- Tokens = entrada + cache (releitura, barata) + saída, somados ao vivo na tarefa (evento `tokens` do `rodarIA`) e trocados pelo total
-  que a IA manda no fim. Guardados em `projetos\uso-ia.json` (por dia e por IA, 90 dias). A janela de acompanhar a edição mostra os
-  tokens da tarefa ("até agora" enquanto roda) e a previsão mostra a mediana das edições do mesmo tipo **da mesma IA**.
+- **A tela não mostra tokens** (o total soma a releitura do cache e assustava sem dizer quanto pesou na cota). O evento `tokens` do
+  `rodarIA` continua guardado na tarefa (`claude.json`) e no histórico, só para consulta.
 
 ## Planos grátis (para testar sem pagar)
 - **Antigravity**: plano individual grátis com cota semanal (conta Google pessoal). É o caminho para testar de graça.

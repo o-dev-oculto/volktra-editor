@@ -100,9 +100,7 @@ por um **motor em Node.js** que roda localmente, usando a **placa de vídeo** qu
 - Estilo **Livre** com **"Momentos do vídeo"** feitos à risca, na ordem e no tempo, com a lista de conferência no fim.
 
 ### 📊 Mostrador de uso da IA
-- O menu lateral mostra **quanto já foi usado da conta** (Claude: janela de 5 horas e semana; Antigravity: semana) e os
-  **tokens gastos hoje e em 7 dias**.
-- A janela de acompanhar a edição conta os tokens da tarefa **ao vivo**.
+- O menu lateral mostra **quanto já foi usado da conta** (Claude: janela de 5 horas e semana; Antigravity: semana).
 
 ### ⚡ Vídeo sem placa de vídeo até 10x mais rápido
 - Sem placa de vídeo, o vídeo animado e o tutorial passam a ser desenhados direto no processador e gravados num ajuste mais rápido.
@@ -458,7 +456,7 @@ No pé do menu você escolhe também **qual IA** edita, **qual modelo** dela e *
 
 No menu lateral, **Assistente de IA** troca entre **Claude Code, Codex, Antigravity e Gemini CLI**, com o modelo e o esforço de cada um.
 Logo abaixo, **Uso da conta** mostra quanto já foi usado (Claude: janela de 5 horas e semana; Antigravity: semana; Codex e Gemini CLI
-não informam) e os tokens que o VolktraEditor gastou hoje e em 7 dias. Durante uma edição, a janela de acompanhar conta os tokens ao vivo.
+não informam).
 Se a IA estiver instalada mas sem conta conectada, o menu avisa. Na tela **Assistentes de IA** você instala, entra na conta, testa e
 troca de conta, sem abrir o terminal.
 </details>

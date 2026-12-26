@@ -469,25 +469,14 @@ export function traduzirErroIA(ia, txt) {
   return t.slice(0, 600);
 }
 
-// ---------------------------------------------------------------- USO: tokens gastos e quanto sobra da conta (mostrador do menu lateral)
-// projetos\uso-ia.json = { dias: { 'AAAA-MM-DD': { <ia>: { tokens, tarefas } } }, limites: { <ia>: { janelas, em } } }
+// ---------------------------------------------------------------- USO: quanto sobra da conta (mostrador do menu lateral)
+// projetos\uso-ia.json = { limites: { <ia>: { janelas, em } } }
 // Quanto sobra da conta, AO VIVO (o mesmo número do app do Claude, contando o que foi gasto fora do VolktraEditor):
 // Claude = "claude -p /usage" (o Claude Code responde sozinho, sem chamar o modelo: custo 0, 0 tokens) + o rate_limit_event de cada
-// tarefa; Antigravity = agy usage --json. Codex e Gemini CLI não informam (fica só o que o VolktraEditor gastou).
+// tarefa; Antigravity = agy usage --json. Codex e Gemini CLI não informam.
 const ARQ_USO = path.join(RAIZ, 'projetos', 'uso-ia.json');
-const dia = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
-const lerUso = () => { try { const u = JSON.parse(fs.readFileSync(ARQ_USO, 'utf8')); return { dias: u.dias || {}, limites: u.limites || {} }; } catch { return { dias: {}, limites: {} }; } };
-const gravarUso = (u) => {
-  const dias = Object.keys(u.dias).sort().slice(-90); // 90 dias bastam
-  u.dias = Object.fromEntries(dias.map((d) => [d, u.dias[d]]));
-  try { fs.mkdirSync(path.dirname(ARQ_USO), { recursive: true }); fs.writeFileSync(ARQ_USO, JSON.stringify(u)); } catch {}
-};
-function registrarUso(ia, t) {
-  if (!t?.total) return;
-  const u = lerUso(), d = (u.dias[dia()] ||= {}), x = (d[ia] ||= { tokens: 0, tarefas: 0 });
-  x.tokens += t.total; x.tarefas += 1;
-  gravarUso(u);
-}
+const lerUso = () => { try { const u = JSON.parse(fs.readFileSync(ARQ_USO, 'utf8')); return { ...u, limites: u.limites || {} }; } catch { return { limites: {} }; } };
+const gravarUso = (u) => { try { fs.mkdirSync(path.dirname(ARQ_USO), { recursive: true }); fs.writeFileSync(ARQ_USO, JSON.stringify(u)); } catch {} };
 function guardarLimites(ia, janelas) {
   if (!Array.isArray(janelas) || !janelas.length) return;
   const u = lerUso(); u.limites[ia] = { janelas, em: Date.now() }; gravarUso(u);
@@ -565,14 +554,13 @@ export function lerUsoClaude(texto) {
   }
   return janelas;
 }
-/** para o mostrador: quanto sobra da conta (se a IA informa) + tokens que o VolktraEditor gastou hoje e nos últimos 7 dias */
+/** para o mostrador: quanto sobra da conta (se a IA informa) */
 export async function usoIA(ia = escolha().ia) {
-  const u = lerUso(), hoje = dia(), semana = new Set(Array.from({ length: 7 }, (_, i) => dia(Date.now() - i * 86_400_000)));
-  const somar = (filtro) => Object.entries(u.dias).filter(([d]) => filtro(d)).reduce((a, [, x]) => ({ tokens: a.tokens + (x[ia]?.tokens || 0), tarefas: a.tarefas + (x[ia]?.tarefas || 0) }), { tokens: 0, tarefas: 0 });
+  const u = lerUso();
   let conta = (await contaAgora(ia)) || (u.limites[ia] ? { ...u.limites[ia], agora: false } : null);
   // janela que já renovou desde a medição: o número velho não vale mais
   if (conta) conta = { ...conta, janelas: conta.janelas.map((j) => (j.renova && j.renova < Date.now() ? { ...j, usado: null, renovou: true } : j)) };
-  return { ia, nome: adaptador(ia).nome, conta, informa: ia === 'claude' || ia === 'antigravity', hoje: somar((d) => d === hoje), semana: somar((d) => semana.has(d)) };
+  return { ia, nome: adaptador(ia).nome, conta, informa: ia === 'claude' || ia === 'antigravity' };
 }
 
 // ---------------------------------------------------------------- rodar
@@ -624,7 +612,6 @@ export function rodarIA({ ia, modo = 'pergunta', prompt, cwd, modelo = '', esfor
       const limpo = (x) => String(x || '').replace(/\[([^\]]+)\]\(file:\/\/\/[^)]*\)/g, '$1').trim();
       // tokens: o total que a IA manda no fim vale mais que a soma ao vivo (que pode não ter tudo)
       const totalTk = final?.tokens?.total ? final.tokens : tokens;
-      registrarUso(ia, totalTk);
       ok({ codigo, ok: okFinal, texto: limpo(A.respostaJuntaTudo ? (ultimo || final?.texto) : (final?.texto || ultimo)), custo: final?.custo ?? null, turnos: final?.turnos ?? s.turnos ?? null,
         tokens: totalTk.total ? totalTk : null, negados: final?.negados || [], erros, stderr: (stderr + extra).trim(),
         sessao: s.sessao || null, limite: s.limite || null });
