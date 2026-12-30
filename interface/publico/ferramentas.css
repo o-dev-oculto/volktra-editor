@@ -186,9 +186,9 @@
 .rv-motivo { font-style: italic; }
 .rv-st { align-self: flex-start; font-size: var(--letra-pp); font-weight: 700; padding: 2px 7px; border-radius: var(--canto-p); background: rgba(255, 255, 255, .07); }
 .rv-st.ok { color: var(--verde); } .rv-st.pend, .rv-st.novo { color: #8fc2ff; } .rv-st.mudou { color: #ffd60a; } .rv-st.desc { color: var(--texto-3); }
-.rv-principal { min-width: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 10px; }
-.rv-player { min-height: 0; background: #000; border-radius: var(--canto-m); display: grid; place-items: center; overflow: hidden; }
-.modal .rv-player video { width: 100%; height: 100%; max-height: 46vh; object-fit: contain; border: 0; border-radius: 0; aspect-ratio: auto; }
+.rv-principal { min-width: 0; min-height: 0; overflow-y: auto; display: grid; grid-template-rows: minmax(150px, 1fr) auto; gap: 10px; }
+.rv-player { position: relative; min-height: 0; background: #000; border-radius: var(--canto-m); overflow: hidden; }
+.modal .rv-player video { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; object-fit: contain; border: 0; border-radius: 0; aspect-ratio: auto; }
 .rv-editor { display: flex; flex-direction: column; gap: 8px; }
 .rv-titulo-campo { font-weight: 700; }
 .rv-tempos { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
@@ -204,7 +204,7 @@
 .rv-palavra-modo { font-size: var(--letra-p); color: var(--texto-2); display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
 .rv-palavra-modo label { display: inline-flex; gap: 4px; align-items: center; cursor: pointer; }
 .rv-palavra-modo small { color: var(--texto-3); }
-.rv-texto { max-height: 18vh; overflow-y: auto; padding: 10px 12px; border-radius: var(--canto-m); background: rgba(0, 0, 0, .3); border: 1px solid var(--linha); line-height: 1.9; font-size: var(--letra-n); color: var(--texto-3); }
+.rv-texto { max-height: 14vh; overflow-y: auto; padding: 10px 12px; border-radius: var(--canto-m); background: rgba(0, 0, 0, .3); border: 1px solid var(--linha); line-height: 1.9; font-size: var(--letra-n); color: var(--texto-3); }
 .rv-w { cursor: pointer; padding: 1px 2px; border-radius: var(--canto-p); }
 .rv-w:hover { background: rgba(255, 214, 10, .25); color: #fff; }
 .rv-w.dentro { color: #d9ffe0; background: rgba(34, 242, 60, .12); }

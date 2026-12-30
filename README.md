@@ -14,7 +14,7 @@ legenda palavra a palavra, textos que pulam, zoom, efeitos sonoros, música, cor
 [![Conheça o Kit Premium](https://img.shields.io/badge/Kit%20Premium-conheça%20o%20kit-22F23C?style=for-the-badge&labelColor=000000)](https://volktra-editor-web-page.pages.dev/kit/)<br>
 **⭐ 25 estilos, músicas, efeitos e modelos prontos: [volktra-editor-web-page.pages.dev/kit](https://volktra-editor-web-page.pages.dev/kit/)**
 
-![Versão](https://img.shields.io/badge/versão-3.1.2-22F23C?style=for-the-badge&labelColor=000000)
+![Versão](https://img.shields.io/badge/versão-3.1.3-22F23C?style=for-the-badge&labelColor=000000)
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-22F23C?style=for-the-badge&labelColor=000000&logo=windows&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-22.13%2B-22F23C?style=for-the-badge&labelColor=000000&logo=nodedotjs&logoColor=white)
 ![Formato](https://img.shields.io/badge/formato-9%3A16%20·%201080×1920-22F23C?style=for-the-badge&labelColor=000000)

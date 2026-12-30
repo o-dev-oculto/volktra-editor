@@ -1962,7 +1962,7 @@ const RV = (() => {
       <div class="rv-palavra-modo">Clique numa palavra para <label><input type="radio" name="rv-pm" value="inicio" ${modoPalavra === 'inicio' ? 'checked' : ''}> começar nela</label>
         <label><input type="radio" name="rv-pm" value="fim" ${modoPalavra === 'fim' ? 'checked' : ''}> terminar nela</label> <small>(o texto em verde é o que entra no corte)</small></div>
       <div class="rv-texto" id="rv-texto">${textoTrecho(c)}</div>`;
-    $('#rv-editor [data-tr]').forEach((b) => (b.onclick = () => { selT = +b.dataset.tr; desenharEditor(); desenharLinha(); v().currentTime = trechoAtual(atual()).inicio; }));
+    $$('#rv-editor [data-tr]').forEach((b) => (b.onclick = () => { selT = +b.dataset.tr; desenharEditor(); desenharLinha(); v().currentTime = trechoAtual(atual()).inicio; }));
     if (c0.trechos) {
       $('#rv-tr-mais').onclick = () => { const t = +v().currentTime.toFixed(2), tr = [...c0.trechos, { inicio: t, fim: +Math.min(d.duracao, t + 8).toFixed(2) }]; selT = tr.length - 1; mudar(comTrechos(tr)); };
       $('#rv-tr-tirar') && ($('#rv-tr-tirar').onclick = () => { const tr = c0.trechos.filter((_, i) => i !== selT); selT = Math.max(0, selT - 1); mudar(comTrechos(tr)); });
