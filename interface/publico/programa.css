@@ -61,6 +61,7 @@
 .sd-relatorio { width: 100%; min-height: 200px; box-sizing: border-box; margin-top: 12px; font: var(--letra-pp)/1.5 ui-monospace, Consolas, monospace; }
 .sd-faixa { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; margin: 18px 44px 0; padding: 12px 16px; border-radius: var(--canto-m); border: 1px solid #ffb347; color: #ffb347; font-size: var(--letra-n); }
 .sd-faixa span { flex: 1; min-width: 220px; }
+.sd-faixa.boa { border-color: var(--verde); color: var(--texto); }
 
 /* ---------- boas-vindas ---------- */
 .bv-caixa { width: min(980px, 100%); margin: auto; }

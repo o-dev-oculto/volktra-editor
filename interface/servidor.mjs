@@ -38,7 +38,7 @@ import { criarCenasUsuario } from './cenas-usuario.mjs';
 import { criarAtualizacoes } from './atualizacoes.mjs';
 import { criarSaude } from './saude.mjs';
 import { criarContasIA } from './contas-ia.mjs';
-import { temPremium, infoKit, PASTA_PREMIUM, sincronizarFontes, listarJsonKit, lerJsonKit } from '../motor/premium.mjs';
+import { temPremium, infoKit, faltaReabrir, PASTA_PREMIUM, sincronizarFontes, listarJsonKit, lerJsonKit } from '../motor/premium.mjs';
 import { criarLimpeza } from './limpeza.mjs';
 import { duracaoDe } from './duracoes.mjs';
 import { miniatura, fonteDaMiniatura } from './miniaturas.mjs';
@@ -657,7 +657,7 @@ const servidor = http.createServer(async (req, res) => {
     if (rota === '/api/fontes' && req.method === 'GET') return json(res, 200, listarFontes());
     // temas da legenda (cores + jeito de destacar a palavra falada) — motor\temas.mjs
     // Kit Premium: está instalado? (a tela mostra o selo e esconde o que depende dele)
-    if (rota === '/api/premium' && req.method === 'GET') return json(res, 200, { instalado: temPremium(), kit: infoKit() });
+    if (rota === '/api/premium' && req.method === 'GET') return json(res, 200, { instalado: temPremium(), kit: infoKit(), reabrir: faltaReabrir() });
     // modelos prontos do kit: ?tipo=edicao (premium\\modelos, por área) | carrossel | thumbnail (premium\\carrossel)
     if (rota === '/api/modelos' && req.method === 'GET') {
       const tipo = url.searchParams.get('tipo') || 'edicao';

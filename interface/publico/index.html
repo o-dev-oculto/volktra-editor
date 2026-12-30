@@ -5192,12 +5192,19 @@ const KIT = (() => {
     }
     $('.chip[data-v=""]', grupo)?.addEventListener('click', () => { escolherUnico(grupo, ''); aoEscolher(null); });
   };
-  k.carregar = async () => {
-    try { const d = await (await fetch('/api/premium')).json(); k.instalado = !!d.instalado; k.info = d.kit; } catch {}
+  // o texto da tela Atualizações; d.reabrir = o kit chegou (ou mudou de versão) com o programa aberto (programa.js confere de tempos em tempos)
+  k.situacao = (d) => {
+    k.instalado = !!d.instalado; k.info = d.kit;
     const st = $('#kit-status');
-    if (st) st.innerHTML = k.instalado
+    if (st) st.innerHTML = d.reabrir
+      ? `<b>⭐ ${esc(k.info?.nome || 'Kit Premium')} ${esc(k.info?.versao || '')} instalado, falta reabrir.</b> O programa já estava aberto quando o kit chegou. Reabra para os estilos, transições, músicas, efeitos e temas aparecerem nos menus.<br><button class="botao btn-reabrir" style="margin-top:12px">Reabrir agora</button>`
+      : k.instalado
       ? `<b>⭐ ${esc(k.info?.nome || 'Kit Premium')} ${esc(k.info?.versao || '')}</b> instalado: estilos, transições, músicas, efeitos, temas de legenda, filtros, elementos, fontes, modelos por área e ganchos já estão nos menus.`
       : '<b>Kit Premium não instalado.</b> O programa funciona completo: crie seus estilos em Importar biblioteca, importe sons e músicas em Sons e músicas e baixe fontes em Fontes. O Kit Premium traz tudo isso pronto (estilos, transições, músicas, efeitos, temas de legenda, filtros de cor, elementos por cima do vídeo, fontes, modelos por área e ganchos). Para instalar: extraia o .zip do kit e dê dois cliques em "Instalar Kit Premium.bat".';
+  };
+  k.carregar = async () => {
+    let d = {}; try { d = await (await fetch('/api/premium')).json(); } catch {}
+    k.situacao(d);
     if (!k.instalado) { window.KIT_CONFERIDO = true; return; }
     // Editar novo vídeo: modelo por área
     try {

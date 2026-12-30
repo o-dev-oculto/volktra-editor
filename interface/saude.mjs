@@ -2,6 +2,7 @@
 //   GET  /api/saude                   o que está certo e o que falta (?conferir = mede de novo; senão usa o último resultado)
 //   POST /api/saude/corrigir { id }   conserta uma coisa com o programa aberto: 'fontes', 'modelos', 'atalho'
 //   POST /api/saude/consertar         fecha o programa e conserta tudo (motor\oficina.mjs --fazer consertar)
+//   POST /api/saude/reabrir           fecha e abre de novo, sem mexer em nada (o kit instalado com o programa aberto entra nos menus)
 //   GET  /api/saude/relatorio         texto para o suporte, sem nome de usuário, e-mail, chave nem token
 //   GET/POST /api/boas-vindas         primeira abertura: falta mostrar? / já mostrou
 // GET /api/oficina = "o programa está aberto" (com o programa fechado, quem responde essa rota é a oficina).
@@ -152,6 +153,12 @@ export function criarSaude({ RAIZ, PROJETOS, lerCorpo, json, sessaoOk, trabalhoR
         if (ocupado) { json(res, 409, { erro: `Agora não dá: ${ocupado}. Espere terminar e tente de novo.` }); return true; }
         log('Conserto confirmado: fechando para consertar.');
         json(res, 200, { ok: true, desde }); chamarOficina(RAIZ, 'consertar'); return true;
+      }
+      if (rota === '/api/saude/reabrir' && req.method === 'POST') {
+        const ocupado = trabalhoRodando();
+        if (ocupado) { json(res, 409, { erro: `Agora não dá para reabrir: ${ocupado}. Espere terminar e clique de novo.` }); return true; }
+        log('Reabrindo o programa a pedido do usuário.');
+        json(res, 200, { ok: true, desde }); chamarOficina(RAIZ, 'reabrir'); return true;
       }
       json(res, 404, { erro: 'Rota não encontrada.' });
     } catch (e) { json(res, 500, { erro: e.message }); }

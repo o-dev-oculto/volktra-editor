@@ -193,6 +193,32 @@ const SD = (() => {
   return { abrir: () => { $('#sd-resumo').textContent = 'Conferindo…'; carregar(true); }, parar: () => clearTimeout(timer) };
 })();
 
+/* ================= KIT PREMIUM INSTALADO COM O PROGRAMA ABERTO: avisa e reabre ================= */
+(() => {
+  let adiado = null; // versão em que clicaram "Depois" (o botão continua na tela Atualizações)
+  async function reabrir() {
+    if (!await confirmar('Reabrir o VolktraEditor?\n\nO programa fecha e volta sozinho em alguns segundos, já com o Kit Premium nos menus. Seus vídeos e projetos não são mexidos.', { ok: 'Reabrir' })) return;
+    try { const r = await PROG.chamar('/api/saude/reabrir', {}); OFICINA.acompanhar(r.desde, 'Reabrindo o VolktraEditor'); }
+    catch (e) { avisar(e.message); }
+  }
+  async function conferir() {
+    if (window.VOLKTRA_OFICINA || document.hidden) return;
+    let d; try { d = await PROG.chamar('/api/premium'); } catch { return; }
+    const f = $('#kit-faixa'), versao = d.kit?.versao || '';
+    if (!d.reabrir) return void f?.remove();
+    if (f?.dataset.versao === versao || adiado === versao) return;
+    f?.remove(); KIT.situacao(d);
+    const n = document.createElement('div'); n.className = 'sd-faixa boa'; n.id = 'kit-faixa'; n.dataset.versao = versao;
+    n.innerHTML = `<span>⭐ ${esc(d.kit?.nome || 'Kit Premium')} ${esc(versao)} instalado. Falta reabrir o programa para os estilos, músicas e efeitos aparecerem nos menus.</span><button class="botao btn-reabrir">Reabrir agora</button><button class="botao fantasma" data-depois>Depois</button>`;
+    n.querySelector('[data-depois]').onclick = () => { adiado = versao; n.remove(); };
+    $('main').prepend(n);
+  }
+  document.addEventListener('click', (ev) => { if (ev.target.closest('.btn-reabrir')) reabrir(); });
+  // quem instala o kit está em outra janela: confere ao voltar para cá e, por garantia, de tempos em tempos
+  addEventListener('focus', conferir); document.addEventListener('visibilitychange', conferir);
+  setInterval(conferir, 10_000); conferir();
+})();
+
 /* ================= BOAS-VINDAS (primeira abertura) ================= */
 const BV = (() => {
   const caixa = $('#bv-cobertura');

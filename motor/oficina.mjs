@@ -1,6 +1,6 @@
 // =====================================================================================
-// VolktraEditor — OFICINA: o que só dá para fazer com o programa FECHADO (atualizar, voltar de versão, consertar)
-//   node motor\oficina.mjs --fazer atualizar|voltar|consertar [--esperar PID] [--janela]
+// VolktraEditor — OFICINA: o que só dá para fazer com o programa FECHADO (atualizar, voltar de versão, consertar, reabrir)
+//   node motor\oficina.mjs --fazer atualizar|voltar|consertar|reabrir [--esperar PID] [--janela]
 //   node motor\oficina.mjs --se-precisar --janela     (o "Abrir VolktraEditor.bat" roda antes de abrir: sai com 0 se não há nada a
 //                                                       fazer; com 10 se fez alguma coisa e já abriu o programa)
 // Enquanto trabalha, responde no MESMO endereço do programa (127.0.0.1:4600) só com o andamento: a janela que já estava aberta
@@ -28,6 +28,8 @@ const TRABALHOS = {
     etapas: [['fechar', 'Fechando o programa'], ['arquivos', 'Devolvendo os arquivos'], ['bibliotecas', 'Instalando as bibliotecas'], ['conferir', 'Conferindo a instalação'], ['abrir', 'Abrindo de novo']] },
   consertar: { titulo: 'Consertando o VolktraEditor', args: ['motor/consertar.mjs'],
     etapas: [['fechar', 'Fechando o programa'], ['bibliotecas', 'Reinstalando as bibliotecas'], ['conferir', 'Conferindo a instalação'], ['abrir', 'Abrindo de novo']] },
+  reabrir: { titulo: 'Reabrindo o VolktraEditor', args: null, // nada a fazer: só fecha e abre (ex.: Kit Premium instalado com o programa aberto)
+    etapas: [['fechar', 'Fechando o programa'], ['abrir', 'Abrindo de novo']] },
 };
 
 let fazer = valor('fazer');
@@ -37,7 +39,7 @@ if (tem('se-precisar')) {
   if (!fazer) process.exit(0);
 }
 const T = TRABALHOS[fazer];
-if (!T) { console.log('Uso: node motor\\oficina.mjs --fazer atualizar|voltar|consertar [--janela]'); process.exit(1); }
+if (!T) { console.log('Uso: node motor\\oficina.mjs --fazer atualizar|voltar|consertar|reabrir [--janela]'); process.exit(1); }
 
 fs.mkdirSync(PASTA_APP, { recursive: true });
 const ARQ_LOG = path.join(PASTA_APP, 'oficina.log');
@@ -112,13 +114,15 @@ const semTela = process.env.VOLKTRA_SEM_NAVEGADOR === '1';
 if (tem('janela') && !semTela) abrirJanela(`http://localhost:${PORTA}/?janela=1`);
 console.log(` ${T.titulo}... (o andamento aparece na janela do programa)`);
 
-const r = await trabalhar();
+const r = T.args ? await trabalhar() : { codigo: 0 };
 if (r.codigo !== 0) estado.erro = r.recado || 'Não terminou. O programa vai abrir com o botão de consertar.';
 registrar(estado.erro ? `FALHOU: ${estado.erro}` : 'Terminou certo.');
-try { fs.writeFileSync(path.join(PASTA_APP, 'oficina.json'), JSON.stringify({ fazer, ok: !estado.erro, mensagem: estado.erro || '', em: new Date().toISOString() })); } catch {}
+if (T.args) try { fs.writeFileSync(path.join(PASTA_APP, 'oficina.json'), JSON.stringify({ fazer, ok: !estado.erro, mensagem: estado.erro || '', em: new Date().toISOString() })); } catch {}
 irPara('abrir');
 if (estado.erro) await dorme(2500); // dá tempo de ler; a mensagem aparece de novo no programa
 estado.fim = true;
+// sem trabalho no meio é rápido demais: espera a janela que pediu aparecer aqui, senão abriria uma segunda
+if (!T.args) for (let i = 0; i < 40 && !vistoEm; i++) await dorme(250);
 await dorme(1200);
 // tem janela olhando? ela recarrega sozinha; senão o programa abre uma
 const comJanela = Date.now() - vistoEm < 8000;

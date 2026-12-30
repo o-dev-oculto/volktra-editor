@@ -40,6 +40,11 @@ const lerJson = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').repl
 // VOLKTRA_SEM_PREMIUM=1 faz o programa agir como a versão grátis (para testar sem o kit)
 export const infoKit = () => (process.env.VOLKTRA_SEM_PREMIUM ? null : lerJson(path.join(PASTA_PREMIUM, 'kit.json')));
 export const temPremium = () => !!infoKit();
+// Estilos, transições, músicas, efeitos e temas do kit são lidos UMA vez, quando o programa abre. Kit instalado (ou trocado por outra
+// versão) com o programa aberto só entra nos menus depois de reabrir: a tela avisa e oferece o botão.
+const versaoKit = (k) => (k ? String(k.versao || 'sem versão') : null);
+const KIT_AO_ABRIR = versaoKit(infoKit());
+export const faltaReabrir = () => { const v = versaoKit(infoKit()); return !!v && v !== KIT_AO_ABRIR; };
 
 /** importa premium\<nome> (ex.: "musicas.mjs"); sem o kit (ou com erro) devolve null e o motor segue sem ele */
 const cacheMod = new Map();

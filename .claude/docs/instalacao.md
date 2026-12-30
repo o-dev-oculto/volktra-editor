@@ -31,12 +31,15 @@
 - Conhecido: `transcrever.mjs --modelo Xenova/whisper-base` devolve 0 palavras (o `whisper-small`, padrão, funciona).
 
 ## Oficina: o que só dá para fazer com o programa fechado
-- **`motor\oficina.mjs --fazer atualizar|voltar|consertar`**: o servidor chama (`chamarOficina`, `interface\saude.mjs`) e fecha. Ela espera,
+- **`motor\oficina.mjs --fazer atualizar|voltar|consertar|reabrir`**: o servidor chama (`chamarOficina`, `interface\saude.mjs`) e fecha. Ela espera,
   assume o **mesmo endereço** (127.0.0.1:4600) e responde só `GET /api/oficina` (etapas), roda o trabalho em outro processo e abre o programa
   de novo. A janela que já estava aberta mostra as etapas (`oficina.js`) e recarrega; sem janela olhando, abre uma. Nada de console preto.
 - O trabalho avisa com `@@ETAPA id` e `@@FALHA texto` (`etapa()`/`falha()` do `bibliotecas.mjs`). Registro em
   `%APPDATA%\VolktraEditor\oficina.log`; resultado em `oficina.json` (falhou → faixa no alto do programa).
 - Endereço ainda ocupado depois de 20 s = outro VolktraEditor aberto: não mexe em nada.
+- **`reabrir`** (`POST /api/saude/reabrir`) só fecha e abre. Existe por causa do Kit Premium: estilos, transições, músicas, efeitos e temas são lidos
+  uma vez, quando o programa abre. Kit instalado (ou trocado de versão) com ele aberto → `faltaReabrir()` (`motor\premium.mjs`) →
+  `/api/premium` responde `reabrir: true` → faixa no alto + botão na tela Atualizações (`programa.js`). Teste: `kit-reabrir.test.mjs`.
 - **Bibliotecas** (`reinstalarBibliotecas`): `node_modules` vira `node_modules-antigo`, roda `npm ci` e só então a antiga é apagada. Sem internet,
   npm com erro ou arquivo preso = a antiga volta. Nunca rodar `npm ci` direto por cima.
 - **`motor\consertar.mjs`**: desfaz atualização pela metade → bibliotecas → `instalar.mjs`.

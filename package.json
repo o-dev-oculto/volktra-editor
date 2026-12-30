@@ -1,6 +1,6 @@
 {
   "name": "volktra-editor",
-  "version": "3.1.3",
+  "version": "3.1.4",
   "private": true,
   "description": "VolktraEditor — editor de vídeos verticais para redes sociais (roda local, com o Claude Code)",
   "type": "module",

@@ -14,11 +14,11 @@ export const ffmpeg = require('ffmpeg-static');
 export const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
 const portaLivre = () => new Promise((ok, falha) => { const s = net.createServer(); s.on('error', falha); s.listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => ok(port)); }); });
 
-/** kit: true = com o Kit Premium deste computador (o padrão é testar como a versão grátis) */
+/** kit: true = com o Kit Premium deste computador (o padrão é testar como a versão grátis); 'depois' = abre sem kit e o teste instala um */
 export async function abrirPrograma({ kit = false } = {}) {
   const pasta = fs.mkdtempSync(path.join(os.tmpdir(), 'volktra-teste-')), raiz = path.join(pasta, 'VolktraEditor'), appdata = path.join(pasta, 'dados');
   const nao = /[\\/](testes|node_modules|instalacao\.json)$/;
-  for (const p of ['interface', 'motor', 'package.json', 'fontes', path.join('exemplos', 'somente-video'), ...(kit ? ['premium'] : [])]) fs.cpSync(path.join(RAIZ, p), path.join(raiz, p), { recursive: true, filter: (f) => !nao.test(f) });
+  for (const p of ['interface', 'motor', 'package.json', 'fontes', path.join('exemplos', 'somente-video'), ...(kit === true ? ['premium'] : [])]) fs.cpSync(path.join(RAIZ, p), path.join(raiz, p), { recursive: true, filter: (f) => !nao.test(f) });
   fs.mkdirSync(path.join(raiz, 'projetos')); fs.mkdirSync(appdata);
   fs.symlinkSync(path.join(RAIZ, 'node_modules'), path.join(raiz, 'node_modules'), 'junction');
   const porta = await portaLivre();
